@@ -239,7 +239,9 @@ class SystemStyles(private val store: SettingStore) {
             PartState.APPLIED -> false
             PartState.CHANGED_BY_HAND -> true
             // A style leaves out what is not ticked, unless the user wants it.
-            PartState.LEFT_OUT -> part.isTicked
+            PartState.LEFT_OUT ->
+                part.isTicked &&
+                    lookOf(part) != if (part.hasOwnLook(style)) style else SystemStyle.STOCK
         }
     }
 
@@ -256,9 +258,7 @@ class SystemStyles(private val store: SettingStore) {
     fun set(part: StylePart, style: SystemStyle?) = recorded {
         val system = current
         when {
-            style == SystemStyle.STOCK -> part.keys.forEach { store.put(it, "0") }
-            style != null -> write(part, style)
-            part.supports(system) -> {
+            part.supports(system) && (style == null || style == system) -> {
                 val backup = readBackup()
                 if (backup.parts.add(part)) {
                     part.keys.forEach { backup.values[it] = store[it] }
@@ -266,6 +266,8 @@ class SystemStyles(private val store: SettingStore) {
                 }
                 write(part, system)
             }
+            style == SystemStyle.STOCK -> part.keys.forEach { store.put(it, "0") }
+            style != null -> write(part, style)
             else -> part.keys.forEach { store.put(it, null) }
         }
     }
