@@ -337,6 +337,12 @@
             android:summary="@string/aod_show_alarm_summary"
             android:defaultValue="false" />
 
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="aod_show_music"
+            android:title="@string/aod_show_music_title"
+            android:summary="@string/aod_show_music_summary"
+            android:defaultValue="false" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
