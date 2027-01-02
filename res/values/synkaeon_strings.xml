@@ -2171,6 +2171,9 @@
     <string name="aod_show_time_title">How long it stays</string>
     <string name="aod_show_time_always">Only if it does not always show</string>
 
+    <string name="aod_show_charging_title">Always while charging</string>
+    <string name="aod_show_charging_summary">Stay on for as long as the phone is on the charger</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

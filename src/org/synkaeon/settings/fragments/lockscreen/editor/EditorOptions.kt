@@ -170,6 +170,9 @@ object EditorOptions {
             R.array.aod_show_time_entries, R.array.aod_show_time_values,
             default = "10") { isOn(AOD_SHOW_MODE) },
         EditorOption.Toggle(
+            SettingKey.secure("doze_always_on_show_charging"), R.string.aod_show_charging_title,
+            R.string.aod_show_charging_summary) { isOn(AOD_SHOW_MODE) },
+        EditorOption.Toggle(
             SettingKey.secure("aod_clock_color"), R.string.aod_clock_color_title,
             R.string.aod_clock_color_summary) { hasOurClock() },
         EditorOption.Choice(
