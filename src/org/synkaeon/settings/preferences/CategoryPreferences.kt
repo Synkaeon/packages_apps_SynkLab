@@ -14,6 +14,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
+import com.android.settings.widget.HomepageBadge
 import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.GroupSectionDividerMixin
 import com.android.settingslib.widget.theme.R as ThemeR
@@ -94,6 +95,14 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
     }
 
     override fun isSectionDivider() = expressive
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        if (expressive) return
+        // In a look the icon is made as those of the first page of Settings.
+        val badge = HomepageBadge.from(context, icon, key) ?: return
+        (holder.findViewById(android.R.id.icon) as? ImageView)?.setImageDrawable(badge)
+    }
 
     /** The icon of a plain row, which brings its own badge. */
     private fun rowIcon(key: String?): Int? = when (key) {
