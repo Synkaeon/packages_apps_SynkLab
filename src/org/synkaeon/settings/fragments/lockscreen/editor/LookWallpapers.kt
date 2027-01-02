@@ -17,10 +17,12 @@ import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.ParcelFileDescriptor
 import android.os.PersistableBundle
+import android.provider.Settings
 import android.service.wallpaper.WallpaperService
 import android.util.Base64
 import android.util.Log
 import android.util.SparseArray
+import com.android.settingslib.wallpaper.LockWallpaperCopy
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -30,8 +32,15 @@ import java.io.IOException
 class LookWallpapers(private val context: Context) {
     private val manager = WallpaperManager.getInstance(context)
 
+    /** The copy that SystemUI makes for effects on one screen is still the one of the home screen. */
     private val hasOwn: Boolean
-        get() = manager.getWallpaperId(FLAG_LOCK) > 0
+        get() {
+            val lockId = manager.getWallpaperId(FLAG_LOCK)
+            if (lockId <= 0) return false
+            val copy = LockWallpaperCopy.parse(
+                Settings.Secure.getString(context.contentResolver, LockWallpaperCopy.SETTING))
+            return copy?.isInUse(lockId, manager.getWallpaperId(FLAG_SYSTEM)) != true
+        }
 
     /** The wallpaper that the lock screen shows, which is the one of the home screen without its own. */
     private val shown: Int

@@ -1475,7 +1475,7 @@
     <string name="wallpaper_depth_is_off_now">Depth wallpaper is off now. It does not work together with effects on the lock screen.</string>
     <string name="wallpaper_glass_is_off_now">Glass and the photo frame are off now. They do not work together with the depth wallpaper.</string>
     <string name="wallpaper_live_note">A live wallpaper draws itself, so it has no effects.</string>
-    <string name="wallpaper_effects_footer">If both screens share a wallpaper and you choose different effects for them, the lock screen gets its own copy of it.</string>
+    <string name="wallpaper_effects_footer">If both screens share a wallpaper and you choose different effects for them, the lock screen has its own copy of it until they are the same again.</string>
     <string name="wallpaper_saturation_title">Saturation level</string>
     <string name="wallpaper_saturation_summary">Boost or reduce color intensity</string>
     <string name="wallpaper_pixelation_size_title">Pixelation size</string>

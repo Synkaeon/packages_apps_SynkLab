@@ -170,7 +170,6 @@ object AeonLabBackupManager {
     /** Services that their switches start, and that otherwise only start with the phone. */
     private fun startServices(context: Context) {
         WallpaperSubjectExtractorService.startIfAuto(context, extractNow = true)
-        LockWallpaper.separateIfNeeded(context)
         if (Settings.System.getInt(context.contentResolver, "lock_glymps_enabled", 0) == 1) {
             try {
                 context.startService(Intent().setClassName("com.android.systemui",
