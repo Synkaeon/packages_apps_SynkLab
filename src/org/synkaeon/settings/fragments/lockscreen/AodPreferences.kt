@@ -148,6 +148,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_WALLPAPER_DIM = "doze_always_on_wallpaper_dim"
         private const val KEY_SHOW_TIME = "doze_always_on_show_time"
         private const val KEY_SHOW_CHARGING = "doze_always_on_show_charging"
+        private const val KEY_CLOCK_SIZE = "aod_clock_size"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -170,6 +171,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_WALLPAPER_DIM,
                 KEY_SHOW_TIME,
                 KEY_SHOW_CHARGING,
+                KEY_CLOCK_SIZE,
             )
 
         /** What the search in Settings must not find on this device. */

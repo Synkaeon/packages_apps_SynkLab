@@ -175,6 +175,9 @@ object EditorOptions {
         EditorOption.Toggle(
             SettingKey.secure("aod_clock_color"), R.string.aod_clock_color_title,
             R.string.aod_clock_color_summary) { hasOurClock() },
+        EditorOption.Number(
+            SettingKey.secure("aod_clock_size"), R.string.aod_clock_size_title, 50..100, "%",
+            default = "100"),
         EditorOption.Choice(
             SettingKey.system("doze_brightness"), R.string.aod_screen_brightness_title,
             R.array.aod_screen_brightness_entries, R.array.aod_screen_brightness_values,
