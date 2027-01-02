@@ -415,6 +415,10 @@
     <string name="depthwall_file_header_select_summary">Select depth wallpaper subject image from storage.</string>
     <string name="depthwall_wallpaper_enabled_title">Depth wallpaper</string>
     <string name="depthwall_wallpaper_enabled_summary">Enable iOS-inspired depth wallpaper. Requires a subject image.</string>
+    <string name="depthwall_aod_title">Depth on the always-on display</string>
+    <string name="depthwall_aod_summary">Keeps the subject in front of the clock there, as dark as the wallpaper</string>
+    <string name="depthwall_aod_needs_wallpaper">Turn on Ambient wallpaper on the page Lock screen first</string>
+    <string name="depthwall_no_subject">No subject was found in this picture, so the depth wallpaper is off.</string>
     <string name="depthwall_wallpaper_opacity_title">Depth wallpaper opacity</string>
     <string name="depth_wallpaper_bottom_fade_title">Bottom fade</string>
     <string name="depth_wallpaper_bottom_fade_summary">Fade out the wallpaper at the bottom</string>
