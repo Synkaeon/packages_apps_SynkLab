@@ -205,5 +205,8 @@ object EditorOptions {
             SettingKey.secure("aod_show_notification_icons"),
             R.string.aod_show_notification_icons_title,
             R.string.aod_show_notification_icons_summary, default = "1"),
+        EditorOption.Toggle(
+            SettingKey.secure("aod_show_battery"), R.string.aod_show_battery_title,
+            R.string.aod_show_battery_summary, default = "1"),
     )
 }

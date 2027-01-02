@@ -296,6 +296,12 @@
             android:summary="@string/aod_show_notification_icons_summary"
             android:defaultValue="true" />
 
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="aod_show_battery"
+            android:title="@string/aod_show_battery_title"
+            android:summary="@string/aod_show_battery_summary"
+            android:defaultValue="true" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
