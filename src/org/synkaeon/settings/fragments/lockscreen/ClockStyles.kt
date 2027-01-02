@@ -20,6 +20,8 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.UserHandle
 import android.provider.MediaStore
 import android.provider.Settings
@@ -34,6 +36,7 @@ import com.android.settingslib.search.SearchIndexable
 
 import org.synkaeon.settings.preferences.showConfirmDialog
 import org.synkaeon.settings.utils.ImageUtils
+import org.synkaeon.settings.utils.LockWallpaper
 import org.synkaeon.settings.utils.PreferenceUtils
 
 @SearchIndexable
@@ -46,6 +49,7 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
 
         private const val KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image"
         private const val KEY_CUSTOM_AOD_IMAGE_ENABLED = "custom_aod_image_enabled"
+        private const val KEY_DEPTH = "depth_wallpaper_enabled"
         private const val CUSTOM_IMAGE_REQUEST_CODE = 1001
     }
 
@@ -57,6 +61,8 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
         super.onCreatePreferences(savedInstanceState, rootKey)
 
         mCustomImagePreference = findPreference(KEY_CUSTOM_AOD_IMAGE)
+
+        findPreference<Preference>(KEY_DEPTH)?.onPreferenceChangeListener = this
 
         updateCustomImagePreference()
         if (firstLaunch) showDisclaimer()
@@ -114,7 +120,19 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
-        return false
+        if (preference.key == KEY_DEPTH && newValue == true) {
+            val context = requireContext().applicationContext
+            // The switch is stored after this returns
+            Handler(Looper.getMainLooper()).post {
+                if (!LockWallpaper.onDepthTurnedOn(context)) {
+                    // Its page asks for the permission
+                    Toast.makeText(
+                        context, R.string.depthwall_storage_permission_denied, Toast.LENGTH_LONG)
+                        .show()
+                }
+            }
+        }
+        return true
     }
 
     private fun showDisclaimer() {

@@ -64,8 +64,10 @@ object LockWallpaper {
     /**
      * The depth wallpaper was turned on. It does not go together with glass or a frame, and without
      * a subject it would show nothing, so one is cut out.
+     *
+     * @return false if that needs the permission for the storage first
      */
-    fun onDepthTurnedOn(context: Context) {
+    fun onDepthTurnedOn(context: Context): Boolean {
         val resolver = context.contentResolver
         val isCovered =
             listOf(WallpaperEffectKeys.GLASS_LOCK, WallpaperEffectKeys.FRAME_LOCK).filter {
@@ -82,7 +84,8 @@ object LockWallpaper {
         val canStore =
             context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) ==
                 PackageManager.PERMISSION_GRANTED
-        if (!subject.isNullOrEmpty() || !canStore) return
+        if (!subject.isNullOrEmpty() || isLive(context, FLAG_LOCK)) return true
+        if (!canStore) return false
         try {
             context.startService(
                 Intent(context, WallpaperSubjectExtractorService::class.java)
@@ -90,6 +93,7 @@ object LockWallpaper {
         } catch (e: IllegalStateException) {
             Log.w(TAG, "Cannot cut out the subject", e)
         }
+        return true
     }
 
     /**

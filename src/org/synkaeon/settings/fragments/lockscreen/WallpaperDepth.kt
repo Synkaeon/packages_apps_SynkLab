@@ -21,6 +21,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.ContentObserver
+import android.hardware.display.AmbientDisplayConfiguration
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -33,6 +35,7 @@ import android.util.Log
 import android.widget.Toast
 
 import androidx.preference.Preference
+import androidx.preference.TwoStatePreference
 
 import com.android.internal.logging.nano.MetricsProto
 
@@ -45,6 +48,7 @@ import java.io.File
 import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.preferences.showConfirmDialog
 import org.synkaeon.settings.utils.ImageUtils
+import org.synkaeon.settings.utils.LockWallpaper
 import org.synkaeon.settings.utils.WallpaperSubjectExtractorService
 
 @SearchIndexable
@@ -54,6 +58,16 @@ class WallpaperDepth : AeonLabPageFragment(), Preference.OnPreferenceChangeListe
     private var mExtractNowPref: Preference? = null
     private var mClearSubjectPref: Preference? = null
     private var mAutoSubjectPref: Preference? = null
+    private var mEnabledPref: TwoStatePreference? = null
+
+    // It turns off by itself if the picture has no subject
+    private val mEnabledObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            val context = context ?: return
+            mEnabledPref?.isChecked = LockWallpaper.isDepthOn(context)
+            updateAodState()
+        }
+    }
 
     private var mPendingExtraction = false
 
@@ -66,7 +80,10 @@ class WallpaperDepth : AeonLabPageFragment(), Preference.OnPreferenceChangeListe
         mClearSubjectPref = findPreference("depth_wallpaper_clear_subject")
         mAutoSubjectPref = findPreference("depth_wallpaper_auto_subject")
 
+        mEnabledPref = findPreference("depth_wallpaper_enabled")
+
         mAutoSubjectPref?.onPreferenceChangeListener = this
+        mEnabledPref?.onPreferenceChangeListener = this
 
         updateClearSubjectState()
     }
@@ -77,6 +94,27 @@ class WallpaperDepth : AeonLabPageFragment(), Preference.OnPreferenceChangeListe
         context?.let { WallpaperSubjectExtractorService.startIfAuto(it, extractNow = false) }
         // The service may have changed or removed the subject
         updateClearSubjectState()
+        updateAodState()
+        requireContext().contentResolver.registerContentObserver(
+            Settings.System.getUriFor("depth_wallpaper_enabled"), false, mEnabledObserver)
+    }
+
+    override fun onPause() {
+        requireContext().contentResolver.unregisterContentObserver(mEnabledObserver)
+        super.onPause()
+    }
+
+    /** Without the wallpaper on the always-on display there is nothing that could have depth. */
+    private fun updateAodState() {
+        val pref = findPreference<Preference>(KEY_AOD) ?: return
+        val context = requireContext()
+        pref.isVisible = AmbientDisplayConfiguration(context).alwaysOnAvailable()
+        val isShown = Settings.Secure.getIntForUser(
+            context.contentResolver, Settings.Secure.DOZE_ALWAYS_ON_WALLPAPER_ENABLED, 0,
+            UserHandle.USER_CURRENT) != 0
+        pref.isEnabled = isShown && LockWallpaper.isDepthOn(context)
+        pref.setSummary(
+            if (isShown) R.string.depthwall_aod_summary else R.string.depthwall_aod_needs_wallpaper)
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
@@ -85,6 +123,14 @@ class WallpaperDepth : AeonLabPageFragment(), Preference.OnPreferenceChangeListe
             val appContext = requireContext().applicationContext
             Handler(Looper.getMainLooper()).post {
                 WallpaperSubjectExtractorService.startIfAuto(appContext, extractNow = true)
+            }
+        }
+        if (preference == mEnabledPref) {
+            Handler(Looper.getMainLooper()).post {
+                if (!isAdded) return@post
+                if (newValue == true && !LockWallpaper.onDepthTurnedOn(requireContext())) {
+                    triggerExtraction()
+                }
             }
         }
         return true
@@ -259,6 +305,8 @@ class WallpaperDepth : AeonLabPageFragment(), Preference.OnPreferenceChangeListe
         private const val REQUEST_PICK_IMAGE = 10001
         private const val REQUEST_WRITE_STORAGE = 10002
 
+        private const val KEY_AOD = "depth_wallpaper_aod"
+
         private const val FILE_PREFIX = "DEPTH_WALLPAPER_SUBJECT"
         private const val SAVE_DIR = "Synkaeon/depthwallpaper"
 
@@ -269,6 +317,7 @@ class WallpaperDepth : AeonLabPageFragment(), Preference.OnPreferenceChangeListe
         val SEARCH_INDEX_DATA_PROVIDER = object : BaseSearchIndexProvider(R.xml.wallpaper_depth) {
             override fun getNonIndexableKeys(context: Context): List<String> {
                 val keys = super.getNonIndexableKeys(context)
+                if (!AmbientDisplayConfiguration(context).alwaysOnAvailable()) return keys + KEY_AOD
                 return keys
             }
         }

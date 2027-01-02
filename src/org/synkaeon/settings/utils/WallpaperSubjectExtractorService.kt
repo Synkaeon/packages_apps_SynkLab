@@ -37,6 +37,9 @@ import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
 import android.view.WindowManager
+import android.widget.Toast
+
+import com.android.settings.R
 
 import java.io.File
 import java.io.FileOutputStream
@@ -258,10 +261,16 @@ class WallpaperSubjectExtractorService : Service() {
             val foreground = segmenter.segment(cropped)
             if (foreground == null) {
                 Log.w(TAG, "segment() returned null — no subject detected in wallpaper")
+                if (force) handler.post(::onNoSubject)
                 return
             }
             if (gen != currentGeneration) {
                 foreground.recycle()
+                return
+            }
+            if (!SubjectCover.isSubject(SubjectCover.ofPicture(foreground))) {
+                foreground.recycle()
+                if (force) handler.post(::onNoSubject)
                 return
             }
 
@@ -284,6 +293,14 @@ class WallpaperSubjectExtractorService : Service() {
             segmenter.release()
             if (!cropped.isRecycled) cropped.recycle()
         }
+    }
+
+    /** Somebody waits for the depth effect, and it would show nothing. */
+    private fun onNoSubject() {
+        val subject = Settings.System.getString(contentResolver, SETTING_SUBJECT_URI)
+        if (!subject.isNullOrEmpty() || isAutoSubjectEnabled()) return
+        LockWallpaper.turnDepthOff(this)
+        Toast.makeText(this, R.string.depthwall_no_subject, Toast.LENGTH_LONG).show()
     }
 
     private fun saveForeground(foreground: Bitmap): String? {

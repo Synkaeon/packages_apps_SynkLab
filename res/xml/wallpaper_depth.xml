@@ -72,6 +72,12 @@
         android:summary="@string/depthwall_clear_subject_summary"
         android:persistent="false" />
 
+    <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+        android:key="depth_wallpaper_aod"
+        android:title="@string/depthwall_aod_title"
+        android:summary="@string/depthwall_aod_summary"
+        android:defaultValue="false" />
+
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="depth_wallpaper_opacity"
         android:title="@string/depthwall_wallpaper_opacity_title"
