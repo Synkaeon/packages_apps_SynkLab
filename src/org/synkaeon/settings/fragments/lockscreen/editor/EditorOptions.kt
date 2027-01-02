@@ -201,5 +201,9 @@ object EditorOptions {
             SettingKey.secure("aod_show_cards"), R.string.aod_show_cards_title,
             R.string.aod_show_cards_summary, default = "1") {
                 !hasOurClock() && invoke(SMARTSPACE) != "0" },
+        EditorOption.Toggle(
+            SettingKey.secure("aod_show_notification_icons"),
+            R.string.aod_show_notification_icons_title,
+            R.string.aod_show_notification_icons_summary, default = "1"),
     )
 }
