@@ -13,6 +13,7 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import com.android.settings.R
+import org.synkaeon.settings.preferences.SecureSettingTextPreference
 
 /** The options of the always-on display on the page of the lock screen. */
 class AodPreferences(private val context: Context, private val screen: PreferenceScreen) {
@@ -24,6 +25,11 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
     private val showTime: Preference = screen.findPreference(KEY_SHOW_TIME)!!
     private val showCharging: Preference = screen.findPreference(KEY_SHOW_CHARGING)!!
     private val cards: Preference = screen.findPreference(KEY_SHOW_CARDS)!!
+    private val text: SecureSettingTextPreference = screen.findPreference(KEY_TEXT)!!
+    private val textColorMode: ListPreference = screen.findPreference(KEY_TEXT_COLOR_MODE)!!
+    private val textColor: Preference = screen.findPreference(KEY_TEXT_COLOR)!!
+    private val textGradientStart: Preference = screen.findPreference(KEY_TEXT_GRADIENT_START)!!
+    private val textGradientEnd: Preference = screen.findPreference(KEY_TEXT_GRADIENT_END)!!
     private val wallpaper: Preference = screen.findPreference(KEY_WALLPAPER)!!
     private val wallpaperDim: Preference = screen.findPreference(KEY_WALLPAPER_DIM)!!
 
@@ -33,9 +39,11 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         } else {
             setUpShowMode()
             setUpClock()
-            wallpaper.setOnPreferenceChangeListener { _, _ ->
-                updateLater()
-                true
+            for (row in listOf(wallpaper, text, textColorMode)) {
+                row.setOnPreferenceChangeListener { _, _ ->
+                    updateLater()
+                    true
+                }
             }
         }
     }
@@ -123,6 +131,13 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         wallpaperDim.summary =
             if (hasWallpaper) "%s" else context.getString(R.string.aod_wallpaper_dim_needs_wallpaper)
 
+        // The colors of a text that is not there would do nothing.
+        val hasText = text.text.isNotBlank()
+        textColorMode.isVisible = hasText
+        textColor.isVisible = hasText && textColorMode.value == TEXT_COLOR_OWN
+        textGradientStart.isVisible = hasText && textColorMode.value == TEXT_COLOR_GRADIENT
+        textGradientEnd.isVisible = textGradientStart.isVisible
+
         // Google's clock has its own look there.
         val hasOwnClock = isSet(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE)
         clock.isEnabled = isOn && hasOwnClock
@@ -162,11 +177,20 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_SHOW_CARDS = "aod_show_cards"
         private const val KEY_SHOW_NOTIFICATION_ICONS = "aod_show_notification_icons"
         private const val KEY_SHOW_BATTERY = "aod_show_battery"
+        private const val KEY_TEXT = "aod_text"
+        private const val KEY_TEXT_COLOR_MODE = "aod_text_color_mode"
+        private const val KEY_TEXT_COLOR = "aod_text_color"
+        private const val KEY_TEXT_GRADIENT_START = "aod_text_gradient_start"
+        private const val KEY_TEXT_GRADIENT_END = "aod_text_gradient_end"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
         private const val MODE_TAP = "1"
         private const val MODE_NOTIFICATIONS = "2"
+
+        // The values of AodText in SystemUI
+        private const val TEXT_COLOR_OWN = "1"
+        private const val TEXT_COLOR_GRADIENT = "2"
 
         private const val GOOGLE_CLOCK = 0
         private const val CLOCK_SAME = "-1"
@@ -189,12 +213,21 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_SHOW_CARDS,
                 KEY_SHOW_NOTIFICATION_ICONS,
                 KEY_SHOW_BATTERY,
+                KEY_TEXT,
+                KEY_TEXT_COLOR_MODE,
+                KEY_TEXT_COLOR,
+                KEY_TEXT_GRADIENT_START,
+                KEY_TEXT_GRADIENT_END,
             )
+
+        /** Only there for some texts, and their titles alone say little. */
+        private val TEXT_COLORS =
+            listOf(KEY_TEXT_COLOR, KEY_TEXT_GRADIENT_START, KEY_TEXT_GRADIENT_END)
 
         /** What the search in Settings must not find on this device. */
         @JvmStatic
         fun nonIndexableKeys(context: Context): List<String> =
-            if (AmbientDisplayConfiguration(context).alwaysOnAvailable()) emptyList()
+            if (AmbientDisplayConfiguration(context).alwaysOnAvailable()) TEXT_COLORS
             else CATEGORIES + KEYS
     }
 }

@@ -2193,6 +2193,11 @@
     <string name="aod_show_battery_title">Battery level</string>
     <string name="aod_show_battery_summary">At the bottom, with the charging information</string>
 
+    <string name="aod_text_title">Your text</string>
+    <string name="aod_text_summary">A few words above the shortcuts, up to 50 characters. Everybody who sees the phone can read them</string>
+    <string name="aod_text_color_mode_title">Color of your text</string>
+    <string name="aod_text_color_gradient">Gradient</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

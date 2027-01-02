@@ -538,6 +538,7 @@ private fun Options(
                         )
                     is EditorOption.Choice -> ChoiceOption(option, value, set)
                     is EditorOption.Number -> NumberOption(option, value, set)
+                    is EditorOption.Text -> TextOption(option, value, set)
                     is EditorOption.Color -> ColorOption(option, value, set)
                 }
             }
@@ -587,6 +588,27 @@ private fun NumberOption(option: EditorOption.Number, value: String, onSet: (Str
             },
         )
     }
+}
+
+@Composable
+private fun TextOption(option: EditorOption.Text, value: String, onSet: (String) -> Unit) {
+    val context = LocalContext.current
+    val title = stringResource(option.title)
+    ExpressiveNavRow(
+        title = title,
+        summary = value.ifBlank { stringResource(option.summary) },
+        onClick = {
+            showTextInputDialog(
+                context = context,
+                title = title,
+                message = null,
+                initialText = value,
+                confirmText = context.getString(R.string.lock_editor_save),
+                dismissText = context.getString(android.R.string.cancel),
+                maxLength = option.maxLength,
+            ) { onSet(it.trim()) }
+        },
+    )
 }
 
 @Composable

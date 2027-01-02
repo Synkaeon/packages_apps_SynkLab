@@ -49,6 +49,15 @@ sealed class EditorOption(
         shownIf: ValueOf.() -> Boolean = { true },
     ) : EditorOption(key, title, default, shownIf)
 
+    class Text(
+        key: SettingKey,
+        @StringRes title: Int,
+        /** Stands below the title while there is no text. */
+        @StringRes val summary: Int,
+        val maxLength: Int,
+        shownIf: ValueOf.() -> Boolean = { true },
+    ) : EditorOption(key, title, default = "", shownIf)
+
     class Color(
         key: SettingKey,
         @StringRes title: Int,
@@ -77,6 +86,10 @@ object EditorOptions {
 
     private val GRADIENT = SettingKey.secure(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GRADIENT_ENABLED)
     private val INFO_WIDGETS = SettingKey.system("lockscreen_info_widgets_enabled")
+
+    private fun ValueOf.hasAodText(colorMode: String? = null) =
+        !invoke(AOD_TEXT).isNullOrBlank() &&
+            (colorMode == null || invoke(AOD_TEXT_COLOR_MODE) == colorMode)
 
     private fun ValueOf.isOn(key: SettingKey) = invoke(key).let { it != null && it != "0" }
 
@@ -159,6 +172,8 @@ object EditorOptions {
     )
 
     private val AOD_SHOW_MODE = SettingKey.secure("doze_always_on_show_mode")
+    private val AOD_TEXT = SettingKey.secure("aod_text")
+    private val AOD_TEXT_COLOR_MODE = SettingKey.secure("aod_text_color_mode")
     private val SMARTSPACE = SettingKey.secure("lockscreen_smartspace_enabled")
     private val AOD_WALLPAPER = SettingKey.secure("doze_always_on_wallpaper_enabled")
 
@@ -208,5 +223,21 @@ object EditorOptions {
         EditorOption.Toggle(
             SettingKey.secure("aod_show_battery"), R.string.aod_show_battery_title,
             R.string.aod_show_battery_summary, default = "1"),
+        EditorOption.Text(
+            AOD_TEXT, R.string.aod_text_title, R.string.aod_text_summary, maxLength = 50),
+        EditorOption.Choice(
+            AOD_TEXT_COLOR_MODE, R.string.aod_text_color_mode_title,
+            R.array.aod_text_color_mode_entries,
+            R.array.aod_text_color_mode_values) { hasAodText() },
+        EditorOption.Color(
+            SettingKey.secure("aod_text_color"), R.string.custom_color) { hasAodText("1") },
+        EditorOption.Color(
+            SettingKey.secure("aod_text_gradient_start"),
+            R.string.lockscreen_custom_clock_gradient_start_title,
+            default = 0xFF00E5FF.toInt().toString()) { hasAodText("2") },
+        EditorOption.Color(
+            SettingKey.secure("aod_text_gradient_end"),
+            R.string.lockscreen_custom_clock_gradient_end_title,
+            default = 0xFFFF2DAA.toInt().toString()) { hasAodText("2") },
     )
 }
