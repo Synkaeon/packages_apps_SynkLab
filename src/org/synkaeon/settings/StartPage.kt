@@ -14,10 +14,11 @@ import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.core.SubSettingLauncher
 import com.android.settings.dashboard.DashboardFragment
+import com.android.settings.homepage.HomepageLookHeader
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
+import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.LayoutPreference
-import com.android.settingslib.widget.SettingsLookRows
-import com.android.settingslib.widget.theme.R as ThemeR
+import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -47,8 +48,9 @@ internal class StartPage(private val fragment: DashboardFragment) {
 
     init {
         setUpSearch()
-        card.findViewById<View>(R.id.system_style_card).setBackgroundResource(
-            SettingsLookRows.backgroundFor(context, ThemeR.drawable.settingslib_round_background))
+        for (button in listOf(R.id.system_style_card_parts, R.id.system_style_card_undo)) {
+            styleButton(card.findViewById(button))
+        }
         card.findViewById<View>(R.id.system_style_card_parts).setOnClickListener {
             SubSettingLauncher(context)
                 .setDestination(SystemStyleSettings::class.java.name)
@@ -61,6 +63,13 @@ internal class StartPage(private val fragment: DashboardFragment) {
 
     private fun <T : Preference> find(key: String): T = fragment.findPreference(key)!!
 
+    /** HyperOS has buttons with the corner of its cards, and no pills. */
+    private fun styleButton(button: MaterialButton) {
+        if (SettingsLook.of(context) != SettingsLook.HYPER_OS) return
+        button.cornerRadius =
+            (HYPER_OS_BUTTON_CORNER_DP * context.resources.displayMetrics.density).toInt()
+    }
+
     private fun setUpSearch() {
         val activity = fragment.requireActivity()
         val search = featureFactory.searchFeatureProvider
@@ -68,8 +77,9 @@ internal class StartPage(private val fragment: DashboardFragment) {
         row.isVisible =
             Utils.isPackageEnabled(activity, search.getSettingsIntelligencePkgName(activity))
         if (row.isVisible) {
-            search.initSearchToolbar(
-                activity, row.findViewById(R.id.search_action_bar), MetricsEvent.AEONLAB)
+            val field = row.findViewById<View>(R.id.search_action_bar)
+            HomepageLookHeader.styleSearch(field)
+            search.initSearchToolbar(activity, field, MetricsEvent.AEONLAB)
         }
     }
 
@@ -105,6 +115,7 @@ internal class StartPage(private val fragment: DashboardFragment) {
     }
 
     private companion object {
+        const val HYPER_OS_BUTTON_CORNER_DP = 16
         const val KEY_SEARCH = "aeonlab_search"
         const val KEY_CARD = "system_style_card"
         const val KEY_CHANGES = "changed_options"

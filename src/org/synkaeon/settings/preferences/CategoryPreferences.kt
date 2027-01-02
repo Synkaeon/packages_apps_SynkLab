@@ -7,6 +7,7 @@ package org.synkaeon.settings.preferences
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.LayoutRes
@@ -15,6 +16,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
 import com.android.settings.widget.HomepageBadge
+import com.android.settingslib.look.R as LookR
 import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.GroupSectionDividerMixin
 import com.android.settingslib.widget.theme.R as ThemeR
@@ -109,9 +111,8 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
         super.onBindViewHolder(holder)
         (holder.findViewById(R.id.category_row_value) as? TextView)?.text = value
         if (expressive) return
-        // In a look the icon is made as those of the first page of Settings.
-        val badge = HomepageBadge.from(context, icon, key) ?: return
-        (holder.findViewById(android.R.id.icon) as? ImageView)?.setImageDrawable(badge)
+        showOneLine(holder, value)
+        showBadge(holder, this)
     }
 
     /** The icon of a plain row, which brings its own badge. */
@@ -157,6 +158,35 @@ class AboutCardPreference(context: Context, attrs: AttributeSet?) : Preference(c
     init {
         if (AeonLabStyle.isMainPageExpressive(context)) layoutResource = R.layout.synk_hero
     }
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        if (AeonLabStyle.isMainPageExpressive(context)) return
+        showOneLine(holder, value = "")
+        showBadge(holder, this)
+    }
+}
+
+/** In a look the icon is made as those of the first page of Settings. */
+private fun showBadge(holder: PreferenceViewHolder, preference: Preference) {
+    val badge =
+        HomepageBadge.from(preference.context, preference.icon, preference.key) ?: return
+    (holder.findViewById(android.R.id.icon) as? ImageView)?.setImageDrawable(badge)
+}
+
+/**
+ * Leaves only the title and [value] in a row of the start page, in a look with one line for each
+ * row. As on the first page of Settings, a long press and TalkBack still tell what is there.
+ */
+private fun showOneLine(holder: PreferenceViewHolder, value: CharSequence) {
+    val row = holder.itemView
+    if (!SettingsLook.has(row.context, LookR.attr.settingsLookValueAtEnd)) return
+    val summary = holder.findViewById(android.R.id.summary) as? TextView ?: return
+    row.tooltipText = summary.text
+    // SettingsLookRows puts it at the end, with the arrow.
+    summary.text = value
+    summary.visibility = if (value.isEmpty()) View.GONE else View.VISIBLE
+    holder.findViewById(android.R.id.widget_frame)?.visibility = View.GONE
 }
 
 /** A section of a page, with its title in the colour of the theme. */
