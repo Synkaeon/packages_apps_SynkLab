@@ -119,13 +119,16 @@ public class QsStylePreviewView extends View {
     private static final int VIBRATE = 17;
     private static final int SILENT = 18;
     private static final int NOTE = 19;
+    private static final int MOBILE_DATA = 20;
+    private static final int DEVICES = 21;
     private static final String[] ICONS = {
         null, "qs_bluetooth_icon_on", "qs_dnd_icon_off", "ic_cast", "qs_airplane_icon_off",
         "qs_auto_rotate_icon_on", "qs_flashlight_icon_off", "qs_battery_saver_icon_off",
         "ic_alarm", "qs_screen_record_icon_off", "qs_hotspot_icon_off",
         "qs_light_dark_theme_icon_off", "ic_qs_brightness_auto_on", "ic_volume_media",
         null, null, "ic_speaker_on",
-        "ic_volume_ringer_vibrate", "ic_speaker_mute", "ic_music_note",
+        "ic_volume_ringer_vibrate", "ic_speaker_mute", "ic_music_note", "ic_cell_on",
+        "ic_coloros_my_devices",
     };
     private static final String[] LABELS = {
         "quick_settings_wifi_label", "quick_settings_bluetooth_label",
@@ -160,6 +163,8 @@ public class QsStylePreviewView extends View {
     private static final int COLOROS_RED = 0xFFDB382C;
     private static final int HARMONY_BLUE = 0xFF0A59F7;
     private static final int HYPEROS_BLUE = 0xFF3482FF;
+    private static final int HYPEROS_GREEN = 0xFF1DCD3A;
+    private static final int HYPEROS_BACKDROP = 0xAD262626;
     private static final int HYPEROS_ORANGE = 0xFFFF9F05;
     private static final int DARK_INK = 0xFF1A1A1A;
 
@@ -409,7 +414,8 @@ public class QsStylePreviewView extends View {
                 0xCC2E5BD8, Color.TRANSPARENT, Shader.TileMode.CLAMP));
         canvas.drawRect(0, 0, w, h, mPaint);
         mPaint.setShader(null);
-        canvas.drawColor(isColorOS ? colorOSScrim() : 0x66000000);
+        canvas.drawColor(isColorOS ? colorOSScrim()
+                : mStyle == HYPEROS ? HYPEROS_BACKDROP : 0x66000000);
     }
 
     /** The space beside the tiles of a panel, which its picture leaves out as the header above. */
@@ -419,7 +425,7 @@ public class QsStylePreviewView extends View {
             case NOTHING: return 32;
             case MYUI: return 20.6f;
             case HARMONY: return 18.5f;
-            case HYPEROS: return 33.8f;
+            case HYPEROS: return 37.8f;
             default: return 16.5f;
         }
     }
@@ -509,8 +515,8 @@ public class QsStylePreviewView extends View {
                 mFillInk = Color.WHITE;
                 break;
             case HYPEROS:
-                mSurface = night ? 0x66000000 : 0x80000000;
-                mRim = Color.TRANSPARENT;
+                mSurface = 0x21FFFFFF;
+                mRim = 0x33FFFFFF;
                 mActive = 0xEBFFFFFF;
                 mInk = Color.WHITE;
                 mInkOnActive = HYPEROS_BLUE;
@@ -748,39 +754,54 @@ public class QsStylePreviewView extends View {
         mediaRow(canvas, side, y, width, height, height / 2);
     }
 
-    // HyperOS: two network cards, the media card beside two tall sliders, then round tiles with
-    // their names below. What is on is white, with the color in its icon.
+    // HyperOS: two network cards, the media card beside two tall sliders, the card of the devices,
+    // then round tiles. What is on is white, with the color in its icon.
     private void drawHyperOs(Canvas canvas) {
         final float side = panelSide();
-        final float cell = 75f;
-        final float step = cell + 14.8f;
+        final float cell = 73.3f;
+        final float step = cell + 14.4f;
         final float wide = cell + step;
         final float right = side + step * 2;
 
-        litTile(canvas, WIFI, side, 0, wide, cell);
-        litTile(canvas, BLUETOOTH, right, 0, wide, cell);
+        litTile(canvas, WIFI, side, 0, wide, cell, HYPEROS_BLUE, label(WIFI),
+                text("quick_settings_connected"));
+        litTile(canvas, MOBILE_DATA, right, 0, wide, cell, HYPEROS_GREEN,
+                text("quick_settings_cellular_detail_title"), text("switch_bar_on"));
 
         float y = step;
-        mediaCard(canvas, side, y, wide, 24);
+        surface(canvas, side, y, wide, wide, 24);
+        output(canvas, side + wide - 24, y + 24, alpha(mInk, .35f));
+        label(canvas, text("qs_media_tile_idle"), side + wide / 2, y + wide / 2 - 2, wide - 28, 15,
+                false, alpha(mInk, .55f), true);
+        mediaButtons(canvas, side + 30, side + wide / 2, side + wide - 30, y + wide - 31,
+                alpha(mInk, .5f));
         slider(canvas, BRIGHTNESS, right, y, cell, wide, .73f, HYPEROS_ORANGE);
         slider(canvas, VOLUME, right + step, y, cell, wide, .66f, HYPEROS_BLUE);
 
         y += step * 2;
-        for (int k = 0; k < 8; k++) {
-            final int i = MODES + k;
-            final float x = side + (k % 4) * step;
-            final float cy = y + (k / 4) * 121;
-            roundTile(canvas, i, x + cell / 2, cy + cell / 2, cell * .475f, 35);
-            label(canvas, label(i), x + cell / 2, cy + cell + 16, step - 4, 12, false, mInk, true);
+        final float width = wide + step * 2;
+        surface(canvas, side, y, width, cell, 24);
+        label(canvas, text("modular_qs_devices"), side + 20, y + cell / 2 + 5, width - 80, 15,
+                true, mInk, false);
+        mPaint.setColor(mChip);
+        canvas.drawCircle(d(side + width - 36), d(y + cell / 2), d(16), mPaint);
+        icon(canvas, DEVICES, side + width - 36, y + cell / 2, 19, mInk);
+
+        y += step;
+        final int[] tiles = {BLUETOOTH, MODES, CAST, AIRPLANE, ROTATE, FLASHLIGHT, BATTERY, ALARM};
+        for (int k = 0; k < tiles.length; k++) {
+            roundTile(canvas, tiles[k], side + (k % 4) * step + cell / 2,
+                    y + (k / 4) * step + cell / 2, cell * .475f, 35);
         }
     }
 
     /** A wide tile that is lit as a whole, without a circle behind its icon. */
-    private void litTile(Canvas canvas, int i, float x, float y, float w, float h) {
-        tileSurface(canvas, x, y, w, h, 24, ON[i]);
-        icon(canvas, i, x + 35, y + h / 2, 35, ON[i] ? mInkOnActive : mInk);
-        label(canvas, label(i), x + 59, y + h / 2 + 5, w - 71, 15, true,
-                ON[i] ? Color.BLACK : mInk, false);
+    private void litTile(Canvas canvas, int i, float x, float y, float w, float h, int ink,
+            String title, String state) {
+        tileSurface(canvas, x, y, w, h, 24, true);
+        icon(canvas, i, x + 35, y + h / 2, 35, ink);
+        label(canvas, title, x + 57, y + h / 2 - 2, w - 69, 15, true, Color.BLACK, false);
+        label(canvas, state, x + 57, y + h / 2 + 15, w - 69, 12, false, 0x80000000, false);
     }
 
     /** The square media card: the art and the output at the top, the title, then the controls. */
@@ -866,7 +887,8 @@ public class QsStylePreviewView extends View {
         if (mRim != Color.TRANSPARENT) {
             outline(canvas, x, y, w, h, r, mRim);
         }
-        icon(canvas, i, x + w / 2, y + h - w / 2, mStyle == HYPEROS ? 34 : 25, ink);
+        final boolean isHyperOs = mStyle == HYPEROS;
+        icon(canvas, i, x + w / 2, y + h - w * (isHyperOs ? .43f : .5f), isHyperOs ? 34 : 25, ink);
     }
 
     /** The previous, play and next buttons of a media card. */
