@@ -15,17 +15,16 @@ import androidx.preference.PreferenceScreen
 import com.android.settings.R
 
 /** The options of the always-on display on the page of the lock screen. */
-class AodPreferences(private val context: Context, screen: PreferenceScreen) {
+class AodPreferences(private val context: Context, private val screen: PreferenceScreen) {
     private val config = AmbientDisplayConfiguration(context)
     private val user = UserHandle.myUserId()
     private val showMode: ListPreference = screen.findPreference(KEY_SHOW_MODE)!!
     private val clock: ListPreference = screen.findPreference(KEY_CLOCK)!!
     private val clockColor: Preference = screen.findPreference(KEY_CLOCK_COLOR)!!
-    private val batterySaver: Preference = screen.findPreference(KEY_BATTERY_SAVER)!!
 
     init {
         if (!config.alwaysOnAvailable()) {
-            screen.removePreferenceRecursively(KEY_CATEGORY)
+            for (key in CATEGORIES) screen.removePreferenceRecursively(key)
         } else {
             setUpShowMode()
             setUpClock()
@@ -62,9 +61,13 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
                         put(Settings.Secure.DOZE_ENABLED, 1)
                     }
             }
+            updateLater()
             true
         }
     }
+
+    /** Other rows depend on a value that is stored after its listener was asked. */
+    private fun updateLater() = context.mainExecutor.execute(::update)
 
     private fun tapLabel(): Int? {
         val canTap = config.tapSensorAvailable() || config.doubleTapSensorAvailable()
@@ -96,35 +99,27 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
         if (!config.alwaysOnAvailable()) return
         val isOn =
             config.alwaysOnEnabled(user) ||
-                Settings.Secure.getIntForUser(
-                    context.contentResolver,
-                    Settings.Secure.DOZE_ALWAYS_ON_AUTO_MODE,
-                    0,
-                    user,
-                ) != 0
-        showMode.isEnabled = isOn
-        batterySaver.isEnabled = isOn
+                isSet(Settings.Secure.DOZE_ALWAYS_ON_AUTO_MODE) ||
+                isSet(Settings.Secure.DOZE_ON_CHARGE)
+        for (key in KEYS) screen.findPreference<Preference>(key)?.isEnabled = isOn
         showMode.summary = if (isOn) "%s" else context.getString(R.string.aod_is_off)
 
         // Google's clock has its own look there.
-        val hasOwnClock =
-            Settings.Secure.getIntForUser(
-                context.contentResolver,
-                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
-                GOOGLE_CLOCK,
-                user,
-            ) != GOOGLE_CLOCK
+        val hasOwnClock = isSet(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE)
         clock.isEnabled = isOn && hasOwnClock
         clockColor.isEnabled = isOn && hasOwnClock
         clock.summary = if (hasOwnClock) "%s" else context.getString(R.string.aod_clock_needs_style)
     }
+
+    private fun isSet(key: String, default: Int = 0) =
+        Settings.Secure.getIntForUser(context.contentResolver, key, default, user) != 0
 
     private fun put(key: String, value: Int) {
         Settings.Secure.putIntForUser(context.contentResolver, key, value, user)
     }
 
     companion object {
-        private const val KEY_CATEGORY = "aod_category"
+        private val CATEGORIES = listOf("aod_category", "aod_look_category")
         private const val KEY_SHOW_MODE = "doze_always_on_show_mode"
         private const val KEY_CLOCK = "aod_clock_style"
         private const val KEY_CLOCK_COLOR = "aod_clock_color"
@@ -141,17 +136,18 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
         /** The layouts of these have thinner digits or an outline for the always-on display. */
         private val THIN_ON_AOD = setOf(45, 84, 85) + (93..105)
 
+        private val KEYS =
+            listOf(
+                KEY_SHOW_MODE,
+                KEY_CLOCK,
+                KEY_CLOCK_COLOR,
+                KEY_BATTERY_SAVER,
+            )
+
         /** What the search in Settings must not find on this device. */
         @JvmStatic
         fun nonIndexableKeys(context: Context): List<String> =
             if (AmbientDisplayConfiguration(context).alwaysOnAvailable()) emptyList()
-            else
-                listOf(
-                    KEY_CATEGORY,
-                    KEY_SHOW_MODE,
-                    KEY_CLOCK,
-                    KEY_CLOCK_COLOR,
-                    KEY_BATTERY_SAVER,
-                )
+            else CATEGORIES + KEYS
     }
 }
