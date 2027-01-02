@@ -138,6 +138,10 @@ public class QsStylePreviewView extends View {
         "quick_settings_hotspot_label", "quick_settings_ui_mode_night_label",
     };
     private static final int TILES = LABELS.length;
+    // The card of One UI, in its order
+    private static final int[] ONE_UI_TILES = {
+        ROTATE, AIRPLANE, FLASHLIGHT, HOTSPOT, BATTERY, MODES, ALARM, RECORD,
+    };
     private static final boolean[] ON = {
         true, true, false, false, false, true, false, false, false, false, false, false,
     };
@@ -161,6 +165,7 @@ public class QsStylePreviewView extends View {
     private static final int COLOROS_BLUE = 0xFF0066FF;
     private static final int COLOROS_WHITE = 0xCCFFFFFF;
     private static final int COLOROS_RED = 0xFFDB382C;
+    private static final int COLOROS_GREEN = 0xFF2E9E2E;
     private static final int HARMONY_BLUE = 0xFF0A59F7;
     private static final int HYPEROS_BLUE = 0xFF3482FF;
     private static final int HYPEROS_GREEN = 0xFF1DCD3A;
@@ -412,12 +417,12 @@ public class QsStylePreviewView extends View {
     /** The space beside the tiles of a panel, which its picture leaves out as the header above. */
     private float panelSide() {
         switch (mStyle) {
-            case COLOROS: return 24.7f;
+            case COLOROS: return 22.3f;
             case NOTHING: return 32;
             case MYUI: return 20.6f;
             case HARMONY: return 18.5f;
             case HYPEROS: return 37.8f;
-            default: return 16.5f;
+            default: return 17.8f;
         }
     }
 
@@ -540,12 +545,12 @@ public class QsStylePreviewView extends View {
         }
     }
 
-    // ColorOS: the network pills, the media card beside two tall sliders, the devices and the
-    // sound mode, then round tiles with their names below.
+    // ColorOS: the network pills, the media card beside two tall sliders, the sound modes and the
+    // mobile data, then round tiles with their names below.
     private void drawColorOS(Canvas canvas) {
         final float side = panelSide();
         final float cell = 77.9f;
-        final float step = cell + 17;
+        final float step = cell + 18.6f;
         final float wide = cell + step;
         final float right = side + step * 2;
 
@@ -559,19 +564,19 @@ public class QsStylePreviewView extends View {
 
         y += step * 2;
         surface(canvas, side, y, wide, cell, cell / 2);
-        mPaint.setColor(mChip);
-        canvas.drawCircle(d(side + 39), d(y + cell / 2), d(26.5f), mPaint);
-        ring(canvas, side + 39, y + cell / 2, 13, mInk);
-        ring(canvas, side + 39, y + cell / 2, 6, mInk);
-        label(canvas, text("modular_qs_devices"), side + 75, y + cell / 2 + 5, wide - 85, 14, true,
-                mInk, false);
+        mPaint.setColor(mActive);
+        canvas.drawCircle(d(side + 30.5f), d(y + cell / 2), d(26.5f), mPaint);
+        icon(canvas, RING, side + 30.5f, y + cell / 2, 26,
+                mWhiteCircles ? COLOROS_RED : Color.WHITE);
+        icon(canvas, VIBRATE, side + wide / 2, y + cell / 2, 26, mInk);
+        icon(canvas, SILENT, side + wide - 36, y + cell / 2, 26, mInk);
         surface(canvas, right, y, wide, cell, cell / 2);
         mPaint.setColor(mActive);
-        canvas.drawCircle(d(right + wide / 2), d(y + cell / 2), d(31), mPaint);
-        icon(canvas, RING, right + 38, y + cell / 2, 26, mInk);
-        icon(canvas, VIBRATE, right + wide / 2, y + cell / 2, 26,
-                mWhiteCircles ? COLOROS_RED : Color.WHITE);
-        icon(canvas, SILENT, right + wide - 38, y + cell / 2, 26, mInk);
+        canvas.drawCircle(d(right + 39), d(y + cell / 2), d(26.5f), mPaint);
+        icon(canvas, MOBILE_DATA, right + 39, y + cell / 2, 30,
+                mWhiteCircles ? COLOROS_GREEN : Color.WHITE);
+        label(canvas, text("quick_settings_cellular_detail_title"), right + 75, y + cell / 2 + 5,
+                wide - 85, 14, true, mInk, false);
 
         y += step;
         for (int k = 0; k < 8; k++) {
@@ -691,22 +696,22 @@ public class QsStylePreviewView extends View {
     // sliders with a round button each, then the media pill.
     private void drawOneUi(Canvas canvas) {
         final float side = panelSide();
-        final float gap = 8;
-        final float cell = 88.9f;
-        final float height = 71.1f;
+        final float gap = 10.5f;
+        final float cell = 86.2f;
+        final float height = 78.1f;
         final float wide = cell * 2 + gap;
         final float width = wide * 2 + gap;
         final float card = height * 2 + gap;
         float y = 0;
 
         for (int i = WIFI; i <= BLUETOOTH; i++) {
-            wideTile(canvas, i, side + i * (wide + gap), y, wide, height, 47, 28);
+            wideTile(canvas, i, side + i * (wide + gap), y, wide, height, 48, 29);
         }
         y += height + gap;
-        surface(canvas, side, y, width, card, 34);
-        for (int k = 0; k < 8; k++) {
-            roundTile(canvas, MODES + k, side + width * (k % 4 + .5f) / 4,
-                    y + card / 2 + (k < 4 ? -33 : 33), 22, 26);
+        surface(canvas, side, y, width, card, height / 2);
+        for (int k = 0; k < ONE_UI_TILES.length; k++) {
+            roundTile(canvas, ONE_UI_TILES[k], side + width * (.1555f + k % 4 * .2297f),
+                    y + card / 2 + (k < 4 ? -34 : 34), 24, 29);
         }
         mPaint.setColor(alpha(mInk, .5f));
         round(canvas, side + width / 2 - 15, y + card - 10, side + width / 2 + 15, y + card - 7,
@@ -714,9 +719,9 @@ public class QsStylePreviewView extends View {
 
         y += card + gap;
         final float sliderWidth = cell * 3 + gap * 2;
-        final float sliderHeight = 58.6f;
+        final float sliderHeight = height * .88f;
         final float button = side + width - cell / 2;
-        final float buttonRadius = 31.1f;
+        final float buttonRadius = sliderHeight / 2;
         for (int k = 0; k < 2; k++) {
             final float middle = y + height / 2;
             final float top = middle - sliderHeight / 2;
@@ -730,12 +735,14 @@ public class QsStylePreviewView extends View {
             final boolean on = k == 1 || isNight();
             tileSurface(canvas, button - buttonRadius, middle - buttonRadius, buttonRadius * 2,
                     buttonRadius * 2, buttonRadius, on);
-            icon(canvas, k == 1 ? VIBRATE : DARK, button, middle, 36, on ? mInkOnActive : mInk);
+            icon(canvas, k == 1 ? VIBRATE : DARK, button, middle, 31, on ? mInkOnActive : mInk);
             y += height + gap;
         }
 
-        // It is as high as the card of tiles, and has its buttons below what there is to see.
-        mediaRow(canvas, side, y, width, card, 34, 36);
+        surface(canvas, side, y, width, height, height / 2);
+        icon(canvas, NOTE, side + 32, y + height / 2, 24, mInk);
+        label(canvas, text("qs_media_play_last"), side + 50, y + height / 2 + 5, 200, 13.5f, true,
+                mInk, false);
     }
 
     // HyperOS: two network cards, the media card beside two tall sliders, the card of the devices,
@@ -803,14 +810,8 @@ public class QsStylePreviewView extends View {
 
     /** The low media card while nothing plays: the title and the button for the output. */
     private void mediaRow(Canvas canvas, float x, float y, float w, float h, float r) {
-        mediaRow(canvas, x, y, w, h, r, h / 2);
-    }
-
-    /** The same with its line of text {@code line} below the upper edge. */
-    private void mediaRow(Canvas canvas, float x, float y, float w, float h, float r,
-            float line) {
         surface(canvas, x, y, w, h, r);
-        final float middle = y + line;
+        final float middle = y + h / 2;
         icon(canvas, NOTE, x + 36, middle, 18, mInk);
         label(canvas, text("qs_media_tile_idle"), x + 52, middle + 5, 180, 14, true, mInk, false);
         final float right = x + w - 26;
@@ -907,14 +908,6 @@ public class QsStylePreviewView extends View {
         mPaint.setStyle(Paint.Style.STROKE);
         mPaint.setStrokeWidth(d(1.8f));
         round(canvas, cx - 7, cy - 11, cx + 7, cy + 11, 3);
-        mPaint.setStyle(Paint.Style.FILL);
-    }
-
-    private void ring(Canvas canvas, float cx, float cy, float r, int color) {
-        mPaint.setColor(color);
-        mPaint.setStyle(Paint.Style.STROKE);
-        mPaint.setStrokeWidth(d(2));
-        canvas.drawCircle(d(cx), d(cy), d(r), mPaint);
         mPaint.setStyle(Paint.Style.FILL);
     }
 
