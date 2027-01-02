@@ -2455,7 +2455,8 @@
     <string name="lock_editor_font_info">The picture shows the new font after you apply it.</string>
     <string name="lock_editor_choose_picture">Choose a picture</string>
     <string name="lock_editor_choose_picture_summary">For the lock screen only</string>
-    <string name="lock_editor_depth_summary">Puts the subject of the wallpaper in front of the clock. If there is none yet, it is cut out after you apply.</string>
+    <string name="lock_editor_depth_summary">Puts the subject of the wallpaper in front of the clock.</string>
+    <string name="lock_editor_clock_hidden">The subject hides much of the clock, so the time is hard to read. Try another clock, a smaller one or another picture.</string>
     <!-- Opens the app of the phone for wallpapers -->
     <string name="lock_editor_wallpaper_picker">Wallpaper and style</string>
     <string name="lock_editor_system_lock_screen">Lock screen and always-on display</string>

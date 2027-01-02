@@ -6,12 +6,17 @@
 package org.synkaeon.settings.fragments.lockscreen.editor
 
 import android.app.Application
+import android.app.WallpaperManager
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
+import android.util.Size
+import android.view.WindowManager
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -19,10 +24,13 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.android.settings.R
 import com.android.settingslib.utils.ThreadUtils
+import com.android.settingslib.wallpaper.WallpaperEffects
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -30,11 +38,13 @@ import kotlinx.coroutines.withContext
 import org.synkaeon.settings.fragments.lockscreen.SystemLockScreenView
 import org.synkaeon.settings.preferences.LockClockFonts
 import org.synkaeon.settings.utils.DeviceSettingStore
+import org.synkaeon.settings.utils.LockWallpaper
 import org.synkaeon.settings.utils.Option
 import org.synkaeon.settings.utils.OptionCatalog
 import org.synkaeon.settings.utils.OptionPage
 import org.synkaeon.settings.utils.SettingKey
 import org.synkaeon.settings.utils.SettingValues
+import org.synkaeon.settings.utils.SubjectCover
 
 /** The lock screen that the editor shows. Only [apply] changes the real one. */
 class EditorViewModel(application: Application) : AndroidViewModel(application) {
@@ -47,6 +57,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val looksOnDisk by lazy { LookStore.of(context) }
     /** One after the other, as they share [draftDir]. */
     private val fileWork = Mutex()
+    private val cutWork = Mutex()
 
     private var stored by mutableStateOf<Map<SettingKey, String?>>(emptyMap())
     private var defaults by mutableStateOf<Map<SettingKey, String>>(emptyMap())
@@ -84,6 +95,24 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
 
     private var storedFont by mutableStateOf<String?>(null)
     private var storedSubject by mutableStateOf<File?>(null)
+    private var isStoredLockLive by mutableStateOf(false)
+
+    /** Whether the home screen has a live wallpaper, which draws itself. */
+    var isHomeScreenLive by mutableStateOf(false)
+        private set
+
+    /** A subject that only the picture has. SystemUI gets one that is cut out after applying. */
+    private var cutSubject by mutableStateOf<File?>(null)
+    /** What [cutSubject] belongs to: the wallpaper of a draft, or a [wallpaperGeneration]. */
+    private var cutFrom: Any? = null
+    private var cutJob: Job? = null
+
+    /** While the subject of the wallpaper is looked for. */
+    var isCuttingOut by mutableStateOf(false)
+        private set
+
+    /** The part of the clock behind the subject, as the picture measures it. */
+    var coveredClock by mutableFloatStateOf(0f)
 
     var favorites by mutableStateOf(readFavorites())
         private set
@@ -106,8 +135,18 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         get() = draft.wallpaper
     val subject: File?
         get() =
-            if (LookPicture.SUBJECT in draft.pictures) draft.pictures[LookPicture.SUBJECT]
-            else storedSubject
+            (if (LookPicture.SUBJECT in draft.pictures) draft.pictures[LookPicture.SUBJECT]
+            else storedSubject) ?: cutSubject
+    val isLockScreenLive: Boolean
+        get() = draft.wallpaper?.let { it.live != null } ?: isStoredLockLive
+    val isClockHidden: Boolean
+        get() = isDepthOn && subject != null && SubjectCover.hidesClock(coveredClock)
+    private val isDepthOn: Boolean
+        get() = isOn(EditorOptions.DEPTH_ENABLED)
+
+    /** What is drawn into the picture. */
+    val effects: WallpaperEffects
+        get() = if (isLockScreenLive) WallpaperEffects() else effectsOf(::valueOf)
     val clockStyle: Int
         get() = valueOf(EditorOptions.CLOCK_STYLE)?.toIntOrNull() ?: 0
 
@@ -135,28 +174,47 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private suspend fun reload() {
         val (values, font, subject) = withContext(Dispatchers.IO) {
             Triple(
-                SettingValues.read(store, LookPart.allKeys(context)),
+                // The home screen is not part of a look, but one of its settings is on a tab
+                SettingValues.read(store, LookPart.allKeys(context) + EditorOptions.GLASS_HOME),
                 phone.font(),
                 phone.pictureOf(LookPicture.SUBJECT),
             )
         }
+        val (isLockLive, isHomeLive) = withContext(Dispatchers.IO) {
+            Pair(
+                LockWallpaper.isLive(context, WallpaperManager.FLAG_LOCK),
+                LockWallpaper.isLive(context, WallpaperManager.FLAG_SYSTEM),
+            )
+        }
+        isStoredLockLive = isLockLive
+        isHomeScreenLive = isHomeLive
         stored = values
         storedFont = font
         storedSubject = subject
         draft = draft.copy(values = draft.values.filter { (key, value) -> !isStored(key, value) })
         wallpaperGeneration++
+        cutOutIfNeeded()
     }
 
     /** What the picture shows for [key]: of the draft, else what is stored, else the default. */
     fun valueOf(key: SettingKey): String? =
         (if (key in draft.values) draft.values[key] else stored[key]) ?: defaults[key]
 
+    private fun isOn(key: SettingKey) = valueOf(key).let { it != null && it != "0" }
+
     fun set(key: SettingKey, value: String) {
-        val rest = draft.values - key
+        val changes = LookRules.settle(draft.values + (key to value), key) { valueOf(it) }
+        val turnedOff = changes.keys.filter { it != key && isOn(it) && changes[it] == "0" }
+        if (EditorOptions.DEPTH_ENABLED in turnedOff) {
+            message = R.string.wallpaper_depth_is_off_now
+        } else if (turnedOff.isNotEmpty()) {
+            message = R.string.wallpaper_glass_is_off_now
+        }
         draft = draft.copy(
-            values = if (isStored(key, value)) rest else rest + (key to value),
+            values = changes.filter { (changed, new) -> !isStored(changed, new) },
             lookId = null,
         )
+        cutOutIfNeeded()
     }
 
     private fun isStored(key: SettingKey, value: String?) =
@@ -169,13 +227,87 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     /** Shows [look] instead of all that was changed so far. */
     fun choose(look: Look) {
         draft = Draft(
-            values = look.values.filter { (key, value) -> stored[key] != value },
+            values = LookRules.settle(look.values) { stored[it] }
+                .filter { (key, value) -> stored[key] != value },
             font = look.font?.takeIf { canChangeFont && it != storedFont },
             wallpaper = look.wallpaper,
             pictures = look.pictures,
             lookId = look.id,
         )
+        cutOutIfNeeded()
     }
+
+    fun effectsOf(look: Look): WallpaperEffects =
+        if (look.wallpaper?.live != null || look.wallpaper == null && isStoredLockLive) {
+            WallpaperEffects()
+        } else {
+            effectsOf { look.values[it] }
+        }
+
+    private fun effectsOf(valueOf: (SettingKey) -> String?): WallpaperEffects {
+        val depth = valueOf(EditorOptions.DEPTH_ENABLED)
+        return WallpaperEffects.read(
+            isLockScreen = true, isDepthOn = depth != null && depth != "0",
+        ) {
+            valueOf(SettingKey.secure(it))?.toIntOrNull()
+        }
+    }
+
+    /**
+     * Shows the depth effect before it is applied. Turns it off if the picture has no subject, as
+     * it would show nothing.
+     */
+    private fun cutOutIfNeeded() {
+        val from: Any = draft.wallpaper ?: wallpaperGeneration
+        if (from != cutFrom) {
+            cutJob?.cancel()
+            isCuttingOut = false
+            cutSubject = null
+            cutFrom = null
+        }
+        if (!isDepthOn || subject != null || isLockScreenLive || isCuttingOut) return
+        if (cutFrom != null) {
+            turnOffWithoutSubject()
+            return
+        }
+        cutFrom = from
+        isCuttingOut = true
+        val wallpaper = draft.wallpaper
+        cutJob = viewModelScope.launch {
+            val file = withContext(Dispatchers.IO) { cutWork.withLock { cutOut(wallpaper) } }
+            if (!isActive) return@launch
+            isCuttingOut = false
+            cutSubject = file
+            if (file == null && isDepthOn) turnOffWithoutSubject()
+        }
+    }
+
+    /** What was on before the editor was opened only changes if the user changes something. */
+    private fun turnOffWithoutSubject() {
+        if (EditorOptions.DEPTH_ENABLED !in draft.values && draft.wallpaper == null) return
+        set(EditorOptions.DEPTH_ENABLED, "0")
+        message = R.string.depthwall_no_subject
+    }
+
+    private fun cutOut(wallpaper: LookWallpaper?): File? =
+        try {
+            val bounds =
+                context.getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
+            val size = Size(bounds.width() / 2, bounds.height() / 2)
+            EditorPictureLoader(context).cutOut(wallpaper, size)?.let { subject ->
+                draftDir.mkdirs()
+                val file = File(draftDir, "cut-${System.currentTimeMillis()}.png")
+                file.outputStream().use { subject.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                subject.recycle()
+                file
+            }
+        } catch (e: IOException) {
+            Log.w(TAG, "Cannot show the subject", e)
+            null
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Cannot show the subject", e)
+            null
+        }
 
     /** The look [step] places after the chosen one, for swiping. */
     fun chooseNext(step: Int) {
@@ -200,6 +332,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                 pictures = draft.pictures + (LookPicture.SUBJECT to null),
                 lookId = null,
             )
+            cutOutIfNeeded()
         }
         null
     }
@@ -212,7 +345,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                 draftDir.mkdirs()
                 looksOnDisk.save(phone.read(Look.Kind.BEFORE, "", draftDir))
             }
-            val result = LookApplier(store, phone).apply(look)
+            var result = LookApplier(store, phone).apply(look)
+            if (result == LookApplier.Result.DONE && !separate()) {
+                result = LookApplier.Result.PARTLY
+            }
             if (result != LookApplier.Result.NO_WALLPAPER) phone.cutOutIfMissing()
             withContext<Unit>(Dispatchers.Main) {
                 when (result) {
@@ -233,6 +369,20 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    /** Gives the lock screen its own wallpaper if it cannot share the one of the home screen now. */
+    private fun separate(): Boolean {
+        if (!LockWallpaper.needsOwn(context) { store[it] }) return true
+        return try {
+            LockWallpaper.separate(context)
+        } catch (e: IOException) {
+            Log.w(TAG, "The lock screen gets no wallpaper of its own", e)
+            false
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "The lock screen gets no wallpaper of its own", e)
+            false
+        }
+    }
+
     /** Keeps what the picture shows as a look of its own, without applying it. */
     fun saveLook(name: String) {
         val changes = draft
@@ -242,7 +392,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             val now = phone.read(Look.Kind.SAVED, name, draftDir)
             val saved = looksOnDisk.save(
                 now.copy(
-                    values = now.values + changes.values,
+                    values = now.values + (changes.values - EditorOptions.GLASS_HOME),
                     font = changes.font ?: now.font,
                     wallpaper = changes.wallpaper ?: now.wallpaper,
                     pictures = now.pictures + changes.pictures,
@@ -296,7 +446,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         val isGoogleClock = clockStyle == 0
         val face = EditorOptions.CLOCK_FACE
         return SystemLockScreenView.Extras(
-            colors = picture?.colors.takeIf { wallpaper != null || isGoogleClock },
+            colors = picture?.colors.takeIf {
+                wallpaper != null || isGoogleClock ||
+                    EditorOptions.GLASS.any { it.key in draft.values }
+            },
             clockFace =
                 if (isGoogleClock && face in draft.values) draft.values[face] ?: DEFAULT_FACE
                 else null,
@@ -374,7 +527,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         )
         val TABLES = listOf(
             EditorOptions.CLOCK, EditorOptions.WIDGETS, EditorOptions.SHORTCUTS,
-            EditorOptions.DEPTH, EditorOptions.NOTIFICATIONS, EditorOptions.AOD,
+            EditorOptions.GLASS, EditorOptions.DEPTH, EditorOptions.NOTIFICATIONS, EditorOptions.AOD,
         )
     }
 }

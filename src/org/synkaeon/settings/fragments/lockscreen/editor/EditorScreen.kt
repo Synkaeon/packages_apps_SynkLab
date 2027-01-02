@@ -239,7 +239,11 @@ private fun LockScreenPicture(
             },
         ) {
             AndroidView(
-                factory = { EditorPictureView(it) },
+                factory = { context ->
+                    EditorPictureView(context).apply {
+                        onClockCovered = { viewModel.coveredClock = it }
+                    }
+                },
                 modifier = Modifier.fillMaxSize(),
                 update = { view ->
                     // SystemUI needs the colors of the picture before it starts
@@ -265,9 +269,13 @@ private fun rememberPicture(viewModel: EditorViewModel, width: Dp, height: Dp): 
     var picture by remember { mutableStateOf<EditorPicture?>(null) }
     val wallpaper = viewModel.wallpaper
     val subject = viewModel.subject
-    LaunchedEffect(wallpaper, subject, viewModel.wallpaperGeneration, size, viewModel.isReady) {
+    val effects = viewModel.effects
+    LaunchedEffect(
+        wallpaper, subject, effects, viewModel.wallpaperGeneration, size, viewModel.isReady,
+    ) {
         if (viewModel.isReady && size.width > 0 && size.height > 0) {
-            picture = withContext(Dispatchers.IO) { loader.load(wallpaper, subject, size) }
+            picture =
+                withContext(Dispatchers.IO) { loader.load(wallpaper, subject, size, effects) }
         }
     }
     return picture
