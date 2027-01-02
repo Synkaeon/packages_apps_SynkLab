@@ -328,7 +328,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                     val hex = try {
                         String.format(
                             "%06X",
-                            0xFFFFFF and requireContext().getColor(android.R.color.system_accent1_500)
+                            0xFFFFFF and requireContext().applicationContext.getColor(android.R.color.system_accent1_500)
                         )
                     } catch (e: Exception) {
                         "6750A4"

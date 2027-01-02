@@ -86,7 +86,7 @@ public class VolumePanelPreviewView extends View {
         mSurfaceContainerHighest =
                 context.getColor(com.android.internal.R.color.materialColorSurfaceContainerHighest);
         mSelection = context.getColor(android.R.color.system_accent1_200);
-        mAccent500 = context.getColor(android.R.color.system_accent1_500);
+        mAccent500 = context.getApplicationContext().getColor(android.R.color.system_accent1_500);
         mPaint.setTextAlign(Paint.Align.CENTER);
         // The thumbnails round themselves; the full preview is clipped by its PreviewStage.
         setOutlineProvider(new ViewOutlineProvider() {

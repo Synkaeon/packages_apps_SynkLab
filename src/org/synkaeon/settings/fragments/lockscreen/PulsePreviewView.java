@@ -127,7 +127,7 @@ public class PulsePreviewView extends View {
     public PulsePreviewView(Context context, AttributeSet attrs) {
         super(context, attrs);
         mDensity = context.getResources().getDisplayMetrics().density;
-        mAccent = context.getColor(android.R.color.system_accent1_100);
+        mAccent = context.getApplicationContext().getColor(android.R.color.system_accent1_100);
         mFade.setColor(Color.argb(200, 255, 255, 255));
         mFade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY));
         mLinePaint.setStyle(Paint.Style.STROKE);

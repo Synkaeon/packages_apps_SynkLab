@@ -188,8 +188,8 @@ data class GlassPreviewState(
                 lockBlurPercent = secure(KEY_LOCK_BLUR, 100),
                 hasGlassTabBars = secure(KEY_TAB_BARS, 0) != 0,
                 blurTint = blur.resolveTint(context, 0),
-                accentTint = context.getColor(android.R.color.system_accent1_500),
-                secondaryTint = context.getColor(android.R.color.system_accent2_500),
+                accentTint = context.applicationContext.getColor(android.R.color.system_accent1_500),
+                secondaryTint = context.applicationContext.getColor(android.R.color.system_accent2_500),
                 rim = blur.rim,
             )
         }
