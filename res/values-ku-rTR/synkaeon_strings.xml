@@ -842,17 +842,11 @@
     <string name="wallpaper_styles_title">شێوازەکانی وێنەی پاشبنەما</string>
     <string name="wallpaper_settings_summary">ڕێکخستنی شێواز و کاریگەرییەکانی وێنەی پشتێنە</string>
     <string name="wallpaper_blur_title">کاریگەریی لێڵکردن</string>
-    <string name="wallpaper_blur_filter">جۆری لێڵکردن</string>
-    <string name="wallpaper_effects_title">کاریگەرییە بینراوەکان</string>
     <string name="wallpaper_effect_type_title">جۆری کاریگەری</string>
-    <string name="wallpaper_effect_target_title">جێبەجێکردنی کاریگەری لەسەر</string>
-    <string name="wallpaper_dim_title">کاریگەریی تاریککردن</string>
     <string name="wallpaper_dim_level_title">ئاستی تاریککردن</string>
     <string name="glass_blur">لێڵی شووشەیی</string>
     <string name="frosted_blur">لێڵی بەستوو (Frosted)</string>
     <string name="wallpaper_dim_level_summary">دیاریکردنی ئاستی تاریککردنی وێنەی پاشبنەما</string>
-    <string name="wallpaper_styles_footer">بۆ ئەوەی شێوازەکانی وێنەی پشتێنە بە دروستی کار بکەن، وێنەی ڕوونمای قوفڵ و ڕوونمای سەرەکی بە جیا دابنێ. بەکارهێنانی هەمان وێنە ئاساییە، بەڵام لە یەک کاتدا بۆ هەردووکیان جێبەجێی مەکە. ئەمە پێویست نییە کاتێک بژاردەی \"هەردووکیان\" بەکاردەهێنیت بۆ شێوازی لێڵکردن یان تاریککردن.</string>
-    <string name="wallpaper_performance_warning">⚠ تێبینیی ئاستی کارکردن: ئەم کاریگەرییانە پێویستیان بە سەرچاوەی زۆرە و لەوانەیە کار بکەنە سەر ئاستی کارکردنی ئامێرە لاوازەکان. کاریگەرییەکان لەوانەیە ببنە هۆی خاوبوونەوە، خەرجکردنی باتری، یان گیرکردن لە مۆبایلە کۆنەکاندا.</string>
     <string name="wallpaper_saturation_title">ئاستی تێریی ڕەنگ</string>
     <string name="wallpaper_saturation_summary">زیادکردن یان کەمکردنەوەی چڕیی ڕەنگ</string>
     <string name="wallpaper_pixelation_size_title">قەبارەی پێکسڵەکان (Pixelation)</string>

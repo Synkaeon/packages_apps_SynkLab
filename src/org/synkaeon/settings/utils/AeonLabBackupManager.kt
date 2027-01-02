@@ -11,6 +11,7 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import com.android.settings.R
+import com.android.settingslib.wallpaper.WallpaperEffectKeys
 import org.json.JSONException
 import org.json.JSONObject
 import java.nio.ByteBuffer
@@ -120,6 +121,12 @@ object AeonLabBackupManager {
             if (value == null || key.table == SettingTable.PROPERTY && value.isEmpty()) continue
             entries[key] = value
         }
+        // Backups from before each user had their own effects of the wallpaper
+        val properties = settingsObj.optJSONObject(SettingTable.PROPERTY.id)
+        val effects = WallpaperEffectKeys.fromProperties {
+            properties?.optString(WallpaperEffectKeys.OLD_PREFIX + it)
+        }
+        for ((name, value) in effects) entries.putIfAbsent(SettingKey.secure(name), value)
         if (entries.isEmpty()) {
             return ParseResult.Error(R.string.restore_no_settings)
         }
@@ -163,6 +170,7 @@ object AeonLabBackupManager {
     /** Services that their switches start, and that otherwise only start with the phone. */
     private fun startServices(context: Context) {
         WallpaperSubjectExtractorService.startIfAuto(context, extractNow = true)
+        LockWallpaper.separateIfNeeded(context)
         if (Settings.System.getInt(context.contentResolver, "lock_glymps_enabled", 0) == 1) {
             try {
                 context.startService(Intent().setClassName("com.android.systemui",

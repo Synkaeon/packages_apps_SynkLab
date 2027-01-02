@@ -1244,17 +1244,11 @@
     <string name="wallpaper_styles_title">Estilos de papel de parede</string>
     <string name="wallpaper_settings_summary">Configurar estilos e efeitos de papel de parede</string>
     <string name="wallpaper_blur_title">Efeito de desfoque</string>
-    <string name="wallpaper_blur_filter">Tipo de desfoque</string>
-    <string name="wallpaper_effects_title">Efeitos visuais</string>
     <string name="wallpaper_effect_type_title">Tipo de efeito</string>
-    <string name="wallpaper_effect_target_title">Aplicar efeito a</string>
-    <string name="wallpaper_dim_title">Efeito de escurecimento</string>
     <string name="wallpaper_dim_level_title">Nível de escurecimento</string>
     <string name="glass_blur">Desfoque de vidro</string>
     <string name="frosted_blur">Desfoque fosco</string>
     <string name="wallpaper_dim_level_summary">Configurar o nível de escurecimento do papel de parede</string>
-    <string name="wallpaper_styles_footer">Para que os estilos de papel de parede funcionem de maneira eficaz, defina os papéis de parede da tela de bloqueio e da tela inicial separadamente. Usar a mesma imagem não é problema, mas evite aplicá-la nas duas ao mesmo tempo. Isso não é necessário ao usar a opção \"Ambos\" para estilos de desfoque ou de escurecimento.</string>
-    <string name="wallpaper_performance_warning">⚠ Aviso de desempenho: esses efeitos consomem muitos recursos e podem afetar o desempenho em dispositivos de baixo custo. Os efeitos podem causar atraso, consumo de bateria ou travamentos em telefones mais antigos.</string>
     <string name="wallpaper_saturation_title">Nível de saturação</string>
     <string name="wallpaper_saturation_summary">Aumentar ou reduzir a intensidade da cor</string>
     <string name="wallpaper_pixelation_size_title">Tamanho da pixelização</string>

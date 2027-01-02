@@ -322,14 +322,10 @@
     <string name="wallpaper_styles_title">Hintergrundbild  Stil</string>
     <string name="wallpaper_settings_summary">Hintergrundbilder Stile und Einstellungen konfigurieren</string>
     <string name="wallpaper_blur_title">Hintergrundbild Unschärfe</string>
-    <string name="wallpaper_blur_filter">Hintergrundbild Unschärfe Stil</string>
-    <string name="wallpaper_dim_title">Hintergrundbild abdunkeln</string>
     <string name="wallpaper_dim_level_title">Hintergrundbild Abdunklungsstärke</string>
     <string name="wallpaper_dim_level_summary">Hintergrundbild Abdunklungsstärke einstellen</string>
     <string name="glass_blur">Glasunschärfe</string>
     <string name="frosted_blur">Raureif-Unschärfe</string>
-    <string name="wallpaper_styles_footer">        damit Hintergrundbilder effektiv funktionieren müssen Benutzer die Hintergründe für den Sperrbildschirm und den Startbildschirm zu verschiedenen Zeiten festlegen.\nDas selbe Hintergrundbild kann verwendet werden, sollte aber nicht gleichzeitig auf den Sperrbildschirm und den Homescreen angewendet werden.\nDies ist optional, wenn Sie die BOTH OPTION für Wallpaper Unschärfe und Dimmen verwenden.
-    </string>
     <!-- Compact QS Media Player-->
     <string name="qs_compact_media_player_mode_title">Kompakter QS Media Player</string>
     <string name="qs_compact_media_player_mode_summary">Kompakter Modus für QuickSettings Media Player aktivieren</string>

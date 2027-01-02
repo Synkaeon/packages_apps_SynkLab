@@ -1018,18 +1018,11 @@
     <string name="wallpaper_styles_title">Stili sfondo</string>
     <string name="wallpaper_settings_summary">Configura stili e impostazioni dello sfondo</string>
     <string name="wallpaper_blur_title">Sfocatura dello sfondo</string>
-    <string name="wallpaper_blur_filter">Stile sfocatura sfondo</string>
-    <string name="wallpaper_effects_title">Effetti visivi</string>
     <string name="wallpaper_effect_type_title">Tipo di effetto</string>
-    <string name="wallpaper_effect_target_title">Applica effetto a</string>
-    <string name="wallpaper_dim_title">Oscuramento sfondo</string>
     <string name="wallpaper_dim_level_title">Livello oscuramento sfondo</string>
     <string name="glass_blur">Sfocatura vetro</string>
     <string name="frosted_blur">Sfocatura ghiacciata</string>
     <string name="wallpaper_dim_level_summary">Configura livello di oscuramento dello sfondo</string>
-    <string name="wallpaper_styles_footer">        Per il corretto funzionamento degli stili dello sfondo, gli utenti devono impostare gli sfondi per la schermata di blocco e quella home in momenti diversi.\nLo stesso sfondo può essere usato, ma non dovrebbe essere applicato sia alla schermata di blocco che alla schermata home allo stesso momento.\nQuesto è facoltativo quando si utilizza l\'opzione BOTH per sfocatura e stili di oscuramento.
-    </string>
-    <string name="wallpaper_performance_warning">⚠ Avviso sulle prestazioni: questi effetti richiedono molte risorse e possono influire sulle prestazioni dei dispositivi meno potenti. Sugli smartphone meno recenti possono causare rallentamenti, consumo della batteria o scatti.</string>
     <string name="wallpaper_saturation_title">Livello di saturazione</string>
     <string name="wallpaper_saturation_summary">Aumenta o riduci l\'intensità dei colori</string>
     <string name="wallpaper_pixelation_size_title">Dimensione della pixelizzazione</string>

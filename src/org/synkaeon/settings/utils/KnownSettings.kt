@@ -177,11 +177,6 @@ object KnownSettings {
         SettingTable.PROPERTY to setOf(
             "persist.sys.ax_emoji_style",
             "persist.sys.bootanimation_style",
-            "persist.sys.wallpaper.dim_level",
-            "persist.sys.wallpaper.pixelation_size",
-            "persist.sys.wallpaper.posterize_levels",
-            "persist.sys.wallpaper.saturation_level",
-            "persist.sys.wallpaper.vignette_intensity",
         ),
     )
 

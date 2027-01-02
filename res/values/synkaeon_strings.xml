@@ -1441,17 +1441,37 @@
     <string name="wallpaper_styles_title">Wallpaper styles</string>
     <string name="wallpaper_settings_summary">Configure wallpaper styles and effects</string>
     <string name="wallpaper_blur_title">Blur effect</string>
-    <string name="wallpaper_blur_filter">Blur type</string>
-    <string name="wallpaper_effects_title">Visual effects</string>
     <string name="wallpaper_effect_type_title">Effect type</string>
-    <string name="wallpaper_effect_target_title">Apply effect to</string>
-    <string name="wallpaper_dim_title">Dim effect</string>
     <string name="wallpaper_dim_level_title">Dim level</string>
     <string name="glass_blur">Glass blur</string>
     <string name="frosted_blur">Frosted blur</string>
     <string name="wallpaper_dim_level_summary">Configure wallpaper dim level</string>
-    <string name="wallpaper_styles_footer">For wallpaper styles to work effectively, set the lock screen and home screen wallpapers separately. Using the same image is fine, but avoid applying it to both at the same time. This is not required when using the "Both" option for blur or dim styles.</string>
-    <string name="wallpaper_performance_warning">⚠ Performance notice: These effects are resource-intensive and may impact performance on low-end devices. Effects may cause lag, battery drain, or stuttering on older phones.</string>
+    <string name="wallpaper_lock_title">Lock screen</string>
+    <string name="wallpaper_home_title">Home screen</string>
+    <string name="wallpaper_numbers_title">Strength</string>
+    <!-- No glass, no frame or no blur -->
+    <string name="wallpaper_none">None</string>
+    <string name="wallpaper_glass_title">Glass</string>
+    <string name="wallpaper_glass_home_title">Glass on the home screen</string>
+    <!-- Patterns of the glass that the wallpaper is seen through -->
+    <string name="wallpaper_glass_reeded">Reeded</string>
+    <string name="wallpaper_glass_wide">Wide</string>
+    <string name="wallpaper_glass_waves">Waves</string>
+    <string name="wallpaper_glass_grid">Grid</string>
+    <string name="wallpaper_glass_lens">Lens</string>
+    <string name="wallpaper_glass_strength_title">Glass strength</string>
+    <string name="wallpaper_glass_strength_summary">How much the glass bends the picture</string>
+    <string name="wallpaper_frame_title">Photo frame</string>
+    <!-- Color of the frame -->
+    <string name="wallpaper_frame_light">Light</string>
+    <string name="wallpaper_frame_dark">Dark</string>
+    <string name="wallpaper_frame_picture">Color of the picture</string>
+    <string name="wallpaper_depth_note_title">Depth wallpaper is on</string>
+    <string name="wallpaper_depth_note">It shows the picture without effects on the lock screen. If you choose one here, it turns off.</string>
+    <string name="wallpaper_depth_is_off_now">Depth wallpaper is off now. It does not work together with effects on the lock screen.</string>
+    <string name="wallpaper_glass_is_off_now">Glass and the photo frame are off now. They do not work together with the depth wallpaper.</string>
+    <string name="wallpaper_live_note">A live wallpaper draws itself, so it has no effects.</string>
+    <string name="wallpaper_effects_footer">If both screens share a wallpaper and you choose different effects for them, the lock screen gets its own copy of it.</string>
     <string name="wallpaper_saturation_title">Saturation level</string>
     <string name="wallpaper_saturation_summary">Boost or reduce color intensity</string>
     <string name="wallpaper_pixelation_size_title">Pixelation size</string>

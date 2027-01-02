@@ -95,21 +95,6 @@
         <item>@string/status_bar_battery_percent_text_inside</item>
         <item>@string/status_bar_battery_percent_text_next</item>
     </string-array>
-    <string-array name="wallpaper_blur_entries">
-        <item>@string/disabled</item>
-        <item>@string/monet_engine_color_source_both</item>
-        <item>@string/monet_engine_color_source_lock</item>
-        <item>@string/monet_engine_color_source_home</item>
-    </string-array>
-    <string-array name="wallpaper_effect_target_entries">
-        <item>@string/monet_engine_color_source_both</item>
-        <item>@string/monet_engine_color_source_lock</item>
-        <item>@string/monet_engine_color_source_home</item>
-    </string-array>
-    <string-array name="wallpaper_blur_filter_entries">
-        <item>@string/glass_blur</item>
-        <item>@string/frosted_blur</item>
-    </string-array>
     <string-array name="ls_media_art_filter_entries">
         <item>@string/ls_media_art_filter_none</item>
         <item>@string/ls_media_art_filter_blur</item>

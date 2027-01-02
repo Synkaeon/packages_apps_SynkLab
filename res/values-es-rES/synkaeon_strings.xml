@@ -1273,17 +1273,11 @@ Suplantación avanzada (spoofing):
     <string name="wallpaper_styles_title">Estilos de fondo de pantalla</string>
     <string name="wallpaper_settings_summary">Configurar los estilos y ajustes del fondo de pantalla</string>
     <string name="wallpaper_blur_title">Desenfoque del fondo de pantalla</string>
-    <string name="wallpaper_blur_filter">Estilo de desenfoque de fondo de pantalla</string>
-    <string name="wallpaper_effects_title">Efectos visuales</string>
     <string name="wallpaper_effect_type_title">Tipo de efecto</string>
-    <string name="wallpaper_effect_target_title">Aplicar el efecto a</string>
-    <string name="wallpaper_dim_title">Fondo de pantalla atenuado</string>
     <string name="wallpaper_dim_level_title">Nivel de atenuación del fondo de pantalla</string>
     <string name="glass_blur">Desenfoque cristal</string>
     <string name="frosted_blur">Desenfoque esmerilado</string>
     <string name="wallpaper_dim_level_summary">Configurar el nivel de atenuación del fondo de pantalla</string>
-    <string name="wallpaper_styles_footer">Para que los estilos de fondo de pantalla funcionen de manera efectiva, los usuarios deben configurar los fondos de pantalla para la pantalla de bloqueo y la pantalla de inicio en diferentes momentos.\nSe puede usar el mismo fondo de pantalla, pero no debe aplicarse tanto a la pantalla de bloqueo como a la pantalla de inicio al mismo tiempo.\nEsto es opcional cuando se usa la OPCIÓN AMBOS para los estilos de fondo de pantalla borroso y tenue.    </string>
-    <string name="wallpaper_performance_warning">⚠ Aviso de rendimiento: estos efectos consumen muchos recursos y pueden afectar al rendimiento en dispositivos de gama baja. Los efectos pueden causar tirones, consumo de batería o saltos en teléfonos antiguos.</string>
     <string name="wallpaper_saturation_title">Nivel de saturación</string>
     <string name="wallpaper_saturation_summary">Aumenta o reduce la intensidad del color</string>
     <string name="wallpaper_pixelation_size_title">Tamaño del pixelado</string>

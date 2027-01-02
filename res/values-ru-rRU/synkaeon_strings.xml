@@ -1257,17 +1257,11 @@
     <string name="wallpaper_styles_title">Стили обоев</string>
     <string name="wallpaper_settings_summary">Настроить стили и эффекты обоев</string>
     <string name="wallpaper_blur_title">Размытие обоев</string>
-    <string name="wallpaper_blur_filter">Тип размытия</string>
-    <string name="wallpaper_effects_title">Визуальные эффекты</string>
     <string name="wallpaper_effect_type_title">Тип эффекта</string>
-    <string name="wallpaper_effect_target_title">Применить эффект к</string>
-    <string name="wallpaper_dim_title">Затемнение обоев</string>
     <string name="wallpaper_dim_level_title">Уровень затемнения обоев</string>
     <string name="glass_blur">Стеклянное размытие</string>
     <string name="frosted_blur">Морозное размытие</string>
     <string name="wallpaper_dim_level_summary">Настроить уровень затемнения обоев</string>
-    <string name="wallpaper_styles_footer">Чтобы стили обоев работали правильно, устанавливайте обои экрана блокировки и главного экрана отдельно. Можно использовать одно и то же изображение, но не устанавливайте его на оба экрана одновременно. Это не требуется при выборе варианта «Оба» для размытия или затемнения.</string>
-    <string name="wallpaper_performance_warning">⚠ Влияние на производительность: эти эффекты ресурсоёмки и могут снижать производительность маломощных устройств. На старых телефонах возможны задержки, повышенный расход заряда и рывки анимации.</string>
     <string name="wallpaper_saturation_title">Уровень насыщенности</string>
     <string name="wallpaper_saturation_summary">Увеличить или уменьшить интенсивность цвета</string>
     <string name="wallpaper_pixelation_size_title">Размер пикселей</string>

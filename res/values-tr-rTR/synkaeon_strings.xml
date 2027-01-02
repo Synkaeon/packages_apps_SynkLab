@@ -1249,17 +1249,11 @@
     <string name="wallpaper_styles_title">Duvar kağıdı stilleri</string>
     <string name="wallpaper_settings_summary">Duvar kağıdı stillerini ve ayarlarını yapılandırma</string>
     <string name="wallpaper_blur_title">Duvar kağıdı bulanıklığı</string>
-    <string name="wallpaper_blur_filter">Duvar kağıdı bulanıklaştırma stili</string>
-    <string name="wallpaper_effects_title">Görsel efektler</string>
     <string name="wallpaper_effect_type_title">Efekt türü</string>
-    <string name="wallpaper_effect_target_title">Efekti uygula</string>
-    <string name="wallpaper_dim_title">Duvar kağıdı karatma</string>
     <string name="wallpaper_dim_level_title">Duvar kağıdı karartma seviyesi</string>
     <string name="glass_blur">Cam bulanıklığı</string>
     <string name="frosted_blur">Buzlu bulanıklık</string>
     <string name="wallpaper_dim_level_summary">Duvar kağıdı karartma seviyesini yapılandırma</string>
-    <string name="wallpaper_styles_footer">Duvar kağıdı stillerinin etkili bir şekilde çalışması için, kullanıcılar kilit ekranı ve ana ekran için duvar kağıtlarını farklı zamanlarda ayarlamalıdır.\nAynı duvar kağıdı kullanılabilir, ancak aynı anda hem kilit ekranına hem de ana ekrana uygulanmamalıdır.\nDuvar kağıdı bulanıklaştırma ve karartma stilleri için İKİ SEÇENEK kullanıldığında bu isteğe bağlıdır.    </string>
-    <string name="wallpaper_performance_warning">⚠ Performans bildirimi: Bu etkiler kaynak yoğun bir yapıya sahiptir ve düşük kaliteli cihazlarda performansı etkileyebilir. Etkiler eski telefonlarda gecikme, pil tüketimi veya takılmaya neden olabilir.</string>
     <string name="wallpaper_saturation_title">Doygunluk seviyesi</string>
     <string name="wallpaper_saturation_summary">Renk yoğunluğunu artır veya azalt</string>
     <string name="wallpaper_pixelation_size_title">Pikselleşme boyutu</string>

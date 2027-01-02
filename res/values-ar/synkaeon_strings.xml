@@ -994,17 +994,11 @@
     <string name="wallpaper_styles_title">أنماط الخلفية</string>
     <string name="wallpaper_settings_summary">تهيئة أنماط الخلفية وتأثيراتها</string>
     <string name="wallpaper_blur_title">تأثير التمويه</string>
-    <string name="wallpaper_blur_filter">نوع التمويه</string>
-    <string name="wallpaper_effects_title">المؤثرات المرئية</string>
     <string name="wallpaper_effect_type_title">نوع التأثير</string>
-    <string name="wallpaper_effect_target_title">تطبيق التأثير على</string>
-    <string name="wallpaper_dim_title">تأثير التعتيم</string>
     <string name="wallpaper_dim_level_title">مستوى التعتيم</string>
     <string name="glass_blur">تمويه زجاجي</string>
     <string name="frosted_blur">تمويه ضبابي</string>
     <string name="wallpaper_dim_level_summary">ضبط مستوى تعتيم الخلفية</string>
-    <string name="wallpaper_styles_footer">لكي تعمل أنماط الخلفية بفاعلية، عيّن خلفية شاشة القفل وخلفية الشاشة الرئيسية بشكل منفصل. يمكن استخدام الصورة نفسها، لكن تجنب تطبيقها على كلتيهما في الوقت نفسه. لا يلزم ذلك عند استخدام خيار «كلاهما» لأنماط التمويه أو التعتيم.</string>
-    <string name="wallpaper_performance_warning">⚠ تنبيه الأداء: هذه التأثيرات كثيفة الاستهلاك للموارد وقد تؤثر في أداء الأجهزة منخفضة المواصفات. قد تسبب التأثيرات بطئًا أو استنزافًا للبطارية أو تقطعًا على الهواتف الأقدم.</string>
     <string name="wallpaper_saturation_title">مستوى التشبع</string>
     <string name="wallpaper_saturation_summary">زيادة شدة الألوان أو تقليلها</string>
     <string name="wallpaper_pixelation_size_title">حجم البكسلة</string>

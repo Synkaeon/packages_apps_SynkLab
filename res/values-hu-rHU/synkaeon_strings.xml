@@ -1078,17 +1078,11 @@ Beállítás:
     <string name="wallpaper_styles_title">A háttérkép stílusa</string>
     <string name="wallpaper_settings_summary">Háttérképstílusok és hatások beállítása</string>
     <string name="wallpaper_blur_title">Elmosási hatás</string>
-    <string name="wallpaper_blur_filter">Elmosás típusa</string>
-    <string name="wallpaper_effects_title">Vizuális hatások</string>
     <string name="wallpaper_effect_type_title">Hatás típusa</string>
-    <string name="wallpaper_effect_target_title">Effekt alkalmazása</string>
-    <string name="wallpaper_dim_title">Sötétítési hatás</string>
     <string name="wallpaper_dim_level_title">Sötétítés szintje</string>
     <string name="glass_blur">Üvegszerű elmosás</string>
     <string name="frosted_blur">Fagyásos elmosás</string>
     <string name="wallpaper_dim_level_summary">Beállíthatja a halványítás erősségét</string>
-    <string name="wallpaper_styles_footer">A háttérképstílusok megfelelő működéséhez külön állítsa be a záróképernyő és a kezdőképernyő háttérképét. Használhatja ugyanazt a képet, de ne alkalmazza egyszerre mindkettőre. Az elmosási vagy sötétítési stílusok „Mindkettő” beállításánál ez nem szükséges.</string>
-    <string name="wallpaper_performance_warning">⚠ Teljesítményre vonatkozó figyelmeztetés: ezek a hatások erőforrás-igényesek, és gyengébb eszközökön ronthatják a teljesítményt. Régebbi telefonokon akadozást, nagyobb energiafogyasztást vagy megtorpanást okozhatnak.</string>
     <string name="wallpaper_saturation_title">Telítettségi szint</string>
     <string name="wallpaper_saturation_summary">Növelheti vagy csökkentheti a színek intenzitását</string>
     <string name="wallpaper_pixelation_size_title">Pixelesítés mérete</string>
