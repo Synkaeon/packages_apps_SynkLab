@@ -75,6 +75,16 @@
             android:entryValues="@array/system_style_part_values"
             android:defaultValue="-1" />
 
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="dialog_style"
+            android:title="@string/system_style_part_dialogs"
+            android:dialogTitle="@string/system_style_part_dialogs"
+            android:summary="%s"
+            settings:keywords="@string/keywords_dialog_style"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
         <!-- Has a page with a preview. The summary is set in the fragment. -->
         <Preference
             android:key="settings_look_page"
