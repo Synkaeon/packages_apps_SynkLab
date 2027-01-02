@@ -110,6 +110,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import com.android.settingslib.spa.framework.theme.LocalSettingsLook
 import com.android.settingslib.spa.framework.theme.LocalSettingsLookDialogs
 import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.framework.theme.SettingsLookDialogStyle
@@ -117,11 +118,13 @@ import com.android.settingslib.spa.framework.theme.SettingsRadius
 import com.android.settingslib.spa.framework.theme.SettingsShape
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.spa.framework.theme.SettingsSpace
+import com.android.settingslib.spa.framework.theme.lookDivider
 import com.android.settingslib.spa.widget.dialog.LookDialogButton
 import com.android.settingslib.spa.widget.dialog.LookDialogButtonBar
 import com.android.settingslib.spa.widget.dialog.PlaceLookDialog
 import com.android.settingslib.spa.widget.dialog.getDialogWidth
 import com.android.settingslib.spa.widget.dialog.lookDialogShape
+import com.android.settingslib.spa.widget.preference.RowArrow
 import com.android.settingslib.spa.widget.ui.CategoryTitle
 import org.synkaeon.settings.utils.AeonLabStyle
 import org.synkaeon.settings.utils.WholeScreen
@@ -169,7 +172,22 @@ fun ExpressiveScreen(
 }
 
 /** Horizontal screen inset for items that live outside a [ExpressiveGroup]. */
-fun Modifier.expressiveInset(): Modifier = padding(horizontal = SettingsSpace.small1)
+@Composable
+fun Modifier.expressiveInset(): Modifier = padding(horizontal = expressiveSideMargin())
+
+/** From the edge of the page to its cards. */
+@Composable
+fun expressiveSideMargin(): Dp = LocalSettingsLook.current?.sideMargin ?: SettingsSpace.small1
+
+/** The space between the rows of a card. In the look of another system they touch each other. */
+@Composable
+fun expressiveRowGap(): Dp =
+    if (LocalSettingsLook.current == null) SettingsSpace.extraSmall1 else 0.dp
+
+/** The shape of a card that has the corner [stock] without a look. */
+@Composable
+fun expressiveCardShape(stock: Dp): RoundedCornerShape =
+    RoundedCornerShape(LocalSettingsLook.current?.corner ?: stock)
 
 /** Local stand-in for SPA's ExpandIcon, which is `internal` to SettingsLib and not linkable. */
 @Composable
@@ -303,21 +321,34 @@ private fun currentExpressiveRowShapes(): ListItemShapes =
  * preference backgrounds (settingslib_round_background{,_top,_center,_bottom}.xml): 20dp outer
  * corners, 4dp inner corners, and the 24dp popup of the expressive spinner
  * (settingslib_expressive_spinner_dropdown_background.xml). Buttons, chips and search fields stay
- * fully rounded; containers never do.
+ * fully rounded; containers never do. A look of Settings has its own outer corner and no inner one.
  */
 object ExpressiveCorners {
-    private val outer = SettingsRadius.large2
-    private val inner = SettingsRadius.extraSmall2
+    private val outer: Dp
+        @Composable get() = LocalSettingsLook.current?.corner ?: SettingsRadius.large2
+
+    private val inner: Dp
+        @Composable
+        get() = if (LocalSettingsLook.current == null) SettingsRadius.extraSmall2 else 0.dp
 
     /** Standalone card or lone row: all four corners are outer corners. */
-    val single = RoundedCornerShape(outer)
-    val first = RoundedCornerShape(
-        topStart = outer, topEnd = outer, bottomStart = inner, bottomEnd = inner,
-    )
-    val middle = RoundedCornerShape(inner)
-    val last = RoundedCornerShape(
-        topStart = inner, topEnd = inner, bottomStart = outer, bottomEnd = outer,
-    )
+    val single: RoundedCornerShape
+        @Composable get() = RoundedCornerShape(outer)
+
+    val first: RoundedCornerShape
+        @Composable
+        get() = RoundedCornerShape(
+            topStart = outer, topEnd = outer, bottomStart = inner, bottomEnd = inner,
+        )
+
+    val middle: RoundedCornerShape
+        @Composable get() = RoundedCornerShape(inner)
+
+    val last: RoundedCornerShape
+        @Composable
+        get() = RoundedCornerShape(
+            topStart = inner, topEnd = inner, bottomStart = outer, bottomEnd = outer,
+        )
 
     /** Dropdown popup, same radius as the XML spinner popup. */
     val popup = SettingsShape.CornerLarge3
@@ -333,10 +364,22 @@ object ExpressiveCorners {
  * Row padding that reproduces the XML expressive preference: 16dp at the sides and 16dp above and
  * below the text frame, inside a 72dp minimum height ([SettingsDimension.preferenceMinHeight]).
  */
-internal val ExpressiveRowPadding = PaddingValues(
-    horizontal = SettingsSpace.small1,
-    vertical = SettingsSpace.small1,
-)
+internal val ExpressiveRowPadding: PaddingValues
+    @Composable
+    get() = PaddingValues(
+        horizontal = SettingsSpace.small1,
+        vertical = LocalSettingsLook.current?.rowPaddingVertical ?: SettingsSpace.small1,
+    )
+
+/** The lowest height of a row. */
+@Composable
+internal fun expressiveRowMinHeight(): Dp =
+    LocalSettingsLook.current?.rowMinHeight ?: SettingsDimension.preferenceMinHeight
+
+/** The line below row [index] of [count] in a look that has lines. */
+@Composable
+internal fun Modifier.expressiveRowDivider(index: Int, count: Int): Modifier =
+    if (index < count - 1) lookDivider(SettingsSpace.small1, SettingsSpace.small1) else this
 
 /**
  * Shapes for row [index] of [count], with SettingsLib's 20dp / 4dp corners. The stock
@@ -355,11 +398,21 @@ fun expressiveRowShapes(index: Int, count: Int): ListItemShapes {
     return ListItemDefaults.shapes(
         shape = resting,
         selectedShape = resting,
-        pressedShape = ExpressiveCorners.single,
+        pressedShape =
+            if (LocalSettingsLook.current == null) ExpressiveCorners.single else resting,
         focusedShape = resting,
         hoveredShape = resting,
     )
 }
+
+/** The same for a list of apps, which has the corners of Material without a look. */
+@Composable
+internal fun appRowShapes(index: Int, count: Int): ListItemShapes =
+    if (LocalSettingsLook.current == null) {
+        ListItemDefaults.segmentedShapes(index = index, count = count)
+    } else {
+        expressiveRowShapes(index, count)
+    }
 
 /** Menu group shapes with the XML spinner popup's corners, for every Expressive dropdown. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -382,6 +435,11 @@ class ExpressiveGroupScope internal constructor() {
 /** The title of a section, as SectionPreferenceCategory shows it on the preference pages. */
 @Composable
 fun SectionTitle(title: String) {
+    LocalSettingsLook.current?.let { look ->
+        // The groups above and below each bring half of the gap between two cards.
+        CategoryTitle(title, spaceAbove = look.groupGap)
+        return
+    }
     if (!AeonLabStyle.isExpressive(LocalContext.current)) {
         CategoryTitle(title)
         return
@@ -414,7 +472,7 @@ fun ExpressiveGroup(
     modifier: Modifier = Modifier,
     collapsible: Boolean = false,
     initiallyExpanded: Boolean = true,
-    horizontalInset: Dp = SettingsSpace.small1,
+    horizontalInset: Dp = expressiveSideMargin(),
     content: ExpressiveGroupScope.() -> Unit,
 ) {
     var expanded by rememberSaveable(title) { mutableStateOf(initiallyExpanded) }
@@ -423,7 +481,7 @@ fun ExpressiveGroup(
     Column(
         modifier = modifier.padding(
             horizontal = horizontalInset,
-            vertical = SettingsSpace.extraSmall4,
+            vertical = LocalSettingsLook.current?.run { groupGap / 2 } ?: SettingsSpace.extraSmall4,
         ),
     ) {
         if (collapsible) {
@@ -445,13 +503,16 @@ fun ExpressiveGroup(
         AnimatedVisibility(visible = !collapsible || expanded) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(SettingsSpace.extraSmall1),
+                verticalArrangement = Arrangement.spacedBy(expressiveRowGap()),
             ) {
                 items.forEachIndexed { index, rowContent ->
                     CompositionLocalProvider(
                         LocalExpressiveRowShapes provides
                             expressiveRowShapes(index = index, count = items.size),
-                    ) { rowContent() }
+                    ) {
+                        if (LocalSettingsLook.current == null) rowContent()
+                        else Box(Modifier.expressiveRowDivider(index, items.size)) { rowContent() }
+                    }
                 }
             }
         }
@@ -485,7 +546,7 @@ private fun ExpressiveListItem(
             shapes = shapes,
             modifier = modifier
                 .fillMaxWidth()
-                .heightIn(min = SettingsDimension.preferenceMinHeight),
+                .heightIn(min = expressiveRowMinHeight()),
             enabled = enabled,
             colors = ListItemDefaults.colors(containerColor = container),
             leadingContent = leading?.let { l -> { l() } },
@@ -511,7 +572,7 @@ private fun ExpressiveListItem(
         ) {
             Row(
                 modifier = Modifier
-                    .heightIn(min = SettingsDimension.preferenceMinHeight)
+                    .heightIn(min = expressiveRowMinHeight())
                     .padding(ExpressiveRowPadding),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -549,7 +610,7 @@ private fun ExpressiveTrailingFrame(content: @Composable () -> Unit) {
     Box(
         modifier = Modifier
             .trailingWidthCap()
-            .widthIn(min = 48.dp),
+            .widthIn(min = if (LocalSettingsLook.current == null) 48.dp else 0.dp),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
@@ -628,11 +689,16 @@ fun ExpressiveNavRow(
             if (chip != null) {
                 ExpressiveStatusChip(chip, chipTone)
             } else if (onClick != null) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                val look = LocalSettingsLook.current
+                if (look != null) {
+                    RowArrow(look)
+                } else {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         },
     )

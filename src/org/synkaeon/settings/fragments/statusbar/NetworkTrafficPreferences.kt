@@ -68,6 +68,7 @@ import com.android.settingslib.net.NetworkTrafficRenderer
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.widget.LayoutPreference
 import kotlinx.coroutines.delay
+import org.synkaeon.settings.fragments.miscellaneous.expressiveCardShape
 
 /** The status bar as it looks with the current settings, with made-up speeds. */
 class NetworkTrafficPreviewPreference(context: Context, attrs: AttributeSet?) :
@@ -227,7 +228,7 @@ private fun StatusBarPreview() {
             Modifier.fillMaxWidth().padding(bottom = 8.dp).clearAndSetSemantics {
                 contentDescription = description
             },
-        shape = RoundedCornerShape(28.dp),
+        shape = expressiveCardShape(28.dp),
         color = colors.primaryContainer,
         contentColor = colors.onPrimaryContainer,
     ) {

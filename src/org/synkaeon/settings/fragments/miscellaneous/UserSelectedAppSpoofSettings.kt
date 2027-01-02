@@ -461,7 +461,7 @@ private fun AppSpoofingContent(context: Context) {
                         val configuredApps = configuredMap.entries.toList().mapNotNull { (pkg, profile) ->
                             allApps.find { it.packageName == pkg }?.let { Triple(pkg, profile, it) }
                         }
-                        Column(verticalArrangement = Arrangement.spacedBy(SettingsSpace.extraSmall1)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(expressiveRowGap())) {
                             configuredApps.forEachIndexed { index, (pkg, profile, app) ->
                                 val customProfile = customProfiles.find { it.id == profile }
                                 val displayLabel = customProfile?.name ?: profileLabelMap[profile] ?: profile

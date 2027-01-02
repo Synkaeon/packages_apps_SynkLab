@@ -64,6 +64,7 @@ import org.synkaeon.settings.fragments.miscellaneous.ExpressiveCorners
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveDialog
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveTextButton
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveTheme
+import org.synkaeon.settings.fragments.miscellaneous.expressiveRowGap
 import org.synkaeon.settings.fragments.miscellaneous.focusRingRipple
 
 private const val TAG = "ComposePickerDialog"
@@ -211,7 +212,7 @@ private fun PickerDialog(
                 modifier = Modifier
                     .heightIn(max = maxHeight)
                     .scrollbar(gridState.scrollIndicatorState, Orientation.Vertical),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                verticalArrangement = Arrangement.spacedBy(expressiveRowGap()),
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 itemsIndexed(options) { index, option ->

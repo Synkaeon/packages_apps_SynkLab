@@ -70,8 +70,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.android.settings.R
 import com.android.settings.widget.scrollbar
-import com.android.settingslib.spa.framework.theme.SettingsSpace
 import org.synkaeon.settings.fragments.miscellaneous.AppPickerSearchField
+import org.synkaeon.settings.fragments.miscellaneous.expressiveRowGap
 import org.synkaeon.settings.fragments.miscellaneous.expressiveRowShapes
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 
@@ -278,7 +278,7 @@ private fun SheetContent(
                             .fillMaxWidth()
                             .height(480.dp)
                             .scrollbar(listState.scrollIndicatorState, Orientation.Vertical),
-                        verticalArrangement = Arrangement.spacedBy(SettingsSpace.extraSmall1),
+                        verticalArrangement = Arrangement.spacedBy(expressiveRowGap()),
                     ) {
                         itemsIndexed(
                             filtered,
