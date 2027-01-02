@@ -19,6 +19,7 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.deviceinfo.DeviceNameUtils
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.search.SearchIndexable
 
 import org.synkaeon.settings.preferences.PickerOption
@@ -95,6 +96,13 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
         val expressive = AeonLabStyle.isExpressive(requireContext())
         findPreference<Preference>("synkaeon_logo")?.isVisible = expressive
         findPreference<Preference>("synkaeon_logo_plain")?.isVisible = !expressive
+        if (SettingsLook.of(requireContext()) != SettingsLook.STOCK) {
+            // The pages have the rows of that look.
+            for (key in listOf(
+                AeonLabStyle.KEY_ALL, AeonLabStyle.KEY_MAIN, AeonLabStyle.KEY_ANDROID_VERSION)) {
+                findPreference<Preference>(key)?.isVisible = false
+            }
+        }
         findPreference<Preference>(AeonLabStyle.KEY_ALL)?.setOnPreferenceChangeListener { _, _ ->
             // Once the new value is saved.
             mMainHandler.post { activity?.recreate() }
