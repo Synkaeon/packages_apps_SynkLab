@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.framework.theme.SettingsSpace
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -39,15 +38,16 @@ fun AppPickerItem(
     enabled: Boolean = true,
     onToggle: (Boolean) -> Unit,
     shapes: ListItemShapes = expressiveRowShapes(index = 0, count = 1),
+    modifier: Modifier = Modifier,
     extraContent: @Composable (() -> Unit)? = null,
 ) {
     val clickSound = rememberClickSound()
     SegmentedListItem(
         onClick = { clickSound(); onToggle(!checked) },
         shapes = shapes,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = SettingsDimension.preferenceMinHeight)
+            .heightIn(min = expressiveRowMinHeight())
             .animateContentSize(
                 animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
             ),

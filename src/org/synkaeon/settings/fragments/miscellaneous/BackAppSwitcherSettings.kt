@@ -173,7 +173,7 @@ private fun StylePicker() {
     val enabled = current > 0
     val shown = Style.entries[(if (enabled) current else last).coerceIn(1, Style.entries.size) - 1]
     val colors = MaterialTheme.colorScheme
-    val card = RoundedCornerShape(28.dp)
+    val card = expressiveCardShape(28.dp)
 
     Column(
         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
@@ -200,7 +200,7 @@ private fun StylePicker() {
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                Switch(checked = enabled, onCheckedChange = null)
+                CardSwitch(checked = enabled)
             }
         }
 
@@ -292,7 +292,7 @@ private fun StylePicker() {
                             color = colors.onSurfaceVariant,
                         )
                     }
-                    Switch(checked = showAll, onCheckedChange = null, enabled = enabled)
+                    CardSwitch(checked = showAll, enabled = enabled)
                 }
             }
         }
@@ -353,7 +353,7 @@ private fun StyleTile(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(24.dp)
+    val shape = expressiveCardShape(24.dp)
     Surface(
         modifier =
             modifier

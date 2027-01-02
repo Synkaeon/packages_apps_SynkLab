@@ -45,7 +45,6 @@ import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ButtonDefaults
@@ -519,7 +518,7 @@ private fun TrickyStoreAppSettingsContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .scrollbar(listState.scrollIndicatorState, Orientation.Vertical),
-                    verticalArrangement = Arrangement.spacedBy(SettingsSpace.extraSmall1),
+                    verticalArrangement = Arrangement.spacedBy(expressiveRowGap()),
                 ) {
                     itemsIndexed(filteredApps, key = { _, state -> state.entry.packageName }) { index, state ->
                         AppPickerItem(
@@ -528,7 +527,8 @@ private fun TrickyStoreAppSettingsContent(
                             icon = state.entry.icon,
                             isSystem = state.entry.isSystem,
                             checked = state.entry.isSelected,
-                            shapes = ListItemDefaults.segmentedShapes(index = index, count = filteredApps.size),
+                            shapes = appRowShapes(index = index, count = filteredApps.size),
+                            modifier = Modifier.expressiveRowDivider(index, filteredApps.size),
                             onToggle = { nowEnabled ->
                                 val i = allApps.indexOfFirst {
                                     it.entry.packageName == state.entry.packageName }

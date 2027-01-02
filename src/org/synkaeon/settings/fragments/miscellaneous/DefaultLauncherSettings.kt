@@ -60,7 +60,6 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
-import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.widget.LayoutPreference
@@ -269,7 +268,7 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
     ) {
         // Status summary card
         Surface(
-            shape = RoundedCornerShape(24.dp),
+            shape = expressiveCardShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -330,11 +329,12 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
                 modifier = Modifier.padding(SettingsSpace.small3),
             )
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(expressiveRowGap())) {
                 launchers.forEachIndexed { index, entry ->
                     LauncherRow(
                         entry = entry,
                         shapes = expressiveRowShapes(index = index, count = launchers.size),
+                        modifier = Modifier.expressiveRowDivider(index, launchers.size),
                         onClick = {
                             if (entry.supportsQuickstep) {
                                 val alreadyMatchesRecents =
@@ -532,6 +532,7 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
 private fun LauncherRow(
     entry: LauncherEntry,
     shapes: androidx.compose.material3.ListItemShapes,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val clickSound = rememberClickSound()
@@ -541,9 +542,9 @@ private fun LauncherRow(
             onClick()
         },
         shapes = shapes,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = SettingsDimension.preferenceMinHeight),
+            .heightIn(min = expressiveRowMinHeight()),
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
         verticalAlignment = Alignment.CenterVertically,
         contentPadding = ExpressiveRowPadding,

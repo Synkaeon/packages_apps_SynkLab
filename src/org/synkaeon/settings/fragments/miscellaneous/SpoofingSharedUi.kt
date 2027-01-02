@@ -65,9 +65,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.android.settings.R
+import com.android.settingslib.spa.framework.theme.LocalSettingsLook
 import com.android.settingslib.spa.framework.theme.SettingsShape
 import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.framework.theme.isSpaExpressiveEnabled
+import com.android.settingslib.spa.widget.ui.LookSwitch
 import java.util.Locale
 
 // ---------------------------------------------------------------------------
@@ -241,6 +243,10 @@ fun CheckCloseSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    LocalSettingsLook.current?.let { look ->
+        LookSwitch(look, checked, enabled, onCheckedChange, modifier = modifier)
+        return
+    }
     Switch(
         checked = checked,
         onCheckedChange = onCheckedChange,
@@ -260,6 +266,14 @@ fun CheckCloseSwitch(
             null
         },
     )
+}
+
+/** The switch of a card that is its own touch target, in the look of Settings if it has one. */
+@Composable
+internal fun CardSwitch(checked: Boolean, enabled: Boolean = true) {
+    val look = LocalSettingsLook.current
+    if (look != null) LookSwitch(look, checked, enabled, onCheckedChange = null)
+    else Switch(checked = checked, onCheckedChange = null, enabled = enabled)
 }
 
 // ---------------------------------------------------------------------------
@@ -326,15 +340,18 @@ fun ExpressiveHeaderCard(
             }
             if (checked != null && onCheckedChange != null) {
                 Spacer(modifier = Modifier.width(SettingsSpace.extraSmall6))
-                Switch(
+                val onToggle = { newValue: Boolean ->
+                    clickSound()
+                    if (hapticOnToggle) {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    }
+                    onCheckedChange(newValue)
+                }
+                val look = LocalSettingsLook.current
+                if (look != null) LookSwitch(look, checked, enabled = true, onToggle)
+                else Switch(
                     checked = checked,
-                    onCheckedChange = { newValue ->
-                        clickSound()
-                        if (hapticOnToggle) {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        }
-                        onCheckedChange(newValue)
-                    },
+                    onCheckedChange = onToggle,
                     thumbContent = {
                         Crossfade(
                             targetState = checked,
