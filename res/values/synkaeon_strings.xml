@@ -2142,10 +2142,10 @@
     <string name="aod_is_off">Turn on the always-on display in the lock screen settings first</string>
     <string name="aod_show_mode_title">When to show</string>
     <string name="aod_show_mode_always">Always</string>
-    <string name="aod_show_mode_tap">10 seconds after a tap</string>
-    <string name="aod_show_mode_lift">10 seconds after lifting the phone</string>
-    <string name="aod_show_mode_tap_or_lift">10 seconds after a tap or lifting the phone</string>
-    <string name="aod_show_mode_notifications">10 seconds for new notifications</string>
+    <string name="aod_show_mode_tap">For a moment after a tap</string>
+    <string name="aod_show_mode_lift">For a moment after lifting the phone</string>
+    <string name="aod_show_mode_tap_or_lift">For a moment after a tap or lifting the phone</string>
+    <string name="aod_show_mode_notifications">For a moment for new notifications</string>
     <string name="aod_battery_saver_title">Keep with Battery Saver</string>
     <string name="aod_battery_saver_summary">Do not turn off the always-on display while Battery Saver is on</string>
     <string name="aod_clock_title">Clock</string>
@@ -2167,6 +2167,9 @@
 
     <string name="aod_wallpaper_dim_title">Darkness of the wallpaper</string>
     <string name="aod_wallpaper_dim_needs_wallpaper">Turn on Ambient wallpaper first</string>
+
+    <string name="aod_show_time_title">How long it stays</string>
+    <string name="aod_show_time_always">Only if it does not always show</string>
 
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>

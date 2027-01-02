@@ -1736,6 +1736,20 @@
         <item>90</item>
     </string-array>
 
+    <string-array name="aod_show_time_entries" translatable="false">
+        <item>5 s</item>
+        <item>10 s</item>
+        <item>20 s</item>
+        <item>30 s</item>
+    </string-array>
+
+    <string-array name="aod_show_time_values" translatable="false">
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+    </string-array>
+
     <string-array name="lockscreen_notification_layout_entries" translatable="false">
         <item>@string/lockscreen_notification_layout_cards</item>
         <item>@string/lockscreen_notification_layout_pile</item>
