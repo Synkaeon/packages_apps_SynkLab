@@ -83,7 +83,8 @@ class Option(
             plain == null -> null
             kind == OptionKind.COLOR ->
                 plain.toIntOrNull()?.let { String.format("#%06X", it and 0xFFFFFF) }
-            else -> entries[plain] ?: plain.takeIf { it.toFloatOrNull() != null }
+            // A number says something where the option is one, not where it stands for a name.
+            else -> entries[plain] ?: plain.takeIf { entries.isEmpty() && it.toFloatOrNull() != null }
         }
     }
 
