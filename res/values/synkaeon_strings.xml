@@ -2373,6 +2373,7 @@
     <string name="system_style_part_network_traffic">Look of the network speed</string>
     <string name="system_style_part_shortcuts">Lock screen shortcuts</string>
     <string name="system_style_part_charging">Plug-in animation</string>
+    <string name="system_style_part_notification_shade">Notification shade</string>
     <string name="system_style_part_notification_cards">Notification cards</string>
     <string name="system_style_part_heads_up">Heads-up notifications</string>
     <string name="system_style_part_toast">Short messages of apps</string>

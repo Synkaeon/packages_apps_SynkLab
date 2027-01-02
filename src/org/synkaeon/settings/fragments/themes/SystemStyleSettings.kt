@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
 import org.synkaeon.settings.utils.DeviceSettingStore
+import org.synkaeon.settings.utils.NewStylePart
 import org.synkaeon.settings.utils.PartState
 import org.synkaeon.settings.utils.StylePart
 import org.synkaeon.settings.utils.SystemStyle
@@ -60,6 +61,7 @@ class SystemStyleSettings : SettingsPreferenceFragment() {
         }
         bindThumbs()
         addParts()
+        bindShade()
     }
 
     override fun onResume() {
@@ -106,6 +108,18 @@ class SystemStyleSettings : SettingsPreferenceFragment() {
             }
             category.addPreference(row)
             rows[part] = row
+        }
+    }
+
+    /** The older switch for the ColorOS shade goes with the choice for the shade. */
+    private fun bindShade() {
+        val row = findPreference<Preference>(NewStylePart.SHADE.setting) ?: return
+        row.setOnPreferenceChangeListener { _, choice ->
+            val isOn = NewStylePart.colorOsShadeFor(choice as? String, styles.current)
+            Settings.Secure.putInt(requireContext().contentResolver, KEY_COS_SHADE, isOn)
+            // It is one of the parts above.
+            update()
+            true
         }
     }
 
@@ -165,6 +179,7 @@ class SystemStyleSettings : SettingsPreferenceFragment() {
         private const val KEY_UNDO = "system_style_undo"
         private const val KEY_PARTS = "system_style_parts"
         private const val KEY_SETTINGS_LOOK = "settings_look_page"
+        private const val KEY_COS_SHADE = "cos_shade"
         private const val STATE_TICKED = "ticked"
 
         private val THUMBS = mapOf(
