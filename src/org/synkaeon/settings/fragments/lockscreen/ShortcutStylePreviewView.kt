@@ -148,7 +148,7 @@ class ShortcutStylePreviewView(context: Context, attrs: AttributeSet?) : View(co
         val LOOKS =
             mapOf(
                 1 to Look(48f, 0x4D808080, hasOutline = true),
-                2 to Look(50f, 0x4D000000),
+                2 to Look(50f, 0x7AFFFFFF),
                 3 to Look(48f, Color.TRANSPARENT),
             )
 
@@ -156,8 +156,8 @@ class ShortcutStylePreviewView(context: Context, attrs: AttributeSet?) : View(co
         const val ICON_DP = 24f
         const val MARGIN_DP = 24f
         const val CORNER_DP = 28f
-        const val OUTLINE_DP = .42f
-        const val OUTLINE_COLOR = 0x1AFFFFFF
+        const val OUTLINE_DP = 1f
+        const val OUTLINE_COLOR = 0x33FFFFFF
         const val ACTIVE_FILL = 0xE6FFFFFF.toInt()
         const val FALLBACK_COLOR = 0xFF5B6B8C.toInt()
     }

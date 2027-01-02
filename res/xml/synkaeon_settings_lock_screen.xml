@@ -166,6 +166,13 @@
             android:summary="@string/lockscreen_notification_layout_summary"
             android:defaultValue="0" />
 
+        <!-- Places on the lock screen, and the pages to unlock it -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="lockscreen_style_settings"
+            android:title="@string/lockscreen_style_title"
+            android:summary="@string/lockscreen_style_summary"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreenStyleSettings" />
+
         <!-- Look of the two shortcuts -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="lockscreen_shortcut_settings"

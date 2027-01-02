@@ -98,7 +98,12 @@ enum class StylePart(
     ),
     SHORTCUTS(
         R.string.system_style_part_shortcuts,
-        mapOf(SettingKey.secure("lockscreen_shortcut_style") to listOf(1, 2, 0)),
+        mapOf(SettingKey.secure("lockscreen_shortcut_style") to listOf(1, 2, 3)),
+    ),
+    /** One UI shows only the icons until they are tapped. */
+    LOCK_SCREEN_NOTIFICATIONS(
+        R.string.lockscreen_notification_layout_title,
+        mapOf(SettingKey.secure("lockscreen_notification_layout") to listOf(null, 2, null)),
     ),
     LOCK_SCREEN_GLASS(
         R.string.coloros_experience_lockscreen_glass_title,
@@ -145,6 +150,7 @@ enum class NewStylePart(val setting: String, @StringRes val title: Int) {
     NOTIFICATION_CARDS("notification_card_style", R.string.system_style_part_notification_cards),
     HEADS_UP("heads_up_card_style", R.string.system_style_part_heads_up),
     TOAST("toast_style", R.string.system_style_part_toast),
+    LOCK_SCREEN("lock_screen_style", R.string.lockscreen_style_title),
     POWER_MENU("power_menu_style", R.string.power_menu_title),
     DIALOGS("dialog_style", R.string.system_style_part_dialogs),
     SETTINGS_LOOK("settings_look", R.string.settings_look_title),

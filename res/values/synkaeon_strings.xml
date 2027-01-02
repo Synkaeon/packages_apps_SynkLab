@@ -2158,6 +2158,10 @@
     <string name="lockscreen_shortcut_style_title">Shortcut style</string>
     <string name="lockscreen_shortcut_style_summary">Look of the two shortcuts at the bottom of the lock screen</string>
     <string name="lockscreen_shortcut_style_icon">Icon only</string>
+    <string name="lockscreen_style_title">Lock screen layout</string>
+    <string name="lockscreen_style_summary">Where the lock, the shortcuts and the notifications are, and the pages for the PIN, password and pattern</string>
+    <!-- Name of the button for emergency calls in a small picture of the lock screen -->
+    <string name="lockscreen_style_preview_emergency">Emergency</string>
 
     <!-- Always-on display -->
     <string name="aod_category">Always-on display</string>
