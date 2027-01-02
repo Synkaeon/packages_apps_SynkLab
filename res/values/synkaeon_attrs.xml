@@ -56,4 +56,13 @@
         <attr name="wide" format="boolean" />
     </declare-styleable>
 
+
+    <!-- A clock that draws its digits itself, see TallTextClock -->
+    <declare-styleable name="TallTextClock">
+        <attr name="tallDigitWidth" format="dimension" />
+        <attr name="tallDigitHeight" format="dimension" />
+        <attr name="tallDigitLine" format="dimension" />
+        <attr name="tallDigitGap" format="dimension" />
+        <attr name="tallDigitRound" format="boolean" />
+    </declare-styleable>
 </resources>

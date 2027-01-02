@@ -6,6 +6,7 @@
 package org.synkaeon.settings.utils
 
 import android.content.Context
+import android.provider.Settings
 import android.util.Log
 import androidx.annotation.StringRes
 import com.android.settings.R
@@ -65,6 +66,8 @@ enum class StylePart(
     private val table: Map<SettingKey, List<Int?>>,
     /** Whether it is ticked before the user chose. */
     val isTicked: Boolean = true,
+    /** What is turned off while a style has the part, and comes back with what was there before. */
+    val replaced: List<SettingKey> = emptyList(),
 ) {
     QUICK_SETTINGS(
         R.string.quick_settings_title,
@@ -100,6 +103,16 @@ enum class StylePart(
         R.string.system_style_part_shortcuts,
         mapOf(SettingKey.secure("lockscreen_shortcut_style") to listOf(1, 2, 3)),
     ),
+    /** The clock with its date, at the place and in the size of the system. */
+    LOCK_SCREEN_CLOCK(
+        R.string.system_style_part_clock,
+        mapOf(
+            SettingKey.secure(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE) to
+                listOf(107, 108, 106),
+        ),
+        // SystemUI turns the clock of Google off when one of ours is chosen.
+        replaced = listOf(SettingKey.secure(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_FACE)),
+    ),
     /** One UI shows only the icons until they are tapped. */
     LOCK_SCREEN_NOTIFICATIONS(
         R.string.lockscreen_notification_layout_title,
@@ -121,6 +134,10 @@ enum class StylePart(
 
     val keys: Set<SettingKey>
         get() = table.keys
+
+    /** All settings that have to be kept to bring back what was there before. */
+    val kept: Set<SettingKey>
+        get() = table.keys + replaced
 
     fun supports(style: SystemStyle): Boolean = valuesFor(style).isNotEmpty()
 
@@ -267,7 +284,7 @@ class SystemStyles(private val store: SettingStore) {
             part.supports(system) && (style == null || style == system) -> {
                 val backup = readBackup()
                 if (backup.parts.add(part)) {
-                    part.keys.forEach { backup.values[it] = store[it] }
+                    part.kept.forEach { backup.values[it] = store[it] }
                     writeBackup(backup)
                 }
                 write(part, system)
@@ -293,8 +310,10 @@ class SystemStyles(private val store: SettingStore) {
         }
     }
 
-    private fun write(part: StylePart, style: SystemStyle) =
+    private fun write(part: StylePart, style: SystemStyle) {
+        part.replaced.forEach { store.put(it, "0") }
         part.valuesFor(style).forEach { (key, value) -> store.put(key, value) }
+    }
 
     /** Keeps what [change] changes for [undo]. */
     private fun recorded(change: () -> Unit) {
@@ -334,7 +353,7 @@ class SystemStyles(private val store: SettingStore) {
         val applied = parts.filterTo(linkedSetOf()) { it.supports(style) }
         val dropped = backup.parts - applied
         for (part in applied - backup.parts) {
-            part.keys.forEach { backup.values[it] = store[it] }
+            part.kept.forEach { backup.values[it] = store[it] }
         }
         // Kept first, so that nothing is lost if this ends halfway.
         backup.parts += applied
@@ -358,9 +377,9 @@ class SystemStyles(private val store: SettingStore) {
     /** A part that was changed by hand after [style] keeps the choice of the user. */
     private fun giveBack(part: StylePart, style: SystemStyle, backup: Backup) {
         if (part.valuesFor(style).all { (key, value) -> store[key] == value }) {
-            part.keys.forEach { store.put(it, backup.values[it]) }
+            part.kept.forEach { store.put(it, backup.values[it]) }
         }
-        part.keys.forEach { backup.values.remove(it) }
+        part.kept.forEach { backup.values.remove(it) }
     }
 
     private fun readBackup(): Backup {
@@ -374,7 +393,7 @@ class SystemStyles(private val store: SettingStore) {
                 // Only what is in the table, whatever a restored file has.
                 val part = StylePart.entries.firstOrNull { it.name == names.optString(i) } ?: continue
                 backup.parts += part
-                for (key in part.keys) {
+                for (key in part.kept) {
                     val name = key.toString()
                     backup.values[key] =
                         if (!values.has(name) || values.isNull(name)) null
@@ -406,7 +425,7 @@ class SystemStyles(private val store: SettingStore) {
 
         /** All that is written here, the setting of the style last. */
         val CHANGED_BY_A_STYLE: Set<SettingKey> =
-            StylePart.entries.flatMapTo(linkedSetOf()) { it.keys } +
+            StylePart.entries.flatMapTo(linkedSetOf()) { it.kept } +
                 NewStylePart.entries.map { it.key } + BACKUP + STYLE
     }
 }

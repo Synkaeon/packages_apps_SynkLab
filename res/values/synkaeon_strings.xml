@@ -2407,6 +2407,7 @@
     <string name="system_style_part_shade">ColorOS shade</string>
     <string name="system_style_part_media">Media player</string>
     <string name="system_style_part_network_traffic">Network speed</string>
+    <string name="system_style_part_clock">Lock screen clock</string>
     <string name="system_style_part_shortcuts">Lock screen shortcuts</string>
     <string name="system_style_part_charging">Charging animation</string>
     <string name="system_style_part_notification_shade">Notification shade</string>
