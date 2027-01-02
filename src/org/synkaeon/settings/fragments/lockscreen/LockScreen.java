@@ -128,6 +128,7 @@ public class LockScreen extends TilePageFragment implements
         if (preference == mSmartspace) {
             mSmartspace.setChecked((Boolean) newValue);
             updateWeatherSettings();
+            mAod.update();
             return true;
         } else if (preference == mNotificationLayout) {
             // The pile of the ColorOS style would stay otherwise.

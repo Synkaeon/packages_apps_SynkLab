@@ -2156,6 +2156,8 @@
     <string name="aod_clock_color_title">Color of the lock screen clock</string>
     <string name="aod_clock_color_summary">Keep the color, dimmed, instead of white</string>
 
+    <string name="aod_look_category">Clock and brightness of the always-on display</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>
