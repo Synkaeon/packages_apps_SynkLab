@@ -1051,7 +1051,7 @@
     <string name="notification_look_follow_summary">Follows the system style (%1$s)</string>
     <!-- Summary of the card look while Liquid Glass is on; %1$s is the look -->
     <string name="notification_look_glass_summary">%1$s. Shape only, as Liquid Glass is on</string>
-    <string name="notification_look_stock" translatable="false">Synkaeon</string>
+    <string name="notification_look_stock" translatable="false">Stock</string>
     <string name="notification_look_coloros" translatable="false">ColorOS</string>
     <string name="notification_look_oneui" translatable="false">One UI</string>
     <string name="notification_look_hyperos" translatable="false">HyperOS</string>
