@@ -11,9 +11,9 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.android.settings.R
+import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.look.SettingsLookController
 import com.android.settingslib.widget.LayoutPreference
-import com.android.settingslib.widget.SettingsLookRows
 import com.android.settingslib.widget.theme.R as ThemeR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,9 +29,11 @@ internal class SystemStyleThumbs(row: LayoutPreference, onPick: (SystemStyle) ->
         val card = row.findViewById<View>(R.id.system_style_card)
         // The background has a padding for rows, which would replace that of the card.
         val padding = Rect(card.paddingLeft, card.paddingTop, card.paddingRight, card.paddingBottom)
+        // The row has the space at its sides already, which the background of a look also has.
         card.setBackgroundResource(
-            SettingsLookRows.backgroundFor(
-                card.context, ThemeR.drawable.settingslib_round_background))
+            if (SettingsLook.of(card.context) == SettingsLook.STOCK)
+                ThemeR.drawable.settingslib_round_background
+            else R.drawable.look_card)
         card.setPadding(padding.left, padding.top, padding.right, padding.bottom)
     }
 

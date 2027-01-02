@@ -187,6 +187,7 @@ public class QsStylePreviewView extends View {
     private final Context mSystemUi;
     private final int mPrimary;
     private final int mOnPrimary;
+    private final int mRing;
     private final int mAccent500;
     private final int mAccent600;
     private final int mAccent700;
@@ -233,16 +234,20 @@ public class QsStylePreviewView extends View {
         mDensity = getResources().getDisplayMetrics().density;
         mCardRadius = getResources().getDimension(R.dimen.preview_card_corner_radius);
         mFade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        mPrimary = context.getColor(android.R.color.system_accent1_200);
-        mOnPrimary = context.getColor(android.R.color.system_accent1_800);
-        mAccent500 = context.getColor(android.R.color.system_accent1_500);
-        mAccent600 = context.getColor(android.R.color.system_accent1_600);
-        mAccent700 = context.getColor(android.R.color.system_accent1_700);
-        mAccent900 = context.getColor(android.R.color.system_accent1_900);
-        mVivid = context.getColor(android.R.color.system_primary_dark);
-        mVividInk = context.getColor(android.R.color.system_on_primary_dark);
-        mSoftSurface = context.getColor(android.R.color.system_neutral1_900);
-        mSoftLight = context.getColor(android.R.color.system_neutral1_800);
+        // The mark of the chosen picture belongs to the page, and has the color of its look. The
+        // panels themselves keep the colors of the wallpaper.
+        mRing = context.getColor(android.R.color.system_accent1_200);
+        final Context system = context.getApplicationContext();
+        mPrimary = system.getColor(android.R.color.system_accent1_200);
+        mOnPrimary = system.getColor(android.R.color.system_accent1_800);
+        mAccent500 = system.getColor(android.R.color.system_accent1_500);
+        mAccent600 = system.getColor(android.R.color.system_accent1_600);
+        mAccent700 = system.getColor(android.R.color.system_accent1_700);
+        mAccent900 = system.getColor(android.R.color.system_accent1_900);
+        mVivid = system.getColor(android.R.color.system_primary_dark);
+        mVividInk = system.getColor(android.R.color.system_on_primary_dark);
+        mSoftSurface = system.getColor(android.R.color.system_neutral1_900);
+        mSoftLight = system.getColor(android.R.color.system_neutral1_800);
         mHyperOsText = hyperOsFont(400);
         mHyperOsTitle = hyperOsFont(500);
         Context systemUi = null;
@@ -335,7 +340,7 @@ public class QsStylePreviewView extends View {
             mPaint.setShader(null);
             mPaint.setStyle(Paint.Style.STROKE);
             mPaint.setStrokeWidth(2.5f * mDensity);
-            mPaint.setColor(mPrimary);
+            mPaint.setColor(mRing);
             mRect.set(0, 0, w, h);
             mRect.inset(1.25f * mDensity, 1.25f * mDensity);
             // Just inside the thumbnail's own corners.

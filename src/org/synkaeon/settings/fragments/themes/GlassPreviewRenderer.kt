@@ -47,7 +47,7 @@ import kotlin.math.roundToInt
 class GlassPreviewRenderer(private val context: Context) {
 
     private val density = context.resources.displayMetrics.density
-    private val accent = context.getColor(android.R.color.system_accent1_500)
+    private val accent = context.applicationContext.getColor(android.R.color.system_accent1_500)
     private val theme = Palette(context)
     /** What lies on glass that is dark in the light theme too. */
     private val dark = if (theme.isNight) theme else Palette(darkContext(context))
