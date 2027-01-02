@@ -8,8 +8,11 @@ package org.synkaeon.settings.fragments.themes
 import android.content.Context
 import android.graphics.Outline
 import android.graphics.Rect
+import android.graphics.Typeface
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.ContextThemeWrapper
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -21,6 +24,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.preference.ListPreference
+import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.widget.HomepageBadge
 import com.android.settingslib.look.R as LookR
@@ -29,6 +34,7 @@ import com.android.settingslib.look.SettingsLookChoice
 import com.android.settingslib.widget.DrawableStateLayout
 import com.android.settingslib.widget.SettingsLookRows
 import com.android.settingslib.widget.theme.R as ThemeR
+import java.text.NumberFormat
 
 /**
  * A small page of Settings in a look. It is made of the real rows with the theme of that look, so
@@ -79,12 +85,40 @@ class SettingsLookPreviewView @JvmOverloads constructor(
             resources.getDimensionPixelSize(ThemeR.dimen.settingslib_expressive_space_small1))
         setPadding(0, cardGap, 0, cardGap)
 
+        if (choice.look != SettingsLook.STOCK) addTitle(themed)
         addRow(themed, android.R.attr.state_first, R.string.display_settings, rowGap,
             icon = R.drawable.ic_homepage_display)
-        addRow(themed, android.R.attr.state_last, R.string.sound_settings, cardGap,
-            icon = R.drawable.ic_homepage_sound)
+        addRow(themed, android.R.attr.state_last, R.string.power_usage_summary_title, cardGap,
+            icon = R.drawable.ic_homepage_battery,
+            value = NumberFormat.getPercentInstance().format(SAMPLE_LEVEL))
         addRow(themed, android.R.attr.state_first, R.string.dark_ui_mode, rowGap, isOn = true)
-        addRow(themed, android.R.attr.state_last, R.string.accelerometer_title, 0, isOn = false)
+        addRow(themed, android.R.attr.state_middle, R.string.accelerometer_title, rowGap,
+            isOn = false)
+        addRow(themed, android.R.attr.state_last, R.string.screen_timeout, 0, isMenu = true,
+            value = resources.getTextArray(R.array.screen_timeout_entries).getOrNull(2))
+    }
+
+    /** The large title of the first page, as it is before scrolling. */
+    private fun addTitle(themed: Context) {
+        val margin = SettingsLook.sizeOf(themed, LookR.attr.settingsLookHeaderMargin, 0)
+        val title = TextView(themed).apply {
+            setText(R.string.settings_label)
+            setTextColor(
+                SettingsLook.colorOf(themed, android.R.attr.textColorPrimary, currentTextColor))
+            setTextSize(
+                TypedValue.COMPLEX_UNIT_PX,
+                SettingsLook.sizeOf(themed, LookR.attr.settingsLookHeaderTextSize, 0).toFloat())
+            typeface = Typeface.create(
+                typeface,
+                SettingsLook.numberOf(themed, LookR.attr.settingsLookHeaderTextWeight, 400f)
+                    .toInt(),
+                false /* italic */)
+            if (SettingsLook.has(themed, LookR.attr.settingsLookHeaderCentered)) {
+                gravity = Gravity.CENTER_HORIZONTAL
+            }
+            setPaddingRelative(margin, margin / 2, margin, margin / 2)
+        }
+        addView(title, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
     }
 
     private fun addRow(
@@ -94,6 +128,8 @@ class SettingsLookPreviewView @JvmOverloads constructor(
         gapBelow: Int,
         @DrawableRes icon: Int = 0,
         isOn: Boolean? = null,
+        value: CharSequence? = null,
+        isMenu: Boolean = false,
     ) {
         val inflater = LayoutInflater.from(themed)
         val row = inflater.inflate(ThemeR.layout.settingslib_expressive_preference, this, false)
@@ -103,7 +139,10 @@ class SettingsLookPreviewView @JvmOverloads constructor(
         row.background.getPadding(padding)
         row.setPadding(padding.left, padding.top, padding.right, padding.bottom)
         row.requireViewById<TextView>(android.R.id.title).text = context.getText(title)
-        row.requireViewById<View>(android.R.id.summary).visibility = View.GONE
+        row.requireViewById<TextView>(android.R.id.summary).apply {
+            text = value
+            visibility = if (value.isNullOrEmpty()) View.GONE else View.VISIBLE
+        }
 
         if (icon == 0) {
             row.requireViewById<View>(androidx.preference.R.id.icon_frame).visibility = View.GONE
@@ -112,10 +151,16 @@ class SettingsLookPreviewView @JvmOverloads constructor(
             row.requireViewById<ImageView>(android.R.id.icon)
                 .setImageDrawable(HomepageBadge.from(themed, drawable) ?: drawable)
         }
+        val frame = row.requireViewById<ViewGroup>(android.R.id.widget_frame)
         if (isOn != null) {
-            val frame = row.requireViewById<ViewGroup>(android.R.id.widget_frame)
             inflater.inflate(ThemeR.layout.settingslib_expressive_preference_switch, frame, true)
             (frame.getChildAt(0) as CompoundButton).isChecked = isOn
+        } else {
+            frame.visibility = View.GONE
+            val preference =
+                if (isMenu) ListPreference(themed)
+                else Preference(themed).apply { fragment = javaClass.name }
+            SettingsLookRows.bind(row, preference)
         }
         (row as DrawableStateLayout).extraDrawableState =
             if (icon == 0) intArrayOf(position)
@@ -126,4 +171,8 @@ class SettingsLookPreviewView @JvmOverloads constructor(
     }
 
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean = true
+
+    private companion object {
+        const val SAMPLE_LEVEL = 0.8
+    }
 }

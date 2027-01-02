@@ -28,14 +28,14 @@
         android:key="settings_look_gray"
         android:title="@string/settings_look_gray_title"
         android:summary="@string/settings_look_gray_summary"
-        android:defaultValue="false"
+        android:defaultValue="true"
         settings:keywords="@string/keywords_settings_look_gray" />
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="settings_look_first_page"
         android:title="@string/settings_look_first_page_category">
 
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        <org.synkaeon.settings.preferences.FirstPageRowsPreference
             android:key="settings_home_rows"
             android:title="@string/settings_home_rows_title"
             android:summary="@string/settings_home_rows_summary"
