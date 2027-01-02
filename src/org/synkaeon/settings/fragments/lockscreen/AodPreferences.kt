@@ -161,6 +161,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_SMARTSPACE = "lockscreen_smartspace_enabled"
         private const val KEY_SHOW_CARDS = "aod_show_cards"
         private const val KEY_SHOW_NOTIFICATION_ICONS = "aod_show_notification_icons"
+        private const val KEY_SHOW_BATTERY = "aod_show_battery"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -187,6 +188,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_SHOW_DATE,
                 KEY_SHOW_CARDS,
                 KEY_SHOW_NOTIFICATION_ICONS,
+                KEY_SHOW_BATTERY,
             )
 
         /** What the search in Settings must not find on this device. */

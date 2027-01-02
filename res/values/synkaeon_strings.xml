@@ -2190,6 +2190,9 @@
     <string name="aod_show_notification_icons_title">Notification icons</string>
     <string name="aod_show_notification_icons_summary">Calls, navigation and other live updates always show</string>
 
+    <string name="aod_show_battery_title">Battery level</string>
+    <string name="aod_show_battery_summary">At the bottom, with the charging information</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>
