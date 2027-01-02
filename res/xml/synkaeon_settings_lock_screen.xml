@@ -233,6 +233,14 @@
             android:summary="@string/aod_clock_color_summary"
             android:defaultValue="false" />
 
+        <org.synkaeon.settings.preferences.SystemSettingListPreference
+            android:key="doze_brightness"
+            android:title="@string/aod_screen_brightness_title"
+            android:entries="@array/aod_screen_brightness_entries"
+            android:entryValues="@array/aod_screen_brightness_values"
+            android:summary="%s"
+            android:defaultValue="-1" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory

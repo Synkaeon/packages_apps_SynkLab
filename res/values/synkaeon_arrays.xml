@@ -1701,6 +1701,23 @@
         <item>2</item>
     </string-array>
 
+    <!-- The steps that Android has for a light sensor, of 255 -->
+    <string-array name="aod_screen_brightness_entries" translatable="false">
+        <item>@string/aod_automatic</item>
+        <item>@string/aod_screen_brightness_night</item>
+        <item>@string/aod_screen_brightness_low</item>
+        <item>@string/aod_screen_brightness_medium</item>
+        <item>@string/aod_screen_brightness_high</item>
+    </string-array>
+
+    <string-array name="aod_screen_brightness_values" translatable="false">
+        <item>-1</item>
+        <item>2</item>
+        <item>5</item>
+        <item>13</item>
+        <item>27</item>
+    </string-array>
+
     <string-array name="lockscreen_notification_layout_entries" translatable="false">
         <item>@string/lockscreen_notification_layout_cards</item>
         <item>@string/lockscreen_notification_layout_pile</item>

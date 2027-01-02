@@ -2158,6 +2158,13 @@
 
     <string name="aod_look_category">Clock and brightness of the always-on display</string>
 
+    <string name="aod_screen_brightness_title">Brightness</string>
+    <string name="aod_automatic">Automatic</string>
+    <string name="aod_screen_brightness_night">Very low</string>
+    <string name="aod_screen_brightness_low">Low</string>
+    <string name="aod_screen_brightness_medium">Medium</string>
+    <string name="aod_screen_brightness_high">High</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

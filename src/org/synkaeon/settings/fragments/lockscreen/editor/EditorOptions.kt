@@ -165,6 +165,10 @@ object EditorOptions {
         EditorOption.Toggle(
             SettingKey.secure("aod_clock_color"), R.string.aod_clock_color_title,
             R.string.aod_clock_color_summary) { hasOurClock() },
+        EditorOption.Choice(
+            SettingKey.system("doze_brightness"), R.string.aod_screen_brightness_title,
+            R.array.aod_screen_brightness_entries, R.array.aod_screen_brightness_values,
+            default = "-1"),
         EditorOption.Toggle(
             SettingKey.secure("doze_always_on_wallpaper_enabled"),
             R.string.ambient_wallpaper_title, R.string.doze_always_on_wallpaper_summary),
