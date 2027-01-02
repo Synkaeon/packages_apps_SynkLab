@@ -239,15 +239,15 @@ private fun PickerDialog(
             null
         } else {
             {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOfNotNull(secondaryAction, action).forEach { extra ->
-                        ExpressiveTextButton(onClick = { onDismiss(); extra.onClick() }) {
-                            Text(extra.label)
-                        }
+                // The dialog puts the space between them.
+                listOfNotNull(secondaryAction, action).forEach { extra ->
+                    ExpressiveTextButton(onClick = { onDismiss(); extra.onClick() }) {
+                        Text(extra.label)
                     }
                 }
             }
         },
+        hasMainButton = false,
     )
 }
 
