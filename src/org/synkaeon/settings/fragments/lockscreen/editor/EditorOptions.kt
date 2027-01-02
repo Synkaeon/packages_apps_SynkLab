@@ -159,6 +159,7 @@ object EditorOptions {
     )
 
     private val AOD_SHOW_MODE = SettingKey.secure("doze_always_on_show_mode")
+    private val SMARTSPACE = SettingKey.secure("lockscreen_smartspace_enabled")
     private val AOD_WALLPAPER = SettingKey.secure("doze_always_on_wallpaper_enabled")
 
     val AOD = listOf<EditorOption>(
@@ -196,5 +197,9 @@ object EditorOptions {
         EditorOption.Toggle(
             SettingKey.secure("aod_show_date"), R.string.aod_show_date_title,
             R.string.aod_show_date_summary, default = "1"),
+        EditorOption.Toggle(
+            SettingKey.secure("aod_show_cards"), R.string.aod_show_cards_title,
+            R.string.aod_show_cards_summary, default = "1") {
+                !hasOurClock() && invoke(SMARTSPACE) != "0" },
     )
 }
