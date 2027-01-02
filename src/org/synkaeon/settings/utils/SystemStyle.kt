@@ -121,6 +121,8 @@ enum class StylePart(
  * nothing here.
  */
 enum class NewStylePart(val setting: String, @StringRes val title: Int) {
+    /** What is around the notifications. cos_shade goes before it, see [colorOsShadeFor]. */
+    SHADE("shade_style", R.string.system_style_part_notification_shade),
     NOTIFICATION_CARDS("notification_card_style", R.string.system_style_part_notification_cards),
     HEADS_UP("heads_up_card_style", R.string.system_style_part_heads_up),
     TOAST("toast_style", R.string.system_style_part_toast),
@@ -135,6 +137,15 @@ enum class NewStylePart(val setting: String, @StringRes val title: Int) {
 
     companion object {
         const val FOLLOW = "-1"
+
+        /**
+         * What cos_shade has to be for [choice] in [SHADE] while the system has the style [system].
+         * That switch also brings the glass of ColorOS, so SystemUI takes it before the choice.
+         */
+        fun colorOsShadeFor(choice: String?, system: SystemStyle): Int {
+            val style = if (choice == FOLLOW) system else SystemStyle.of(choice)
+            return if (style == SystemStyle.COLOR_OS) 1 else 0
+        }
     }
 }
 
