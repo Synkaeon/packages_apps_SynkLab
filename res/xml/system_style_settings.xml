@@ -104,7 +104,16 @@
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="system_style_lock_screen"
-        android:title="@string/lock_screen_title" />
+        android:title="@string/lock_screen_title">
+
+        <!-- Has a page with a preview -->
+        <Preference
+            android:key="lockscreen_style_page"
+            android:title="@string/lockscreen_style_title"
+            android:summary="@string/lockscreen_style_summary"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreenStyleSettings"
+            settings:searchable="false" />
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="system_style_apps"

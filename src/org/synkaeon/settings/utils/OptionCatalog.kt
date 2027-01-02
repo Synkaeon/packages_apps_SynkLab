@@ -24,6 +24,7 @@ import org.synkaeon.settings.fragments.lockscreen.ClockStyles
 import org.synkaeon.settings.fragments.lockscreen.CustomClockPreview
 import org.synkaeon.settings.fragments.lockscreen.EdgeLightSettings
 import org.synkaeon.settings.fragments.lockscreen.LockScreen
+import org.synkaeon.settings.fragments.lockscreen.LockScreenStyleSettings
 import org.synkaeon.settings.fragments.lockscreen.LockScreenWidgets
 import org.synkaeon.settings.fragments.lockscreen.MediaArtSettings
 import org.synkaeon.settings.fragments.lockscreen.PulseSettings
@@ -197,6 +198,8 @@ enum class OptionPage(
     WALLPAPER_DEPTH(R.xml.wallpaper_depth, R.string.depthwall_wallpaper_enabled_title,
         WallpaperDepth::class.java),
     CLOCK_STYLES(R.xml.clock_styles, R.string.ls_clock_title, ClockStyles::class.java),
+    LOCK_SCREEN_STYLE(R.xml.lockscreen_style_settings, R.string.lockscreen_style_title,
+        LockScreenStyleSettings::class.java),
     SHORTCUT_STYLE(R.xml.lockscreen_shortcut_settings, R.string.lockscreen_shortcut_style_title,
         ShortcutStyleSettings::class.java),
     EDGE_LIGHT(R.xml.edge_light_settings, R.string.edge_light_title,
