@@ -96,6 +96,7 @@ fun showTextInputDialog(
     minLines: Int = 1,
     maxLines: Int = Int.MAX_VALUE,
     placeholder: String? = null,
+    maxLength: Int = Int.MAX_VALUE,
     onConfirm: OnTextConfirmed,
 ): ComposeDialogHandle? = context.showComposeDialog { dismiss ->
     var text by remember { mutableStateOf(initialText.orEmpty()) }
@@ -113,7 +114,7 @@ fun showTextInputDialog(
                 }
                 ExpressiveTextField(
                     value = text,
-                    onValueChange = { text = it },
+                    onValueChange = { text = it.takeCharacters(maxLength) },
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
                     singleLine = singleLine,
                     minLines = minLines,
@@ -133,3 +134,7 @@ fun showTextInputDialog(
         },
     )
 }
+
+/** The first [count] characters. One outside of the first plane has two parts, which stay together. */
+private fun String.takeCharacters(count: Int): String =
+    if (codePointCount(0, length) <= count) this else substring(0, offsetByCodePoints(0, count))
