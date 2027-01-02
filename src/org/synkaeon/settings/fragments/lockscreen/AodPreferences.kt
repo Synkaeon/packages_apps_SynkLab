@@ -124,6 +124,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_CLOCK = "aod_clock_style"
         private const val KEY_CLOCK_COLOR = "aod_clock_color"
         private const val KEY_BATTERY_SAVER = "doze_always_on_battery_saver"
+        private const val KEY_BRIGHTNESS = "doze_brightness"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -142,6 +143,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_CLOCK,
                 KEY_CLOCK_COLOR,
                 KEY_BATTERY_SAVER,
+                KEY_BRIGHTNESS,
             )
 
         /** What the search in Settings must not find on this device. */
