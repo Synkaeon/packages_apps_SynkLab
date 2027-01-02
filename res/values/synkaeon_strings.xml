@@ -429,7 +429,7 @@
     <string name="depthwall_auto_subject_title">Depth wallpaper auto subject</string>
     <string name="depthwall_auto_subject_summary">Automatically extract subject from wallpaper for depth effect</string>
     <string name="depthwall_extract_now_title">Extract subject now</string>
-    <string name="depthwall_extract_now_summary">Trigger subject extraction from wallpaper immediately (Set wallpaper separatly for lock screen)</string>
+    <string name="depthwall_extract_now_summary">Trigger subject extraction from wallpaper immediately (Set wallpaper separately for lock screen)</string>
     <string name="depthwall_extracting_toast">Extracting subject from wallpaper…</string>
     <string name="depthwall_storage_permission_denied">Storage permission is required to automatically extract subjects from wallpapers.</string>
     <string name="depthwall_clear_subject_title">Clear subject image</string>
