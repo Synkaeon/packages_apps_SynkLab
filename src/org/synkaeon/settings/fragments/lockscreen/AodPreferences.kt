@@ -182,6 +182,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_TEXT_COLOR = "aod_text_color"
         private const val KEY_TEXT_GRADIENT_START = "aod_text_gradient_start"
         private const val KEY_TEXT_GRADIENT_END = "aod_text_gradient_end"
+        private const val KEY_SHOW_ALARM = "aod_show_alarm"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -218,6 +219,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_TEXT_COLOR,
                 KEY_TEXT_GRADIENT_START,
                 KEY_TEXT_GRADIENT_END,
+                KEY_SHOW_ALARM,
             )
 
         /** Only there for some texts, and their titles alone say little. */

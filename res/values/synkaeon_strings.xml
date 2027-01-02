@@ -2198,6 +2198,9 @@
     <string name="aod_text_color_mode_title">Color of your text</string>
     <string name="aod_text_color_gradient">Gradient</string>
 
+    <string name="aod_show_alarm_title">Next alarm</string>
+    <string name="aod_show_alarm_summary">Its time above the shortcuts, if it rings within a day</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

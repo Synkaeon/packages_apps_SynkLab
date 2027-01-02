@@ -331,6 +331,12 @@
             android:title="@string/lockscreen_custom_clock_gradient_end_title"
             android:defaultValue="0xFFFF2DAA" />
 
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="aod_show_alarm"
+            android:title="@string/aod_show_alarm_title"
+            android:summary="@string/aod_show_alarm_summary"
+            android:defaultValue="false" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory

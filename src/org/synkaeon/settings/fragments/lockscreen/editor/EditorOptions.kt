@@ -239,5 +239,8 @@ object EditorOptions {
             SettingKey.secure("aod_text_gradient_end"),
             R.string.lockscreen_custom_clock_gradient_end_title,
             default = 0xFFFF2DAA.toInt().toString()) { hasAodText("2") },
+        EditorOption.Toggle(
+            SettingKey.secure("aod_show_alarm"), R.string.aod_show_alarm_title,
+            R.string.aod_show_alarm_summary),
     )
 }
