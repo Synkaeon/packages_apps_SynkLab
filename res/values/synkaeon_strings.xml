@@ -2201,6 +2201,11 @@
     <string name="aod_show_alarm_title">Next alarm</string>
     <string name="aod_show_alarm_summary">Its time above the shortcuts, if it rings within a day</string>
 
+    <string name="aod_show_music_title">Music</string>
+    <string name="aod_show_music_summary">Title and artist while something plays, if your lock screen shows private notifications</string>
+
+    <string name="aod_show_music_hidden">Your lock screen hides private notifications or the media player, so there is no music here either</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

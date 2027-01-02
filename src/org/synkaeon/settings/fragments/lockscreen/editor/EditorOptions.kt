@@ -242,5 +242,8 @@ object EditorOptions {
         EditorOption.Toggle(
             SettingKey.secure("aod_show_alarm"), R.string.aod_show_alarm_title,
             R.string.aod_show_alarm_summary),
+        EditorOption.Toggle(
+            SettingKey.secure("aod_show_music"), R.string.aod_show_music_title,
+            R.string.aod_show_music_summary),
     )
 }

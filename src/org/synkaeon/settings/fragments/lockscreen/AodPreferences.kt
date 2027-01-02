@@ -30,6 +30,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
     private val textColor: Preference = screen.findPreference(KEY_TEXT_COLOR)!!
     private val textGradientStart: Preference = screen.findPreference(KEY_TEXT_GRADIENT_START)!!
     private val textGradientEnd: Preference = screen.findPreference(KEY_TEXT_GRADIENT_END)!!
+    private val music: Preference = screen.findPreference(KEY_SHOW_MUSIC)!!
     private val wallpaper: Preference = screen.findPreference(KEY_WALLPAPER)!!
     private val wallpaperDim: Preference = screen.findPreference(KEY_WALLPAPER_DIM)!!
 
@@ -138,6 +139,17 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         textGradientStart.isVisible = hasText && textColorMode.value == TEXT_COLOR_GRADIENT
         textGradientEnd.isVisible = textGradientStart.isVisible
 
+        val isMusicAllowed =
+            isSet(Settings.Secure.MEDIA_CONTROLS_LOCK_SCREEN, default = 1) &&
+                isSet(Settings.Secure.LOCK_SCREEN_SHOW_NOTIFICATIONS, default = 1) &&
+                isSet(Settings.Secure.LOCK_SCREEN_ALLOW_PRIVATE_NOTIFICATIONS)
+        music.isEnabled = isOn && isMusicAllowed
+        music.summary =
+            context.getString(
+                if (isMusicAllowed) R.string.aod_show_music_summary
+                else R.string.aod_show_music_hidden
+            )
+
         // Google's clock has its own look there.
         val hasOwnClock = isSet(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE)
         clock.isEnabled = isOn && hasOwnClock
@@ -183,6 +195,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_TEXT_GRADIENT_START = "aod_text_gradient_start"
         private const val KEY_TEXT_GRADIENT_END = "aod_text_gradient_end"
         private const val KEY_SHOW_ALARM = "aod_show_alarm"
+        private const val KEY_SHOW_MUSIC = "aod_show_music"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -220,6 +233,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_TEXT_GRADIENT_START,
                 KEY_TEXT_GRADIENT_END,
                 KEY_SHOW_ALARM,
+                KEY_SHOW_MUSIC,
             )
 
         /** Only there for some texts, and their titles alone say little. */
