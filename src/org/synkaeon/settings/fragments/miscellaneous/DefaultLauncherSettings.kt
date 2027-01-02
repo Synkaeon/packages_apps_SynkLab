@@ -269,7 +269,7 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
         // Status summary card
         Surface(
             shape = expressiveCardShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = expressiveCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(modifier = Modifier.padding(SettingsSpace.small3)) {

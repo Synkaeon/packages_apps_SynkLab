@@ -87,6 +87,7 @@ import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.google.android.material.appbar.AppBarLayout
 import kotlin.math.roundToInt
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveCorners
+import org.synkaeon.settings.fragments.miscellaneous.expressiveCardColor
 
 class ClockPickerFragment : Fragment() {
 
@@ -278,7 +279,7 @@ private fun ClockItem(
             BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
         } else null,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = expressiveCardColor(MaterialTheme.colorScheme.surfaceVariant)
         )
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
