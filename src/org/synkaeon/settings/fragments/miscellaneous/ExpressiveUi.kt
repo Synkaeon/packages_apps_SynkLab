@@ -59,6 +59,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import com.android.internal.util.synkaeon.ThemeUtils
 import androidx.compose.ui.unit.Dp
 import com.android.settings.R
@@ -109,12 +110,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import com.android.settingslib.spa.framework.theme.LocalSettingsLookDialogs
 import com.android.settingslib.spa.framework.theme.SettingsDimension
+import com.android.settingslib.spa.framework.theme.SettingsLookDialogStyle
 import com.android.settingslib.spa.framework.theme.SettingsRadius
 import com.android.settingslib.spa.framework.theme.SettingsShape
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.spa.framework.theme.SettingsSpace
+import com.android.settingslib.spa.widget.dialog.LookDialogButton
+import com.android.settingslib.spa.widget.dialog.LookDialogButtonBar
+import com.android.settingslib.spa.widget.dialog.PlaceLookDialog
 import com.android.settingslib.spa.widget.dialog.getDialogWidth
+import com.android.settingslib.spa.widget.dialog.lookDialogShape
 import com.android.settingslib.spa.widget.ui.CategoryTitle
 import org.synkaeon.settings.utils.AeonLabStyle
 import org.synkaeon.settings.utils.WholeScreen
@@ -829,7 +836,8 @@ fun ExpressiveActionRow(
 
 /**
  * Expressive text button: [TextButton] with the pressed-shape morph of [ButtonDefaults.shapes].
- * Used for every dialog action and inline text action on the Expressive screens.
+ * Used for every dialog action and inline text action on the Expressive screens. In the buttons of
+ * a dialog that has the look of another system it is a filled button, as there.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -840,6 +848,20 @@ fun ExpressiveTextButton(
     colors: ButtonColors = ButtonDefaults.textButtonColors(),
     content: @Composable RowScope.() -> Unit,
 ) {
+    val look = LocalSettingsLookDialogs.current
+    val place = LocalDialogButtonPlace.current
+    if (look != null && place != null) {
+        LookDialogButton(
+            look = look,
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            isMain = place == DialogButtonPlace.MAIN,
+            mainColor = colors.contentColor,
+            content = content,
+        )
+        return
+    }
     TextButton(
         onClick = onClick,
         shapes = expressiveButtonShapes(),
@@ -850,12 +872,18 @@ fun ExpressiveTextButton(
     )
 }
 
+private enum class DialogButtonPlace { MAIN, OTHER }
+
+/** Where in a dialog a button is, or null for one that is not in its button bar. */
+private val LocalDialogButtonPlace = compositionLocalOf<DialogButtonPlace?> { null }
+
 /**
  * Shared dialog for every Expressive screen: SPA dialog width, the same extra-large corners as the
  * cards and a surfaceContainerHigh container so [ExpressiveGroup] rows and [ExpressiveTextField]s
  * (surfaceBright / surfaceContainerHighest) stay visible inside it. Pass [properties] to make a
  * dialog non-cancelable (`dismissOnBackPress = false`, `dismissOnClickOutside = false`); keep
- * `usePlatformDefaultWidth = false` so the SPA width applies.
+ * `usePlatformDefaultWidth = false` so the SPA width applies. The dialog has the look that the user
+ * chose for the dialogs of the system. With [hasMainButton] false, [confirmButton] only closes it.
  */
 @Composable
 fun ExpressiveDialog(
@@ -866,18 +894,63 @@ fun ExpressiveDialog(
     title: @Composable (() -> Unit)? = null,
     text: @Composable (() -> Unit)? = null,
     properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
+    hasMainButton: Boolean = true,
 ) {
+    val look = LocalSettingsLookDialogs.current
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        confirmButton = confirmButton,
+        confirmButton = {
+            PlaceLookDialog()
+            if (look == null) {
+                confirmButton()
+            } else {
+                LookDialogButtonBar(look) {
+                    CompositionLocalProvider(
+                        LocalDialogButtonPlace provides DialogButtonPlace.OTHER
+                    ) {
+                        dismissButton?.invoke()
+                        if (!hasMainButton) confirmButton()
+                    }
+                    if (hasMainButton) {
+                        CompositionLocalProvider(
+                            LocalDialogButtonPlace provides DialogButtonPlace.MAIN,
+                            content = confirmButton,
+                        )
+                    }
+                }
+            }
+        },
         modifier = modifier.width(getDialogWidth()),
-        dismissButton = dismissButton,
-        title = title,
+        dismissButton = dismissButton.takeIf { look == null },
+        title = title?.let { { DialogTitle(look, it) } },
         text = text,
-        shape = SettingsShape.CornerExtraLarge1,
+        shape = lookDialogShape(SettingsShape.CornerExtraLarge1),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         properties = properties,
     )
+}
+
+/** The [title] of a dialog with the size and the place that it has in [look]. */
+@Composable
+private fun DialogTitle(look: SettingsLookDialogStyle?, title: @Composable () -> Unit) {
+    if (look == null) {
+        title()
+        return
+    }
+    val typography = MaterialTheme.typography
+    MaterialTheme(
+        typography = typography.copy(
+            headlineSmall = typography.headlineSmall.copy(
+                fontSize = look.titleSize,
+                textAlign = if (look.isCentered) TextAlign.Center else TextAlign.Start,
+            ),
+        ),
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = if (look.isCentered) Alignment.Center else Alignment.CenterStart,
+        ) { title() }
+    }
 }
 
 /** Confirmation dialog sized and shaped like SPA's `SettingsAlertDialog`. */
