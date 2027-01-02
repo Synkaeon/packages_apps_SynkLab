@@ -5,7 +5,6 @@
 
 package org.synkaeon.settings.fragments.themes
 
-import android.content.Context
 import android.os.Bundle
 import android.provider.Settings
 import androidx.preference.ListPreference
@@ -61,7 +60,10 @@ class SettingsLookSettings : AeonLabPageFragment() {
                 else -> Settings.Secure.getInt(requireContext().contentResolver, key, default)
             }
         }
-        look.summary = describe(requireContext(), own, choice.look)
+        look.summary = SystemStyle.describe(
+            requireContext(), own.toString(),
+            SystemStyle.of(Settings.Secure.getString(
+                requireContext().contentResolver, SystemStyle.SETTING)))
         gray.isEnabled = choice.look != SettingsLook.STOCK
         findPreference<LayoutPreference>(KEY_PREVIEW)
             ?.findViewById<SettingsLookPreviewView>(R.id.settings_look_preview)
@@ -72,16 +74,6 @@ class SettingsLookSettings : AeonLabPageFragment() {
 
     companion object {
         private const val KEY_PREVIEW = "settings_look_preview"
-
-        /** Names [look], and says whether the setting [own] follows the system style. */
-        fun describe(context: Context, own: Int, look: SettingsLook): CharSequence {
-            val name = context.getText(SystemStyle.of(look.value.toString()).title)
-            return if (own == SettingsLook.FOLLOW) {
-                context.getString(R.string.notification_look_follow_summary, name)
-            } else {
-                name
-            }
-        }
 
         @JvmField
         val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.settings_look_settings)

@@ -5,6 +5,7 @@
 
 package org.synkaeon.settings.utils
 
+import android.content.Context
 import android.util.Log
 import androidx.annotation.StringRes
 import com.android.settings.R
@@ -34,6 +35,21 @@ enum class SystemStyle(val value: Int, @StringRes val title: Int) {
 
         fun of(value: String?): SystemStyle =
             entries.firstOrNull { it.value.toString() == value } ?: STOCK
+
+        /**
+         * The name of the look that a [NewStylePart] with the setting [own] has while the system
+         * has the style [system], and a mark if it is another one.
+         */
+        @JvmStatic
+        fun describe(context: Context, own: String?, system: SystemStyle): CharSequence {
+            val follows = own == null || own == NewStylePart.FOLLOW
+            val style = if (follows) system else of(own)
+            return describe(context, context.getText(style.title), style != system)
+        }
+
+        /** [name], and a mark if it [isOwn] and not what the style of the system has. */
+        fun describe(context: Context, name: CharSequence, isOwn: Boolean): CharSequence =
+            if (isOwn) context.getString(R.string.system_style_value_own, name) else name
     }
 }
 
@@ -51,7 +67,7 @@ enum class StylePart(
     val isTicked: Boolean = true,
 ) {
     QUICK_SETTINGS(
-        R.string.qs_panel_style_title,
+        R.string.quick_settings_title,
         mapOf(SettingKey.system("qs_panel_style") to listOf(2, 7, 8)),
     ),
     SHADE(
@@ -59,7 +75,7 @@ enum class StylePart(
         mapOf(SettingKey.secure("cos_shade") to listOf(1, 0, 0)),
     ),
     VOLUME(
-        R.string.volume_panel_style_title,
+        R.string.aeonlab_volume_title,
         mapOf(
             SettingKey.secure("volume_panel_style") to listOf(4, 2, 8),
             SettingKey.secure("cos_volume") to listOf(1, 0, 0),
@@ -177,16 +193,7 @@ class SystemStyles(private val store: SettingStore) {
                 own != null && own != NewStylePart.FOLLOW && SystemStyle.of(own) != style
             }
             if (isOwn) return true
-            if (style == SystemStyle.STOCK) {
-                return StylePart.entries.flatMap { it.keys }.any { (store[it] ?: "0") != "0" }
-            }
-            return StylePart.entries.any {
-                it.supports(style) && when (stateOf(it)) {
-                    PartState.APPLIED -> false
-                    PartState.CHANGED_BY_HAND -> true
-                    PartState.LEFT_OUT -> it.isTicked
-                }
-            }
+            return StylePart.entries.any(::isOwn)
         }
 
     /** The parts that take the next style: those with the style of now, or the usual ones. */
@@ -211,24 +218,90 @@ class SystemStyles(private val store: SettingStore) {
         }
     }
 
+    /** The look that [part] has now, or null for one that no style has. */
+    fun lookOf(part: StylePart): SystemStyle? {
+        fun has(style: SystemStyle) =
+            part.supports(style) && part.valuesFor(style).all { (key, value) -> store[key] == value }
+
+        val style = current
+        return when {
+            has(style) -> if (part.hasOwnLook(style)) style else SystemStyle.STOCK
+            part.keys.all { (store[it] ?: "0") == "0" } -> SystemStyle.STOCK
+            else -> SystemStyle.entries.firstOrNull { part.hasOwnLook(it) && has(it) }
+        }
+    }
+
+    /** Whether [part] has something else than the style of the system. */
+    fun isOwn(part: StylePart): Boolean {
+        val style = current
+        if (!part.supports(style)) return lookOf(part) != SystemStyle.STOCK
+        return when (stateOf(part)) {
+            PartState.APPLIED -> false
+            PartState.CHANGED_BY_HAND -> true
+            // A style leaves out what is not ticked, unless the user wants it.
+            PartState.LEFT_OUT -> part.isTicked
+        }
+    }
+
     /**
      * Gives the [parts] the look of [style], and those with a style that are not in [parts] what
      * they had before. [SystemStyle.STOCK] gives every part back what it had before the first style,
      * except what was changed since.
      */
-    fun apply(style: SystemStyle, parts: Set<StylePart>) {
+    fun apply(style: SystemStyle, parts: Set<StylePart>) = recorded {
+        if (style == SystemStyle.STOCK) giveAllBack() else applyStyle(style, parts)
+    }
+
+    /** Gives one [part] the look of [style], or that of the system for null. */
+    fun set(part: StylePart, style: SystemStyle?) = recorded {
+        val system = current
+        when {
+            style == SystemStyle.STOCK -> part.keys.forEach { store.put(it, "0") }
+            style != null -> write(part, style)
+            part.supports(system) -> {
+                val backup = readBackup()
+                if (backup.parts.add(part)) {
+                    part.keys.forEach { backup.values[it] = store[it] }
+                    writeBackup(backup)
+                }
+                write(part, system)
+            }
+            else -> part.keys.forEach { store.put(it, null) }
+        }
+    }
+
+    /** Gives all parts the style of the system again. */
+    fun restoreAll() = recorded {
+        for (part in NewStylePart.entries) {
+            if (store[part.key] != null) store.put(part.key, null)
+        }
+        val style = current
+        if (style == SystemStyle.STOCK) {
+            StylePart.entries.flatMap { it.keys }.forEach {
+                if (store[it] != null) store.put(it, null)
+            }
+        } else {
+            applyStyle(style, chosenParts + StylePart.entries.filter { it.isTicked })
+        }
+    }
+
+    private fun write(part: StylePart, style: SystemStyle) =
+        part.valuesFor(style).forEach { (key, value) -> store.put(key, value) }
+
+    /** Keeps what [change] changes for [undo]. */
+    private fun recorded(change: () -> Unit) {
         val before = SettingValues.read(store, CHANGED_BY_A_STYLE)
         val lastUndo = store[UNDO]
         // Kept first, so that nothing is lost if this ends halfway.
         store.put(UNDO, SettingValues.toJson(before).toString())
-        if (style == SystemStyle.STOCK) giveAllBack() else applyStyle(style, parts)
+        change()
         // Only what this changed, as undo must not touch what the user changes elsewhere.
         val changed = before.filter { (key, value) -> store[key] != value }
         val isSame = changed.keys.all { it == BACKUP }
         store.put(UNDO, if (isSame) lastUndo else SettingValues.toJson(changed).toString())
     }
 
-    /** Brings back exactly what was set before the last [apply] that changed something. */
+    /** Brings back exactly what was set before the last change of a style here. */
     fun undo() {
         SettingValues.write(store, readUndo())
         store.put(UNDO, null)
@@ -260,9 +333,7 @@ class SystemStyles(private val store: SettingStore) {
         writeBackup(backup)
 
         dropped.forEach { giveBack(it, before, backup) }
-        for (part in applied) {
-            part.valuesFor(style).forEach { (key, value) -> store.put(key, value) }
-        }
+        applied.forEach { write(it, style) }
         backup.parts -= dropped
         writeBackup(backup)
         store.put(STYLE, style.value.toString())
@@ -325,8 +396,9 @@ class SystemStyles(private val store: SettingStore) {
         val BACKUP = SettingKey.secure(SystemStyle.SETTING_BACKUP)
         val UNDO = SettingKey.secure(SystemStyle.SETTING_UNDO)
 
-        /** All that [apply] writes, the setting of the style last. */
+        /** All that is written here, the setting of the style last. */
         val CHANGED_BY_A_STYLE: Set<SettingKey> =
-            StylePart.entries.flatMapTo(linkedSetOf()) { it.keys } + BACKUP + STYLE
+            StylePart.entries.flatMapTo(linkedSetOf()) { it.keys } +
+                NewStylePart.entries.map { it.key } + BACKUP + STYLE
     }
 }

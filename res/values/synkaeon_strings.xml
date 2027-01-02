@@ -1047,8 +1047,6 @@
     <string name="heads_up_card_style_title">Heads-up notifications</string>
     <string name="toast_style_title">Toasts</string>
     <string name="notification_look_follow">Follow the system style</string>
-    <!-- Summary of a look that follows the style of the whole system; %1$s is that style -->
-    <string name="notification_look_follow_summary">Follows the system style (%1$s)</string>
     <!-- Summary of the card look while Liquid Glass is on; %1$s is the look -->
     <string name="notification_look_glass_summary">%1$s. Shape only, as Liquid Glass is on</string>
     <string name="notification_look_stock" translatable="false">Stock</string>
@@ -2386,42 +2384,38 @@
     <string name="keywords_system_style">theme, look, skin, HyperOS, One UI, ColorOS</string>
     <!-- Takes the style back -->
     <string name="system_style_undo_title">Undo</string>
-    <string name="system_style_undo_summary">Brings back exactly what was set before the last change of the style</string>
-    <!-- Header of the list of parts that a style changes -->
-    <string name="system_style_parts_category">Changed by a style</string>
-    <!-- Header of the list of parts that take the style unless another look is picked -->
-    <string name="system_style_new_parts_category">Follow the style</string>
     <!-- Header of links to fonts and icons, which a style does not change -->
-    <string name="system_style_links_category">Not part of a style</string>
+    <string name="system_style_links_category">Font and icons</string>
     <!-- Choice of a part: the look of the system style -->
-    <string name="system_style_follow">Follows the style</string>
+    <string name="system_style_follow_named">Same as the system style (<xliff:g id="style" example="HyperOS">%1$s</xliff:g>)</string>
+    <!-- The look of a part that the user picked for it, not that of the system style -->
+    <string name="system_style_value_own"><xliff:g id="style" example="ColorOS">%1$s</xliff:g>, changed</string>
+    <!-- The look of a part that none of the styles has -->
+    <string name="system_style_value_other">Other</string>
+    <!-- Gives all parts the system style again -->
+    <string name="system_style_restore">Put everything back to <xliff:g id="style" example="HyperOS">%1$s</xliff:g></string>
+    <!-- Headers of the parts -->
+    <string name="system_style_panels_category">Panels</string>
+    <string name="system_style_apps_category">Settings and apps</string>
+    <string name="keywords_toast_style">toast, short message</string>
+    <string name="system_style_follow">Same as the system style</string>
     <!-- Parts of the system that a style changes [CHAR LIMIT=40] -->
     <string name="system_style_part_shade">ColorOS shade</string>
-    <string name="system_style_part_media">Media lights and seek bar</string>
-    <string name="system_style_part_network_traffic">Look of the network speed</string>
+    <string name="system_style_part_media">Media player</string>
+    <string name="system_style_part_network_traffic">Network speed</string>
     <string name="system_style_part_shortcuts">Lock screen shortcuts</string>
-    <string name="system_style_part_charging">Plug-in animation</string>
+    <string name="system_style_part_charging">Charging animation</string>
     <string name="system_style_part_notification_shade">Notification shade</string>
-    <string name="system_style_part_notification_cards">Notification cards</string>
-    <string name="system_style_part_heads_up">Heads-up notifications</string>
-    <string name="system_style_part_toast">Short messages of apps</string>
-    <string name="system_style_part_status_bar_battery">Battery in the status bar</string>
-    <string name="system_style_part_status_bar_signal">Signal and Wi-Fi icons</string>
+    <string name="system_style_part_notification_cards">Notifications</string>
+    <string name="system_style_part_heads_up">Pop\u2011up notifications</string>
+    <string name="system_style_part_toast">App messages</string>
+    <string name="system_style_part_status_bar_battery">Battery icon</string>
+    <string name="system_style_part_status_bar_signal">Signal and Wi\u2011Fi icons</string>
     <string name="system_style_part_dialogs">Dialogs</string>
     <string name="keywords_dialog_style">popup, window, buttons, corners, bottom</string>
-    <string name="system_style_part_status_bar_clock">Clock in the status bar</string>
+    <string name="system_style_part_status_bar_clock">Clock</string>
     <!-- Summary of the battery look while another battery style is picked below; %1$s is the look -->
     <string name="status_bar_battery_look_own_summary">%1$s. Not shown, as you picked a battery style</string>
-    <!-- State of a part below its name. A ticked part while no style is chosen -->
-    <string name="system_style_state_ready">Changes with a style</string>
-    <!-- A part that the style set to the stock look, as it has none of its own -->
-    <string name="system_style_state_stock"><xliff:g id="style" example="HyperOS">%1$s</xliff:g> has the stock look here</string>
-    <!-- A part that the user set to something else after the style was chosen -->
-    <string name="system_style_state_changed">Changed by you since. Tap the style again to bring it back.</string>
-    <!-- A part that is not ticked -->
-    <string name="system_style_state_left_out">Stays as you have it</string>
-    <!-- A part that the chosen style does not have -->
-    <string name="system_style_state_none">Only with ColorOS</string>
     <string name="settings_look_title">Settings look</string>
     <string name="keywords_settings_look">theme, design, cards, rows, corners, HyperOS, One UI, ColorOS</string>
     <string name="settings_look_gray_title">Colors of the look</string>

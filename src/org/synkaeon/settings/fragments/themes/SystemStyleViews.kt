@@ -5,6 +5,7 @@
 
 package org.synkaeon.settings.fragments.themes
 
+import android.graphics.Rect
 import android.view.View
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -12,6 +13,8 @@ import androidx.lifecycle.lifecycleScope
 import com.android.settings.R
 import com.android.settingslib.look.SettingsLookController
 import com.android.settingslib.widget.LayoutPreference
+import com.android.settingslib.widget.SettingsLookRows
+import com.android.settingslib.widget.theme.R as ThemeR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -19,8 +22,18 @@ import org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
 import org.synkaeon.settings.utils.SystemStyle
 import org.synkaeon.settings.widget.StyleThumbs
 
-/** The four pictures of system_style_thumbs.xml in [row]. Each one is drawn once. */
+/** The four pictures of system_style_thumbs.xml in the card of [row]. Each one is drawn once. */
 internal class SystemStyleThumbs(row: LayoutPreference, onPick: (SystemStyle) -> Unit) {
+
+    init {
+        val card = row.findViewById<View>(R.id.system_style_card)
+        // The background has a padding for rows, which would replace that of the card.
+        val padding = Rect(card.paddingLeft, card.paddingTop, card.paddingRight, card.paddingBottom)
+        card.setBackgroundResource(
+            SettingsLookRows.backgroundFor(
+                card.context, ThemeR.drawable.settingslib_round_background))
+        card.setPadding(padding.left, padding.top, padding.right, padding.bottom)
+    }
 
     private val thumbs: Map<SystemStyle, View> = IDS.mapValues { (style, ids) ->
         val title = row.findViewById<TextView>(ids.second)
