@@ -188,8 +188,6 @@ public class QsStylePreviewView extends View {
     private final int mAccent900;
     private final int mSoftSurface;
     private final int mSoftLight;
-    private final int mShadeLight;
-    private final int mShadeDark;
     // The bright accent the newer Remix looks fill with, and the ink on it.
     private final int mVivid;
     private final int mVividInk;
@@ -240,8 +238,6 @@ public class QsStylePreviewView extends View {
         mVividInk = context.getColor(android.R.color.system_on_primary_dark);
         mSoftSurface = context.getColor(android.R.color.system_neutral1_900);
         mSoftLight = context.getColor(android.R.color.system_neutral1_800);
-        mShadeLight = context.getColor(android.R.color.system_accent2_200);
-        mShadeDark = context.getColor(android.R.color.system_accent2_800);
         mHyperOsText = hyperOsFont(400);
         mHyperOsTitle = hyperOsFont(500);
         Context systemUi = null;
@@ -361,19 +357,14 @@ public class QsStylePreviewView extends View {
         return secure("liquid_glass_style", 0) == 1 ? SHADE_GLASS_COLOROS : SHADE_GLASS;
     }
 
-    /** The panel of ColorOS is light in the light theme only without the glass of ColorOS. */
-    private boolean isColorOSLight() {
-        final int shade = colorOSShade();
-        return !isNight() && (shade == SHADE_PLAIN || shade == SHADE_GLASS);
-    }
-
     private int colorOSScrim() {
         final boolean night = isNight();
         switch (colorOSShade()) {
             case SHADE_COLOROS: return night ? 0xA2000000 : 0x8A000000;
             case SHADE_GLASS_COLOROS: return 0xD9000000;
-            case SHADE_GLASS: return night ? 0x96000000 : 0xAFF5F6F9;
-            default: return alpha(night ? mShadeDark : mShadeLight, night ? .83f : .87f);
+            // The frame of the panel is dark in both themes, as in ShadeFrame.kt of SystemUI.
+            case SHADE_GLASS: return 0x96000000;
+            default: return 0xA3000000;
         }
     }
 
@@ -468,7 +459,6 @@ public class QsStylePreviewView extends View {
         switch (mStyle) {
             case COLOROS:
                 final int shade = colorOSShade();
-                final boolean light = isColorOSLight();
                 final int tileColors = Settings.System.getIntForUser(
                         getContext().getContentResolver(), KEY_COLOROS_TILE_COLORS,
                         COLOROS_COLORS_FOLLOW_SHADE, UserHandle.USER_CURRENT);
@@ -476,18 +466,11 @@ public class QsStylePreviewView extends View {
                 mColorOSAccents = tileColors == COLOROS_COLORS_COLORFUL
                         || (tileColors != COLOROS_COLORS_BLUE
                                 && secure(Settings.Secure.DUAL_SHADE, 1) != 0);
-                mWhiteCircles = mColorOSAccents && !light;
+                mWhiteCircles = mColorOSAccents;
                 mFill = COLOROS_WHITE;
                 mActive = mWhiteCircles ? COLOROS_WHITE : COLOROS_BLUE;
                 mInkOnActive = mWhiteCircles ? COLOROS_BLUE : Color.WHITE;
-                if (light) {
-                    mSurface = 0x8CFFFFFF;
-                    mRim = 0x80FFFFFF;
-                    mInk = DARK_INK;
-                    mChip = 0x1A000000;
-                    mTrack = 0x59FFFFFF;
-                    if (shade == SHADE_GLASS) mRim = 0x40000000;
-                } else if (shade == SHADE_GLASS_COLOROS) {
+                if (shade == SHADE_GLASS_COLOROS) {
                     mSurface = 0x0AFFFFFF;
                     mRim = 0x1FFFFFFF;
                     mTrack = mSurface;
@@ -751,7 +734,8 @@ public class QsStylePreviewView extends View {
             y += height + gap;
         }
 
-        mediaRow(canvas, side, y, width, height, height / 2);
+        // It is as high as the card of tiles, and has its buttons below what there is to see.
+        mediaRow(canvas, side, y, width, card, 34, 36);
     }
 
     // HyperOS: two network cards, the media card beside two tall sliders, the card of the devices,
@@ -819,14 +803,20 @@ public class QsStylePreviewView extends View {
 
     /** The low media card while nothing plays: the title and the button for the output. */
     private void mediaRow(Canvas canvas, float x, float y, float w, float h, float r) {
+        mediaRow(canvas, x, y, w, h, r, h / 2);
+    }
+
+    /** The same with its line of text {@code line} below the upper edge. */
+    private void mediaRow(Canvas canvas, float x, float y, float w, float h, float r,
+            float line) {
         surface(canvas, x, y, w, h, r);
-        icon(canvas, NOTE, x + 36, y + h / 2, 18, mInk);
-        label(canvas, text("qs_media_tile_idle"), x + 52, y + h / 2 + 5, 180, 14, true, mInk,
-                false);
+        final float middle = y + line;
+        icon(canvas, NOTE, x + 36, middle, 18, mInk);
+        label(canvas, text("qs_media_tile_idle"), x + 52, middle + 5, 180, 14, true, mInk, false);
         final float right = x + w - 26;
         mPaint.setColor(mChip);
-        round(canvas, right - 76, y + h / 2 - 13, right, y + h / 2 + 13, 13);
-        label(canvas, text("ax_dynamic_bar_media_output"), right - 38, y + h / 2 + 4, 66, 11.5f,
+        round(canvas, right - 76, middle - 13, right, middle + 13, 13);
+        label(canvas, text("ax_dynamic_bar_media_output"), right - 38, middle + 4, 66, 11.5f,
                 true, mInk, true);
     }
 
