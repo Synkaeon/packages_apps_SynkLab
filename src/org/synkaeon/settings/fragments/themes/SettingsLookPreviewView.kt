@@ -27,6 +27,7 @@ import androidx.annotation.StringRes
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.settings.R
+import com.android.settings.homepage.HomepageLookHeader
 import com.android.settings.widget.HomepageBadge
 import com.android.settingslib.look.R as LookR
 import com.android.settingslib.look.SettingsLook
@@ -86,6 +87,9 @@ class SettingsLookPreviewView @JvmOverloads constructor(
         setPadding(0, cardGap, 0, cardGap)
 
         if (choice.look != SettingsLook.STOCK) addTitle(themed)
+        // One UI has the search field above the bottom of the page.
+        val isSearchLast = choice.look == SettingsLook.ONE_UI
+        if (choice.look != SettingsLook.STOCK && !isSearchLast) addSearch(themed, cardGap)
         addRow(themed, android.R.attr.state_first, R.string.display_settings, rowGap,
             icon = R.drawable.ic_homepage_display, key = "top_level_display")
         addRow(themed, android.R.attr.state_last, R.string.power_usage_summary_title, cardGap,
@@ -96,6 +100,7 @@ class SettingsLookPreviewView @JvmOverloads constructor(
             isOn = false)
         addRow(themed, android.R.attr.state_last, R.string.screen_timeout, 0, isMenu = true,
             value = resources.getTextArray(R.array.screen_timeout_entries).getOrNull(2))
+        if (isSearchLast) addSearch(themed, 0, above = cardGap)
     }
 
     /** The large title of the first page, as it is before scrolling. */
@@ -119,6 +124,19 @@ class SettingsLookPreviewView @JvmOverloads constructor(
             setPaddingRelative(margin, margin / 2, margin, margin / 2)
         }
         addView(title, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+    }
+
+    /** The search field, which is as wide as the cards or only as wide as its text. */
+    private fun addSearch(themed: Context, gapBelow: Int, above: Int = 0) {
+        val card = LayoutInflater.from(themed).inflate(R.layout.search_bar, this, false)
+        HomepageLookHeader.styleSearch(card.requireViewById(R.id.search_action_bar))
+        val side = SettingsLook.sizeOf(themed, LookR.attr.settingsLookSideMargin, 0)
+        val isFloating = above > 0
+        val width = if (isFloating) LayoutParams.WRAP_CONTENT else LayoutParams.MATCH_PARENT
+        addView(card, LayoutParams(width, LayoutParams.WRAP_CONTENT).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setMargins(side, above, side, gapBelow)
+        })
     }
 
     private fun addRow(
