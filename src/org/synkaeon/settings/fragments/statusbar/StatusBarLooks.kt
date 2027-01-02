@@ -44,13 +44,7 @@ class StatusBarLooks(private val screen: PreferenceGroup) {
                 val own = read(look.key) ?: NewStylePart.FOLLOW
                 val follows = own == NewStylePart.FOLLOW
                 val style = if (follows) system else SystemStyle.of(own)
-                val name = screen.context.getText(style.title)
-                var summary: CharSequence =
-                    if (follows) {
-                        screen.context.getString(R.string.notification_look_follow_summary, name)
-                    } else {
-                        name
-                    }
+                var summary = SystemStyle.describe(screen.context, own, system)
                 val hasOwnBattery = (read(BATTERY_STYLE) ?: "0") != "0"
                 if (look == NewStylePart.STATUS_BAR_BATTERY && hasOwnBattery) {
                     summary =

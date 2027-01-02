@@ -23,6 +23,7 @@ import com.android.settingslib.widget.LayoutPreference;
 
 import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.utils.PreferenceUtils;
+import org.synkaeon.settings.utils.SystemStyle;
 
 @SearchIndexable
 public class Notifications extends AeonLabPageFragment implements
@@ -75,9 +76,9 @@ public class Notifications extends AeonLabPageFragment implements
         if (index <= 0) {
             index = pref.findIndexOfValue(String.valueOf(NotificationStylePreviewView.STOCK));
         }
-        final CharSequence name = pref.getEntries()[index];
-        CharSequence summary = own == FOLLOW
-                ? getString(R.string.notification_look_follow_summary, name) : name;
+        CharSequence summary = SystemStyle.describe(getContext(), String.valueOf(own),
+                SystemStyle.Companion.of(String.valueOf(
+                        readStyle(KEY_SYSTEM_STYLE, NotificationStylePreviewView.STOCK))));
         final boolean isStock = Integer.parseInt(pref.getEntryValues()[index].toString())
                 == NotificationStylePreviewView.STOCK;
         if (!KEY_TOAST.equals(key) && !isStock && readStyle(KEY_LIQUID_GLASS, 0) != 0) {

@@ -135,6 +135,9 @@ class SettingsLookPreviewView @JvmOverloads constructor(
         val inflater = LayoutInflater.from(themed)
         val row = inflater.inflate(ThemeR.layout.settingslib_expressive_preference, this, false)
         SettingsLookRows.adapt(row)
+        (row as DrawableStateLayout).extraDrawableState =
+            if (icon == 0) intArrayOf(position)
+            else intArrayOf(position, ThemeR.attr.state_has_icon_space)
         // The list does this for its rows, see SettingsPreferenceGroupAdapter.
         val padding = Rect()
         row.background.getPadding(padding)
@@ -163,10 +166,6 @@ class SettingsLookPreviewView @JvmOverloads constructor(
                 else Preference(themed).apply { fragment = javaClass.name }
             SettingsLookRows.bind(row, preference)
         }
-        (row as DrawableStateLayout).extraDrawableState =
-            if (icon == 0) intArrayOf(position)
-            else intArrayOf(position, ThemeR.attr.state_has_icon_space)
-
         (row.layoutParams as LayoutParams).bottomMargin = gapBelow
         addView(row)
     }
