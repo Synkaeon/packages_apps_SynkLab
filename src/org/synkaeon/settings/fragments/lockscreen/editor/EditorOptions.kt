@@ -158,6 +158,8 @@ object EditorOptions {
             R.string.notification_row_transparency_lockscreen_summary, default = "1"),
     )
 
+    private val AOD_WALLPAPER = SettingKey.secure("doze_always_on_wallpaper_enabled")
+
     val AOD = listOf<EditorOption>(
         EditorOption.Choice(
             SettingKey.secure("doze_always_on_show_mode"), R.string.aod_show_mode_title,
@@ -170,8 +172,12 @@ object EditorOptions {
             R.array.aod_screen_brightness_entries, R.array.aod_screen_brightness_values,
             default = "-1"),
         EditorOption.Toggle(
-            SettingKey.secure("doze_always_on_wallpaper_enabled"),
-            R.string.ambient_wallpaper_title, R.string.doze_always_on_wallpaper_summary),
+            AOD_WALLPAPER, R.string.ambient_wallpaper_title,
+            R.string.doze_always_on_wallpaper_summary),
+        EditorOption.Choice(
+            SettingKey.secure("doze_always_on_wallpaper_dim"), R.string.aod_wallpaper_dim_title,
+            R.array.aod_wallpaper_dim_entries, R.array.aod_wallpaper_dim_values,
+            default = "-1") { isOn(AOD_WALLPAPER) },
         EditorOption.Toggle(
             SettingKey.system("custom_aod_image_enabled"),
             R.string.lockscreen_custom_image_enabled_title,

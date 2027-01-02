@@ -2165,6 +2165,9 @@
     <string name="aod_screen_brightness_medium">Medium</string>
     <string name="aod_screen_brightness_high">High</string>
 
+    <string name="aod_wallpaper_dim_title">Darkness of the wallpaper</string>
+    <string name="aod_wallpaper_dim_needs_wallpaper">Turn on Ambient wallpaper first</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

@@ -21,6 +21,8 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
     private val showMode: ListPreference = screen.findPreference(KEY_SHOW_MODE)!!
     private val clock: ListPreference = screen.findPreference(KEY_CLOCK)!!
     private val clockColor: Preference = screen.findPreference(KEY_CLOCK_COLOR)!!
+    private val wallpaper: Preference = screen.findPreference(KEY_WALLPAPER)!!
+    private val wallpaperDim: Preference = screen.findPreference(KEY_WALLPAPER_DIM)!!
 
     init {
         if (!config.alwaysOnAvailable()) {
@@ -28,6 +30,10 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         } else {
             setUpShowMode()
             setUpClock()
+            wallpaper.setOnPreferenceChangeListener { _, _ ->
+                updateLater()
+                true
+            }
         }
     }
 
@@ -104,6 +110,11 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         for (key in KEYS) screen.findPreference<Preference>(key)?.isEnabled = isOn
         showMode.summary = if (isOn) "%s" else context.getString(R.string.aod_is_off)
 
+        val hasWallpaper = isSet(KEY_WALLPAPER)
+        wallpaperDim.isEnabled = isOn && hasWallpaper
+        wallpaperDim.summary =
+            if (hasWallpaper) "%s" else context.getString(R.string.aod_wallpaper_dim_needs_wallpaper)
+
         // Google's clock has its own look there.
         val hasOwnClock = isSet(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE)
         clock.isEnabled = isOn && hasOwnClock
@@ -125,6 +136,9 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_CLOCK_COLOR = "aod_clock_color"
         private const val KEY_BATTERY_SAVER = "doze_always_on_battery_saver"
         private const val KEY_BRIGHTNESS = "doze_brightness"
+        /** In another group of the page. */
+        private const val KEY_WALLPAPER = "doze_always_on_wallpaper_enabled"
+        private const val KEY_WALLPAPER_DIM = "doze_always_on_wallpaper_dim"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -144,6 +158,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_CLOCK_COLOR,
                 KEY_BATTERY_SAVER,
                 KEY_BRIGHTNESS,
+                KEY_WALLPAPER_DIM,
             )
 
         /** What the search in Settings must not find on this device. */
