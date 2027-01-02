@@ -2174,6 +2174,9 @@
     <string name="aod_show_charging_title">Always while charging</string>
     <string name="aod_show_charging_summary">Stay on for as long as the phone is on the charger</string>
 
+    <string name="aod_clock_size_title">Clock size</string>
+    <string name="aod_clock_size_summary">Compared to the lock screen. A smaller clock uses less power</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

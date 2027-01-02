@@ -263,6 +263,15 @@
             android:summary="%s"
             android:defaultValue="-1" />
 
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
+            android:key="aod_clock_size"
+            android:title="@string/aod_clock_size_title"
+            android:summary="@string/aod_clock_size_summary"
+            android:defaultValue="100"
+            android:max="100"
+            settings:min="50"
+            settings:units="%" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
