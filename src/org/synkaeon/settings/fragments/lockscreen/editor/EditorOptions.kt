@@ -193,5 +193,8 @@ object EditorOptions {
             SettingKey.system("custom_aod_image_enabled"),
             R.string.lockscreen_custom_image_enabled_title,
             R.string.lockscreen_custom_image_summary) { hasOurClock() },
+        EditorOption.Toggle(
+            SettingKey.secure("aod_show_date"), R.string.aod_show_date_title,
+            R.string.aod_show_date_summary, default = "1"),
     )
 }
