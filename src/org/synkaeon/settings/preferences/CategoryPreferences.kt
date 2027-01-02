@@ -87,6 +87,15 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
     /** Takes the full width instead of one of the two columns. */
     override val isWide: Boolean
 
+    /** A short text at the end of a plain row, such as a number. A card has no room for it. */
+    var value: CharSequence = ""
+        set(value) {
+            if (field == value) return
+            field = value
+            if (!expressive) widgetLayoutResource = R.layout.category_row_value
+            notifyChanged()
+        }
+
     init {
         val a = context.obtainStyledAttributes(attrs, R.styleable.CategoryAccentPreference)
         isWide = !expressive || a.getBoolean(R.styleable.CategoryAccentPreference_wide, false)
@@ -98,6 +107,7 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
+        (holder.findViewById(R.id.category_row_value) as? TextView)?.text = value
         if (expressive) return
         // In a look the icon is made as those of the first page of Settings.
         val badge = HomepageBadge.from(context, icon, key) ?: return
@@ -106,7 +116,6 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
 
     /** The icon of a plain row, which brings its own badge. */
     private fun rowIcon(key: String?): Int? = when (key) {
-        "system_style" -> R.drawable.ic_aeonlab_system_style
         "themes" -> R.drawable.ic_aeonlab_themes
         "lock_screen" -> R.drawable.ic_aeonlab_lock_screen
         "status_bar" -> R.drawable.ic_aeonlab_status_bar
@@ -116,6 +125,13 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
         "miscellaneous" -> R.drawable.ic_aeonlab_miscellaneous
         "changed_options" -> R.drawable.ic_aeonlab_changed_options
         "backup_restore" -> R.drawable.ic_aeonlab_backup_restore
+        "fonts_icons" -> R.drawable.ic_aeonlab_fonts_icons
+        "motion_sounds" -> R.drawable.ic_aeonlab_motion_sounds
+        "home_screen" -> R.drawable.ic_aeonlab_home_screen
+        "live_activities" -> R.drawable.ic_aeonlab_live_activities
+        "volume_panel" -> R.drawable.ic_aeonlab_volume_panel
+        "gestures_buttons" -> R.drawable.ic_aeonlab_gestures_buttons
+        "spoofing_hub" -> R.drawable.ic_aeonlab_spoofing
         else -> null
     }
 

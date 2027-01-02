@@ -25,11 +25,13 @@ public class SynkaeonSettings extends DashboardFragment {
 
     private boolean mEntrancePlayed;
     private boolean mExpressive;
+    private StartPage mStartPage;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         mExpressive = AeonLabStyle.isMainPageExpressive(requireContext());
         super.onCreate(savedInstanceState);
+        mStartPage = new StartPage(this);
     }
 
     @Override
@@ -38,7 +40,9 @@ public class SynkaeonSettings extends DashboardFragment {
         // The switch is on the About page.
         if (mExpressive != AeonLabStyle.isMainPageExpressive(requireContext())) {
             requireActivity().recreate();
+            return;
         }
+        mStartPage.update();
     }
 
     @Override

@@ -8,111 +8,32 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/aeonlab_dashboard_title">
 
-    <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:key="top_level_aeonlab_about_category">
+    <!-- Opens the search of Settings, which has the options of these pages too -->
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="aeonlab_search"
+        android:layout="@layout/aeonlab_search_field"
+        android:selectable="false"
+        settings:searchable="false" />
 
-        <!-- About -->
-        <org.synkaeon.settings.preferences.AboutCardPreference
-            android:key="about"
-            android:title="@string/about_title"
-            android:summary="@string/about_summary"
-            android:icon="@drawable/ic_aeonlab_about"
-            android:fragment="org.synkaeon.settings.fragments.about.About"/>
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <!-- The style of the whole system -->
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="system_style_card"
+        android:layout="@layout/system_style_card"
+        android:selectable="false"
+        settings:searchable="false" />
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="top_level_aeonlab_category">
 
-        <!-- System style -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
+        <!-- For search and for links from elsewhere. The card above has the same page. -->
+        <Preference
             android:key="system_style"
             android:title="@string/system_style_title"
             android:summary="@string/system_style_summary"
-            android:icon="@drawable/ic_system_style"
             settings:keywords="@string/keywords_system_style"
-            settings:accentColor="@color/homepage_purple_bg"
-            settings:onAccentColor="@color/homepage_purple_fg"
-            settings:morphShape="cookie7"
-            android:fragment="org.synkaeon.settings.fragments.themes.SystemStyleSettings"/>
+            settings:isPreferenceVisible="false"
+            android:fragment="org.synkaeon.settings.fragments.themes.SystemStyleSettings" />
 
-        <!-- Themes -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="themes"
-            android:title="@string/themes_title"
-            android:summary="@string/themes_summary"
-            android:icon="@drawable/ic_themes"
-            settings:accentColor="@color/homepage_blue_variant_bg"
-            settings:onAccentColor="@color/homepage_blue_variant_fg"
-            settings:morphShape="cookie9"
-            android:fragment="org.synkaeon.settings.fragments.themes.Themes"/>
-
-        <!-- Lock screen -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="lock_screen"
-            android:title="@string/lock_screen_title"
-            android:summary="@string/lock_screen_summary"
-            android:icon="@drawable/ic_lock_screen"
-            settings:accentColor="@color/homepage_blue_bg"
-            settings:onAccentColor="@color/homepage_blue_fg"
-            settings:morphShape="cookie4"
-            android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreen"/>
-
-        <!-- Status bar -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="status_bar"
-            android:title="@string/status_bar_title"
-            android:summary="@string/status_bar_summary"
-            android:icon="@drawable/ic_status_bar"
-            settings:accentColor="@color/homepage_pink_bg"
-            settings:onAccentColor="@color/homepage_pink_fg"
-            settings:morphShape="sunny"
-            android:fragment="org.synkaeon.settings.fragments.statusbar.StatusBar"/>
-
-        <!-- Quick settings -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="quick_settings"
-            android:title="@string/quick_settings_title"
-            android:summary="@string/quick_settings_summary"
-            android:icon="@drawable/ic_quick_settings"
-            settings:accentColor="@color/homepage_pink_bg"
-            settings:onAccentColor="@color/homepage_pink_fg"
-            settings:morphShape="clover4"
-            android:fragment="org.synkaeon.settings.fragments.quicksettings.QuickSettings"/>
-
-        <!-- Notifications -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="notifications"
-            android:title="@string/notifications_title"
-            android:summary="@string/notifications_summary"
-            android:icon="@drawable/ic_notifications"
-            settings:accentColor="@color/homepage_orange_bg"
-            settings:onAccentColor="@color/homepage_orange_fg"
-            settings:morphShape="cookie7"
-            android:fragment="org.synkaeon.settings.fragments.notifications.Notifications"/>
-
-        <!-- Power menu -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="power_menu"
-            android:title="@string/power_menu_title"
-            android:summary="@string/power_menu_summary"
-            android:icon="@drawable/ic_power_menu"
-            settings:accentColor="@color/homepage_orange_bg"
-            settings:onAccentColor="@color/homepage_orange_fg"
-            settings:morphShape="cookie6"
-            android:fragment="org.synkaeon.settings.fragments.powermenu.PowerMenu"/>
-
-        <!-- Miscellaneous -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="miscellaneous"
-            android:title="@string/miscellaneous_title"
-            android:summary="@string/miscellaneous_summary"
-            android:icon="@drawable/ic_miscellaneous"
-            settings:accentColor="@color/homepage_yellow_bg"
-            settings:onAccentColor="@color/homepage_yellow_fg"
-            settings:morphShape="cookie12"
-            android:fragment="org.synkaeon.settings.fragments.miscellaneous.Miscellaneous"/>
-
-        <!-- Changed by you -->
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="changed_options"
             android:title="@string/changed_options_title"
@@ -121,9 +42,192 @@
             settings:accentColor="@color/homepage_cyan_bg"
             settings:onAccentColor="@color/homepage_cyan_fg"
             settings:morphShape="cookie4"
-            android:fragment="org.synkaeon.settings.fragments.ChangedOptions"/>
+            settings:wide="true"
+            android:fragment="org.synkaeon.settings.fragments.ChangedOptions" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-        <!-- Backup and restore -->
+    <!-- A link with a section shows only that part of its page, see PageSection. -->
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="aeonlab_look_category"
+        android:title="@string/aeonlab_look_category">
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="themes"
+            android:title="@string/aeonlab_colors_title"
+            android:summary="@string/aeonlab_colors_summary"
+            android:icon="@drawable/ic_themes"
+            settings:keywords="@string/keywords_aeonlab_colors"
+            settings:accentColor="@color/homepage_blue_variant_bg"
+            settings:onAccentColor="@color/homepage_blue_variant_fg"
+            settings:morphShape="cookie9"
+            android:fragment="org.synkaeon.settings.fragments.themes.Themes">
+            <extra
+                android:name="aeonlab_section"
+                android:value="colors" />
+        </org.synkaeon.settings.preferences.CategoryCardPreference>
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="fonts_icons"
+            android:title="@string/aeonlab_fonts_title"
+            android:summary="@string/aeonlab_fonts_summary"
+            android:icon="@drawable/ic_fonts_icons"
+            settings:accentColor="@color/homepage_blue_bg"
+            settings:onAccentColor="@color/homepage_blue_fg"
+            settings:morphShape="cookie4"
+            android:fragment="org.synkaeon.settings.fragments.themes.Themes">
+            <extra
+                android:name="aeonlab_section"
+                android:value="fonts" />
+        </org.synkaeon.settings.preferences.CategoryCardPreference>
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="motion_sounds"
+            android:title="@string/aeonlab_motion_title"
+            android:summary="@string/aeonlab_motion_summary"
+            android:icon="@drawable/ic_motion_sounds"
+            settings:accentColor="@color/homepage_green_bg"
+            settings:onAccentColor="@color/homepage_green_fg"
+            settings:morphShape="sunny"
+            settings:wide="true"
+            android:fragment="org.synkaeon.settings.fragments.themes.Themes">
+            <extra
+                android:name="aeonlab_section"
+                android:value="motion" />
+        </org.synkaeon.settings.preferences.CategoryCardPreference>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="aeonlab_screens_category"
+        android:title="@string/aeonlab_screens_category">
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="lock_screen"
+            android:title="@string/aeonlab_lock_screen_title"
+            android:summary="@string/aeonlab_lock_screen_summary"
+            android:icon="@drawable/ic_lock_screen"
+            settings:accentColor="@color/homepage_blue_bg"
+            settings:onAccentColor="@color/homepage_blue_fg"
+            settings:morphShape="cookie4"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreen" />
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="home_screen"
+            android:title="@string/aeonlab_home_screen_title"
+            android:summary="@string/default_launcher_title"
+            android:icon="@drawable/ic_home_screen"
+            settings:accentColor="@color/homepage_orange_bg"
+            settings:onAccentColor="@color/homepage_orange_fg"
+            settings:morphShape="cookie6"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.DefaultLauncherSettings" />
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="status_bar"
+            android:title="@string/status_bar_title"
+            android:summary="@string/aeonlab_status_bar_summary"
+            android:icon="@drawable/ic_status_bar"
+            settings:accentColor="@color/homepage_pink_bg"
+            settings:onAccentColor="@color/homepage_pink_fg"
+            settings:morphShape="sunny"
+            android:fragment="org.synkaeon.settings.fragments.statusbar.StatusBar" />
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="live_activities"
+            android:title="@string/aeonlab_live_title"
+            android:summary="@string/aeonlab_live_summary"
+            android:icon="@drawable/ic_live_activities"
+            settings:accentColor="@color/homepage_green_bg"
+            settings:onAccentColor="@color/homepage_green_fg"
+            settings:morphShape="cookie9"
+            android:fragment="org.synkaeon.settings.fragments.statusbar.StatusBar">
+            <extra
+                android:name="aeonlab_section"
+                android:value="live" />
+        </org.synkaeon.settings.preferences.CategoryCardPreference>
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="quick_settings"
+            android:title="@string/quick_settings_title"
+            android:summary="@string/quick_settings_summary"
+            android:icon="@drawable/ic_quick_settings"
+            settings:accentColor="@color/homepage_pink_bg"
+            settings:onAccentColor="@color/homepage_pink_fg"
+            settings:morphShape="clover4"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.QuickSettings" />
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="notifications"
+            android:title="@string/notifications_title"
+            android:summary="@string/notifications_summary"
+            android:icon="@drawable/ic_notifications"
+            settings:accentColor="@color/homepage_orange_bg"
+            settings:onAccentColor="@color/homepage_orange_fg"
+            settings:morphShape="cookie7"
+            android:fragment="org.synkaeon.settings.fragments.notifications.Notifications" />
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="volume_panel"
+            android:title="@string/aeonlab_volume_title"
+            android:summary="@string/volume_panel_style_summary"
+            android:icon="@drawable/ic_volume_panel"
+            settings:accentColor="@color/homepage_red_bg"
+            settings:onAccentColor="@color/homepage_red_fg"
+            settings:morphShape="cookie6"
+            android:fragment="org.synkaeon.settings.fragments.themes.VolumePanelStyleSettings" />
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="power_menu"
+            android:title="@string/power_menu_title"
+            android:summary="@string/power_menu_summary"
+            android:icon="@drawable/ic_power_menu"
+            settings:accentColor="@color/homepage_orange_bg"
+            settings:onAccentColor="@color/homepage_orange_fg"
+            settings:morphShape="cookie6"
+            android:fragment="org.synkaeon.settings.fragments.powermenu.PowerMenu" />
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="aeonlab_more_category"
+        android:title="@string/aeonlab_more_category">
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="gestures_buttons"
+            android:title="@string/aeonlab_gestures_title"
+            android:summary="@string/aeonlab_gestures_summary"
+            android:icon="@drawable/ic_gestures_buttons"
+            settings:accentColor="@color/homepage_yellow_bg"
+            settings:onAccentColor="@color/homepage_yellow_fg"
+            settings:morphShape="clover4"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.Miscellaneous">
+            <extra
+                android:name="aeonlab_section"
+                android:value="gestures" />
+        </org.synkaeon.settings.preferences.CategoryCardPreference>
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="miscellaneous"
+            android:title="@string/aeonlab_tools_title"
+            android:summary="@string/aeonlab_tools_summary"
+            android:icon="@drawable/ic_miscellaneous"
+            settings:keywords="@string/miscellaneous_title"
+            settings:accentColor="@color/homepage_yellow_bg"
+            settings:onAccentColor="@color/homepage_yellow_fg"
+            settings:morphShape="cookie12"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.Miscellaneous">
+            <extra
+                android:name="aeonlab_section"
+                android:value="tools" />
+        </org.synkaeon.settings.preferences.CategoryCardPreference>
+
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="spoofing_hub"
+            android:title="@string/spoofing_title"
+            android:summary="@string/aeonlab_spoofing_summary"
+            android:icon="@drawable/ic_spoofing"
+            settings:accentColor="@color/homepage_grey_bg"
+            settings:onAccentColor="@color/homepage_grey_fg"
+            settings:morphShape="cookie7"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.Spoofing" />
+
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="backup_restore"
             android:title="@string/backup_restore_title"
@@ -132,6 +236,13 @@
             settings:accentColor="@color/homepage_green_bg"
             settings:onAccentColor="@color/homepage_green_fg"
             settings:morphShape="pentagon"
-            android:fragment="org.synkaeon.settings.fragments.BackupRestoreFragment"/>
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
+            android:fragment="org.synkaeon.settings.fragments.BackupRestoreFragment" />
+
+        <org.synkaeon.settings.preferences.AboutCardPreference
+            android:key="about"
+            android:title="@string/about_title"
+            android:summary="@string/about_summary"
+            android:icon="@drawable/ic_aeonlab_about"
+            android:fragment="org.synkaeon.settings.fragments.about.About" />
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 </PreferenceScreen>
