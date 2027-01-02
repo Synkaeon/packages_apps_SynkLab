@@ -284,6 +284,12 @@
             android:summary="@string/aod_show_date_summary"
             android:defaultValue="true" />
 
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="aod_show_cards"
+            android:title="@string/aod_show_cards_title"
+            android:summary="@string/aod_show_cards_summary"
+            android:defaultValue="true" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory

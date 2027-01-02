@@ -23,6 +23,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
     private val clockColor: Preference = screen.findPreference(KEY_CLOCK_COLOR)!!
     private val showTime: Preference = screen.findPreference(KEY_SHOW_TIME)!!
     private val showCharging: Preference = screen.findPreference(KEY_SHOW_CHARGING)!!
+    private val cards: Preference = screen.findPreference(KEY_SHOW_CARDS)!!
     private val wallpaper: Preference = screen.findPreference(KEY_WALLPAPER)!!
     private val wallpaperDim: Preference = screen.findPreference(KEY_WALLPAPER_DIM)!!
 
@@ -126,6 +127,13 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         val hasOwnClock = isSet(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE)
         clock.isEnabled = isOn && hasOwnClock
         clockColor.isEnabled = isOn && hasOwnClock
+        val hasCards = !hasOwnClock && isSet(KEY_SMARTSPACE, default = 1)
+        cards.isEnabled = isOn && hasCards
+        cards.summary =
+            context.getString(
+                if (hasCards) R.string.aod_show_cards_summary
+                else R.string.aod_show_cards_needs_smartspace
+            )
         clock.summary = if (hasOwnClock) "%s" else context.getString(R.string.aod_clock_needs_style)
     }
 
@@ -150,6 +158,8 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_SHOW_CHARGING = "doze_always_on_show_charging"
         private const val KEY_CLOCK_SIZE = "aod_clock_size"
         private const val KEY_SHOW_DATE = "aod_show_date"
+        private const val KEY_SMARTSPACE = "lockscreen_smartspace_enabled"
+        private const val KEY_SHOW_CARDS = "aod_show_cards"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -174,6 +184,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_SHOW_CHARGING,
                 KEY_CLOCK_SIZE,
                 KEY_SHOW_DATE,
+                KEY_SHOW_CARDS,
             )
 
         /** What the search in Settings must not find on this device. */
