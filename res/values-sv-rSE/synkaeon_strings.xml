@@ -1058,17 +1058,11 @@
     <string name="wallpaper_styles_title">Bakgrundsbildsstilar</string>
     <string name="wallpaper_settings_summary">Konfigurera stilar och effekter för bakgrundsbilder</string>
     <string name="wallpaper_blur_title">Oskärpeeffekt</string>
-    <string name="wallpaper_blur_filter">Typ av oskärpa</string>
-    <string name="wallpaper_effects_title">Visuella effekter</string>
     <string name="wallpaper_effect_type_title">Effekttyp</string>
-    <string name="wallpaper_effect_target_title">Använd effekten på</string>
-    <string name="wallpaper_dim_title">Nedtoningseffekt</string>
     <string name="wallpaper_dim_level_title">Nedtoningsnivå</string>
     <string name="glass_blur">Glasoskärpa</string>
     <string name="frosted_blur">Frostad oskärpa</string>
     <string name="wallpaper_dim_level_summary">Konfigurera bakgrundsbildens nedtoningsnivå</string>
-    <string name="wallpaper_styles_footer">För att bakgrundsbildsstilarna ska fungera effektivt bör du ange olika bakgrundsbilder för låsskärmen och startskärmen. Du kan använda samma bild, men undvik att tillämpa den på båda samtidigt. Detta krävs inte när alternativet \"Båda\" används för oskärpe- eller nedtoningsstilar.</string>
-    <string name="wallpaper_performance_warning">⚠ Prestandavarning: De här effekterna är resurskrävande och kan påverka prestandan på enklare enheter. På äldre telefoner kan effekterna orsaka fördröjningar, högre batteriförbrukning eller hackig visning.</string>
     <string name="wallpaper_saturation_title">Mättnadsnivå</string>
     <string name="wallpaper_saturation_summary">Öka eller minska färgintensiteten</string>
     <string name="wallpaper_pixelation_size_title">Pixelstorlek</string>

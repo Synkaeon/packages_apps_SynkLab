@@ -1061,17 +1061,11 @@
     <string name="wallpaper_styles_title">壁纸样式</string>
     <string name="wallpaper_settings_summary">配置壁纸样式和设置</string>
     <string name="wallpaper_blur_title">壁纸模糊</string>
-    <string name="wallpaper_blur_filter">壁纸模糊样式</string>
-    <string name="wallpaper_effects_title">视觉效果</string>
     <string name="wallpaper_effect_type_title">效果类型</string>
-    <string name="wallpaper_effect_target_title">应用效果到</string>
-    <string name="wallpaper_dim_title">壁纸暗淡</string>
     <string name="wallpaper_dim_level_title">壁纸暗淡级别</string>
     <string name="glass_blur">玻璃模糊</string>
     <string name="frosted_blur">磨砂模糊</string>
     <string name="wallpaper_dim_level_summary">配置壁纸暗淡级别</string>
-    <string name="wallpaper_styles_footer">为了使壁纸样式有效，用户必须在不同时间设置锁定屏幕和主屏幕的壁纸。\n可以使用相同的壁纸，但不应同时应用于锁定屏幕和主屏幕。\n当使用“同时使用”壁纸模糊和暗淡样式时，这是可选的。    </string>
-    <string name="wallpaper_performance_warning">警告：这些视觉效果资源密集，可能会影响低端设备的性能。为获得最佳体验，建议在中端或旗舰设备上启用。在旧款手机上，这些效果可能导致卡顿、电量消耗加快或画面掉帧。</string>
     <string name="wallpaper_saturation_title">饱和度</string>
     <string name="wallpaper_saturation_summary">提升或降低颜色强度</string>
     <string name="wallpaper_pixelation_size_title">像素大小</string>

@@ -1244,18 +1244,11 @@
     <string name="wallpaper_styles_title">Kiểu hình nền</string>
     <string name="wallpaper_settings_summary">Tùy chỉnh kiểu và cài đặt hình nền</string>
     <string name="wallpaper_blur_title">Làm mờ hình nền</string>
-    <string name="wallpaper_blur_filter">Kiểu làm mờ</string>
-    <string name="wallpaper_effects_title">Hiệu ứng Hình ảnh Hình nền</string>
     <string name="wallpaper_effect_type_title">Loại Hiệu ứng Hình nền</string>
-    <string name="wallpaper_effect_target_title">Áp dụng hiệu ứng vào</string>
-    <string name="wallpaper_dim_title">Làm tối hình nền</string>
     <string name="wallpaper_dim_level_title">Mức độ làm tối</string>
     <string name="glass_blur">Làm mờ kính</string>
     <string name="frosted_blur">Làm mờ sương</string>
     <string name="wallpaper_dim_level_summary">Tùy chỉnh mức độ làm tối hình nền</string>
-    <string name="wallpaper_styles_footer">        Để kiểu hình nền hoạt động hiệu quả, người dùng cần đặt hình nền riêng cho màn hình khóa và màn hình chính.\nCó thể dùng chung hình nền, nhưng không nên áp dụng đồng thời cho cả hai.\nTùy chọn khi dùng chế độ làm mờ và làm tối hình nền cho CẢ HAI.
-    </string>
-    <string name="wallpaper_performance_warning">⚠ Lưu ý về Hiệu năng: Các hiệu ứng hình ảnh này tiêu tốn nhiều tài nguyên và có thể ảnh hưởng đến hiệu năng trên các thiết bị cấu hình thấp. Để có trải nghiệm tối ưu, hãy sử dụng trên các thiết bị tầm trung hoặc cao cấp.\nCác hiệu ứng có thể gây lag, hao pin hoặc gián đoạn trên các điện thoại cũ hơn.</string>
     <string name="wallpaper_saturation_title">Cấp độ Bão hòa</string>
     <string name="wallpaper_saturation_summary">Tăng hoặc giảm cường độ màu</string>
     <string name="wallpaper_pixelation_size_title">Kích thước Vỡ pixel</string>

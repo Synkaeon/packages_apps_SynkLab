@@ -1257,17 +1257,11 @@
     <string name="wallpaper_styles_title">壁紙のスタイル</string>
     <string name="wallpaper_settings_summary">壁紙のスタイルとエフェクトを設定します</string>
     <string name="wallpaper_blur_title">ぼかし効果</string>
-    <string name="wallpaper_blur_filter">ぼかしの種類</string>
-    <string name="wallpaper_effects_title">視覚効果</string>
     <string name="wallpaper_effect_type_title">効果の種類</string>
-    <string name="wallpaper_effect_target_title">効果の適用対象</string>
-    <string name="wallpaper_dim_title">減光効果</string>
     <string name="wallpaper_dim_level_title">減光レベル</string>
     <string name="glass_blur">ガラスのぼかし</string>
     <string name="frosted_blur">すりガラスのぼかし</string>
     <string name="wallpaper_dim_level_summary">壁紙の減光レベルを設定します</string>
-    <string name="wallpaper_styles_footer">壁紙スタイルを機能させるには、ロック画面とホーム画面の壁紙を個別に設定してください。同じ画像を使用しても問題ありませんが、同時に両方に適用することは避けてください。ぼかしや減光スタイルで「両方」オプションを使用する場合は、この操作は不要です。</string>
-    <string name="wallpaper_performance_warning">これらのエフェクトは多くのリソースを消費するため、低スペックのデバイスではパフォーマンスに影響が及ぶ可能性があります。古い機種では、動作の遅延、バッテリーの急速な消耗、カクつきが生じることがあります。</string>
     <string name="wallpaper_saturation_title">彩度レベル</string>
     <string name="wallpaper_saturation_summary">色の鮮やかさを強調または軽減します</string>
     <string name="wallpaper_pixelation_size_title">ピクセル化のサイズ</string>

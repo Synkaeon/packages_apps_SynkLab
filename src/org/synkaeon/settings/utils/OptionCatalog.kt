@@ -341,12 +341,7 @@ class OptionCatalog(context: Context, private val store: SettingStore) {
     private fun readOption(parser: XmlResourceParser, page: OptionPage): Option? {
         val tag = parser.name
         val name = text(parser, "key")?.toString() ?: return null
-        val table =
-            // Some sliders of the wallpaper page write a property from code.
-            if (name.startsWith("persist.sys.")) SettingTable.PROPERTY.takeIf {
-                SettingTable.ofTag(tag) != null
-            } else SettingTable.ofTag(tag)
-        if (table == null) return null
+        val table = SettingTable.ofTag(tag) ?: return null
         val kind = when {
             "Switch" in tag -> OptionKind.SWITCH
             "ColorPicker" in tag -> OptionKind.COLOR

@@ -1257,17 +1257,11 @@
     <string name="wallpaper_styles_title">Стиль шпалер</string>
     <string name="wallpaper_settings_summary">Налаштувати стилі та ефекти шпалер</string>
     <string name="wallpaper_blur_title">Ефект розмиття</string>
-    <string name="wallpaper_blur_filter">Тип розмивання</string>
-    <string name="wallpaper_effects_title">Візуальні ефекти</string>
     <string name="wallpaper_effect_type_title">Тип ефекту</string>
-    <string name="wallpaper_effect_target_title">Застосувати ефект до</string>
-    <string name="wallpaper_dim_title">Ефект затемнення</string>
     <string name="wallpaper_dim_level_title">Рівень затемнення</string>
     <string name="glass_blur">Скляне розмиття</string>
     <string name="frosted_blur">Розмиття заморожених</string>
     <string name="wallpaper_dim_level_summary">Налаштування рівня затемнення шпалери</string>
-    <string name="wallpaper_styles_footer">Для ефективної роботи стилів шпалер ефективно, встановіть фон екрану блокування та шпалери головного екрану. Використання одного зображення чудове, але не застосовуйте його до обох одночасно. Це не потрібно для використання опції \"обидва\" для розмиття або затемнення.</string>
-    <string name="wallpaper_performance_warning">⚠️ Примітка продуктивності: Ці ефекти є ресурсоємкими та можуть вплинути на продуктивність низьких пристроїв. Ефект може викликати відставання, витік батареї або тупик на старих телефонах.</string>
     <string name="wallpaper_saturation_title">Рівень насиченості</string>
     <string name="wallpaper_saturation_summary">Підвищення або зниження інтенсивності кольору</string>
     <string name="wallpaper_pixelation_size_title">Розмір пікселізації</string>

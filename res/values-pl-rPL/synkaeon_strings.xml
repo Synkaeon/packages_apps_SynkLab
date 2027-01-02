@@ -1252,17 +1252,11 @@
     <string name="wallpaper_styles_title">Style tapety</string>
     <string name="wallpaper_settings_summary">Konfiguruj style i efekty tapet</string>
     <string name="wallpaper_blur_title">Efekt rozmycia</string>
-    <string name="wallpaper_blur_filter">Typ rozmycia</string>
-    <string name="wallpaper_effects_title">Efekty wizualne</string>
     <string name="wallpaper_effect_type_title">Typ efektu</string>
-    <string name="wallpaper_effect_target_title">Zastosuj efekt do</string>
-    <string name="wallpaper_dim_title">Efekt przyciemniania</string>
     <string name="wallpaper_dim_level_title">Poziom przyciemniania</string>
     <string name="glass_blur">Szklane rozmycie</string>
     <string name="frosted_blur">Matowe rozmycie</string>
     <string name="wallpaper_dim_level_summary">Konfiguracja poziomu przyciemnienia tapety</string>
-    <string name="wallpaper_styles_footer">W celu skutecznego działania stylu tapet, ustaw tapety na ekranie blokady i ekranie głównym oddzielnie. \nUżywanie tego samego obrazu jest dozwolone, ale unikaj stosowania go na obu jednocześnie.\nNie jest to konieczne w przypadku korzystania z opcji Oba dla stylów rozmycia lub przyciemnienia.</string>
-    <string name="wallpaper_performance_warning">⚠ Uwaga dotycząca wydajności: Efekty te wymagają dużej ilości zasobów i mogą wpływać na wydajność na urządzeniach o niższej wydajności. Mogą powodować opóźnienia, rozładowywanie baterii lub zacinanie się na starszych telefonach.</string>
     <string name="wallpaper_saturation_title">Poziom nasycenia</string>
     <string name="wallpaper_saturation_summary">Zwiększ lub zmniejsz intensywność kolorów</string>
     <string name="wallpaper_pixelation_size_title">Rozmiar pikselizacji</string>

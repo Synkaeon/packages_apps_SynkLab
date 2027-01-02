@@ -1085,17 +1085,11 @@
     <string name="wallpaper_styles_title">Gaya wallpaper</string>
     <string name="wallpaper_settings_summary">Konfigurasikan gaya dan efek wallpaper</string>
     <string name="wallpaper_blur_title">Efek blur</string>
-    <string name="wallpaper_blur_filter">Jenis blur</string>
-    <string name="wallpaper_effects_title">Efek visual</string>
     <string name="wallpaper_effect_type_title">Jenis efek</string>
-    <string name="wallpaper_effect_target_title">Terapkan efek ke</string>
-    <string name="wallpaper_dim_title">Efek redup</string>
     <string name="wallpaper_dim_level_title">Tingkat redup</string>
     <string name="glass_blur">Blur kaca</string>
     <string name="frosted_blur">Blur beku</string>
     <string name="wallpaper_dim_level_summary">Konfigurasikan tingkat redup wallpaper</string>
-    <string name="wallpaper_styles_footer">Agar gaya wallpaper berfungsi efektif, atur wallpaper layar kunci dan layar beranda secara terpisah. Menggunakan gambar yang sama tidak masalah, tetapi hindari menerapkannya ke keduanya secara bersamaan. Ini tidak diperlukan saat menggunakan opsi \"Keduanya\" untuk gaya buram atau redup.</string>
-    <string name="wallpaper_performance_warning">⚠ Pemberitahuan kinerja: Efek ini membutuhkan banyak sumber daya dan dapat memengaruhi kinerja pada perangkat kelas bawah. Efek ini dapat menyebabkan lag, boros baterai, atau tersendat pada ponsel lama.</string>
     <string name="wallpaper_saturation_title">Tingkat saturasi</string>
     <string name="wallpaper_saturation_summary">Meningkatkan atau mengurangi intensitas warna</string>
     <string name="wallpaper_pixelation_size_title">Ukuran pikselasi</string>

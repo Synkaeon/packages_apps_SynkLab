@@ -1213,17 +1213,11 @@
     <string name="wallpaper_styles_title">壁紙風格</string>
     <string name="wallpaper_settings_summary">設定壁紙風格和設置</string>
     <string name="wallpaper_blur_title">壁紙模糊</string>
-    <string name="wallpaper_blur_filter">壁纸模糊風格</string>
-    <string name="wallpaper_effects_title">視覺效果</string>
     <string name="wallpaper_effect_type_title">效果類型</string>
-    <string name="wallpaper_effect_target_title">套用效果至</string>
-    <string name="wallpaper_dim_title">壁纸暗淡</string>
     <string name="wallpaper_dim_level_title">壁纸暗淡程度</string>
     <string name="glass_blur">玻璃模糊</string>
     <string name="frosted_blur">磨砂模糊</string>
     <string name="wallpaper_dim_level_summary">設置壁纸暗淡程度</string>
-    <string name="wallpaper_styles_footer">為了使壁紙風格有效，使用者必須分開設定鎖定螢幕和主螢幕的壁紙。 \n可以使用相同的壁紙，但不同時應用於鎖定螢幕和主螢幕。 \n但可選擇「同時使用」壁紙模糊和暗淡樣式。</string>
-    <string name="wallpaper_performance_warning">⚠ 效能提示：這些效果會耗用大量資源，可能影響低階裝置的效能。在較舊的手機上可能造成延遲、耗電或卡頓。</string>
     <string name="wallpaper_saturation_title">飽和度等級</string>
     <string name="wallpaper_saturation_summary">提高或降低色彩強度</string>
     <string name="wallpaper_pixelation_size_title">像素化尺寸</string>
