@@ -131,6 +131,7 @@ object KnownSettings {
             "volume_panel_style",
             SystemStyle.SETTING,
             SystemStyle.SETTING_BACKUP,
+            SystemStyle.SETTING_UNDO,
             // The edited layout of the HyperOS Quick Settings.
             "modular_qs_hyperos_controls",
             "modular_qs_hyperos_tiles",

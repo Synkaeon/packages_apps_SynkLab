@@ -13,4 +13,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> option goes back to its default:</item>
         <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> options go back to their defaults:</item>
     </plurals>
+    <!-- The number of changes on the start page, for screen readers and large cards -->
+    <plurals name="changed_options_count">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> option changed</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> options changed</item>
+    </plurals>
 </resources>

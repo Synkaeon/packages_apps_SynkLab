@@ -2335,6 +2335,34 @@
     <!-- Page with the options that differ from their defaults [CHAR LIMIT=40] -->
     <string name="changed_options_title">Changed by you</string>
     <string name="changed_options_summary">Options that differ from their defaults</string>
+    <!-- Below the title on the start page, next to the number of changes -->
+    <string name="changed_options_card_summary">Reset one or all</string>
+    <string name="changed_options_card_none">Nothing changed yet</string>
+
+    <!-- Start page. Headers of its three groups [CHAR LIMIT=40] -->
+    <string name="aeonlab_look_category">Look</string>
+    <string name="aeonlab_screens_category">Screens</string>
+    <string name="aeonlab_more_category">More</string>
+    <!-- Start page. Its links, each with what is behind it in one line [CHAR LIMIT=40] -->
+    <string name="aeonlab_colors_title">Colors and materials</string>
+    <string name="aeonlab_colors_summary">Wallpaper, colors, glass, blur</string>
+    <string name="keywords_aeonlab_colors">themes, monet, gradients, Liquid Glass, palette</string>
+    <string name="aeonlab_fonts_title">Fonts and icons</string>
+    <string name="aeonlab_fonts_summary">Fonts, emoji, icon packs, icon shape</string>
+    <string name="aeonlab_motion_title">Motion and sounds</string>
+    <string name="aeonlab_motion_summary">Boot animation, screen off, lock sounds</string>
+    <string name="aeonlab_lock_screen_title">Lock screen and always\u2011on</string>
+    <string name="aeonlab_lock_screen_summary">Clock, widgets, music, charging</string>
+    <string name="aeonlab_home_screen_title">Home screen</string>
+    <string name="aeonlab_status_bar_summary">Clock, battery, icons, logo</string>
+    <string name="aeonlab_live_title">Live activities</string>
+    <string name="aeonlab_live_summary">Dynamic Bar, Dynamic island, cutout ring</string>
+    <string name="aeonlab_volume_title">Volume panel</string>
+    <string name="aeonlab_gestures_title">Gestures and buttons</string>
+    <string name="aeonlab_gestures_summary">Back swipe, three fingers, shake</string>
+    <string name="aeonlab_tools_title">Tools</string>
+    <string name="aeonlab_tools_summary">Screenshots, Smart Pixels, USB</string>
+    <string name="aeonlab_spoofing_summary">Play Integrity, device identity</string>
     <!-- Menu item that resets every option of the list [CHAR LIMIT=40] -->
     <string name="changed_options_reset_all">Reset all</string>
     <!-- Shown in place of the list when nothing was changed -->
@@ -2358,7 +2386,7 @@
     <string name="keywords_system_style">theme, look, skin, HyperOS, One UI, ColorOS</string>
     <!-- Takes the style back -->
     <string name="system_style_undo_title">Undo</string>
-    <string name="system_style_undo_summary">Gives every part back what it had before the first style. What you changed yourself since then stays.</string>
+    <string name="system_style_undo_summary">Brings back exactly what was set before the last change of the style</string>
     <!-- Header of the list of parts that a style changes -->
     <string name="system_style_parts_category">Changed by a style</string>
     <!-- Header of the list of parts that take the style unless another look is picked -->
@@ -2379,6 +2407,8 @@
     <string name="system_style_part_toast">Short messages of apps</string>
     <string name="system_style_part_status_bar_battery">Battery in the status bar</string>
     <string name="system_style_part_status_bar_signal">Signal and Wi-Fi icons</string>
+    <string name="system_style_part_dialogs">Dialogs</string>
+    <string name="keywords_dialog_style">popup, window, buttons, corners, bottom</string>
     <string name="system_style_part_status_bar_clock">Clock in the status bar</string>
     <!-- Summary of the battery look while another battery style is picked below; %1$s is the look -->
     <string name="status_bar_battery_look_own_summary">%1$s. Not shown, as you picked a battery style</string>
@@ -2401,7 +2431,15 @@
     <string name="settings_home_rows_title">More on the first page</string>
     <string name="settings_home_rows_summary">Wi\u2011Fi and Bluetooth with their state, home screen and lock screen. A look has them unless you turn them off.</string>
     <string name="keywords_settings_home_rows">homepage, shortcuts, launcher, lock screen</string>
-    <string name="system_style_footer">A style works at once, without a restart. The network speed only changes its look and is not turned on. The clock of the lock screen, sounds, colors and Liquid Glass stay as they are.</string>
+    <!-- On the card of the start page, below the title -->
+    <string name="system_style_card_summary">Changes panels, volume, charging, dialogs and Settings together</string>
+    <!-- Name of the style when the parts have different ones [CHAR LIMIT=20] -->
+    <string name="system_style_mixed">My mix</string>
+    <!-- Button that opens the list of parts [CHAR LIMIT=20] -->
+    <string name="system_style_choose_parts">Choose parts</string>
+    <!-- The same button for screen readers -->
+    <string name="system_style_undo_description">Undo the last change of the style</string>
+    <string name="system_style_footer">Stock gives every part back what it had before the first style, except what you changed yourself since. A style works at once, without a restart. The network speed only changes its look and is not turned on. The clock of the lock screen, sounds, colors and Liquid Glass stay as they are.</string>
 
     <!-- Lock screen editor: one screen with a picture of the lock screen and tabs for its parts. Header of its two options -->
     <string name="lock_editor_category">Editor</string>

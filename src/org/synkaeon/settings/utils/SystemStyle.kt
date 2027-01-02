@@ -29,6 +29,9 @@ enum class SystemStyle(val value: Int, @StringRes val title: Int) {
         /** What the parts had before the first style, a secure setting of each user. */
         const val SETTING_BACKUP = "system_style_backup"
 
+        /** What was set before the last change of the style, a secure setting of each user. */
+        const val SETTING_UNDO = "system_style_undo"
+
         fun of(value: String?): SystemStyle =
             entries.firstOrNull { it.value.toString() == value } ?: STOCK
     }
@@ -117,7 +120,7 @@ enum class StylePart(
 
 /**
  * A part that came with the system style. Its [setting] is the value of a [SystemStyle], and while
- * it is not set or [FOLLOW], SystemUI or Settings takes the style of the system. So a style writes
+ * it is not set or [FOLLOW], the system or Settings takes the style of the system. So a style writes
  * nothing here.
  */
 enum class NewStylePart(val setting: String, @StringRes val title: Int) {
@@ -127,6 +130,7 @@ enum class NewStylePart(val setting: String, @StringRes val title: Int) {
     HEADS_UP("heads_up_card_style", R.string.system_style_part_heads_up),
     TOAST("toast_style", R.string.system_style_part_toast),
     POWER_MENU("power_menu_style", R.string.power_menu_title),
+    DIALOGS("dialog_style", R.string.system_style_part_dialogs),
     SETTINGS_LOOK("settings_look", R.string.settings_look_title),
     STATUS_BAR_BATTERY("status_bar_battery_look", R.string.system_style_part_status_bar_battery),
     STATUS_BAR_SIGNAL("status_bar_signal_look", R.string.system_style_part_status_bar_signal),
@@ -164,6 +168,40 @@ class SystemStyles(private val store: SettingStore) {
     val current: SystemStyle
         get() = SystemStyle.of(store[STYLE])
 
+    /** Whether the parts have different looks, as the user changed some of them or left them out. */
+    val isMixed: Boolean
+        get() {
+            val style = current
+            val isOwn = NewStylePart.entries.any {
+                val own = store[it.key]
+                own != null && own != NewStylePart.FOLLOW && SystemStyle.of(own) != style
+            }
+            if (isOwn) return true
+            if (style == SystemStyle.STOCK) {
+                return StylePart.entries.flatMap { it.keys }.any { (store[it] ?: "0") != "0" }
+            }
+            return StylePart.entries.any {
+                it.supports(style) && when (stateOf(it)) {
+                    PartState.APPLIED -> false
+                    PartState.CHANGED_BY_HAND -> true
+                    PartState.LEFT_OUT -> it.isTicked
+                }
+            }
+        }
+
+    /** The parts that take the next style: those with the style of now, or the usual ones. */
+    val chosenParts: Set<StylePart>
+        get() {
+            val style = current
+            return StylePart.entries.filterTo(linkedSetOf()) {
+                if (it.supports(style)) stateOf(it) != PartState.LEFT_OUT else it.isTicked
+            }
+        }
+
+    /** Whether there is a change of the style that [undo] can take back. */
+    val canUndo: Boolean
+        get() = readUndo().isNotEmpty()
+
     fun stateOf(part: StylePart): PartState {
         val written = part.valuesFor(current)
         return when {
@@ -175,13 +213,41 @@ class SystemStyles(private val store: SettingStore) {
 
     /**
      * Gives the [parts] the look of [style], and those with a style that are not in [parts] what
-     * they had before. The setting of the style comes last, as the new parts follow it.
+     * they had before. [SystemStyle.STOCK] gives every part back what it had before the first style,
+     * except what was changed since.
      */
     fun apply(style: SystemStyle, parts: Set<StylePart>) {
-        if (style == SystemStyle.STOCK) {
-            undo()
-            return
+        val before = SettingValues.read(store, CHANGED_BY_A_STYLE)
+        val lastUndo = store[UNDO]
+        // Kept first, so that nothing is lost if this ends halfway.
+        store.put(UNDO, SettingValues.toJson(before).toString())
+        if (style == SystemStyle.STOCK) giveAllBack() else applyStyle(style, parts)
+        // Only what this changed, as undo must not touch what the user changes elsewhere.
+        val changed = before.filter { (key, value) -> store[key] != value }
+        val isSame = changed.keys.all { it == BACKUP }
+        store.put(UNDO, if (isSame) lastUndo else SettingValues.toJson(changed).toString())
+    }
+
+    /** Brings back exactly what was set before the last [apply] that changed something. */
+    fun undo() {
+        SettingValues.write(store, readUndo())
+        store.put(UNDO, null)
+    }
+
+    private fun readUndo(): Map<SettingKey, String?> {
+        val text = store[UNDO] ?: return emptyMap()
+        return try {
+            val values = SettingValues.fromJson(JSONObject(text), CHANGED_BY_A_STYLE)
+            // In the order of the set, which has the style last.
+            CHANGED_BY_A_STYLE.filter { it in values }.associateWith { values[it] }
+        } catch (e: JSONException) {
+            Log.w(TAG, "Cannot read what was set before the last change", e)
+            emptyMap()
         }
+    }
+
+    /** The setting of the style comes last, as the new parts follow it. */
+    private fun applyStyle(style: SystemStyle, parts: Set<StylePart>) {
         val before = current
         val backup = readBackup()
         val applied = parts.filterTo(linkedSetOf()) { it.supports(style) }
@@ -202,8 +268,7 @@ class SystemStyles(private val store: SettingStore) {
         store.put(STYLE, style.value.toString())
     }
 
-    /** Gives every part back what it had before the first style, except what was changed since. */
-    fun undo() {
+    private fun giveAllBack() {
         val backup = readBackup()
         val before = current
         backup.parts.forEach { giveBack(it, before, backup) }
@@ -258,5 +323,10 @@ class SystemStyles(private val store: SettingStore) {
         const val JSON_VALUES = "values"
         val STYLE = SettingKey.secure(SystemStyle.SETTING)
         val BACKUP = SettingKey.secure(SystemStyle.SETTING_BACKUP)
+        val UNDO = SettingKey.secure(SystemStyle.SETTING_UNDO)
+
+        /** All that [apply] writes, the setting of the style last. */
+        val CHANGED_BY_A_STYLE: Set<SettingKey> =
+            StylePart.entries.flatMapTo(linkedSetOf()) { it.keys } + BACKUP + STYLE
     }
 }

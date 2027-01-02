@@ -24,6 +24,7 @@
         <TextView
             android:id="@+id/system_style_thumb_stock_title"
             style="@style/QsStylePreviewThumbTitle"
+            android:maxLines="2"
             android:text="@string/system_style_stock" />
     </LinearLayout>
 
@@ -38,6 +39,7 @@
         <TextView
             android:id="@+id/system_style_thumb_hyperos_title"
             style="@style/QsStylePreviewThumbTitle"
+            android:maxLines="2"
             android:text="@string/qs_panel_style_hyperos" />
     </LinearLayout>
 
@@ -52,6 +54,7 @@
         <TextView
             android:id="@+id/system_style_thumb_oneui_title"
             style="@style/QsStylePreviewThumbTitle"
+            android:maxLines="2"
             android:text="@string/qs_panel_style_oneui" />
     </LinearLayout>
 
@@ -66,6 +69,7 @@
         <TextView
             android:id="@+id/system_style_thumb_coloros_title"
             style="@style/QsStylePreviewThumbTitle"
+            android:maxLines="2"
             android:text="@string/qs_panel_style_coloros" />
     </LinearLayout>
 </LinearLayout>
