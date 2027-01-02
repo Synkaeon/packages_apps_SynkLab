@@ -2187,6 +2187,9 @@
 
     <string name="aod_show_cards_needs_smartspace">Only with a clock of Google and Smartspace</string>
 
+    <string name="aod_show_notification_icons_title">Notification icons</string>
+    <string name="aod_show_notification_icons_summary">Calls, navigation and other live updates always show</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>
