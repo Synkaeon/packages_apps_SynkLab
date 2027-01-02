@@ -1718,6 +1718,24 @@
         <item>27</item>
     </string-array>
 
+    <string-array name="aod_wallpaper_dim_entries" translatable="false">
+        <item>@string/aod_automatic</item>
+        <item>50 %</item>
+        <item>60 %</item>
+        <item>70 %</item>
+        <item>80 %</item>
+        <item>90 %</item>
+    </string-array>
+
+    <string-array name="aod_wallpaper_dim_values" translatable="false">
+        <item>-1</item>
+        <item>50</item>
+        <item>60</item>
+        <item>70</item>
+        <item>80</item>
+        <item>90</item>
+    </string-array>
+
     <string-array name="lockscreen_notification_layout_entries" translatable="false">
         <item>@string/lockscreen_notification_layout_cards</item>
         <item>@string/lockscreen_notification_layout_pile</item>
