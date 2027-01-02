@@ -19,25 +19,11 @@ import android.util.Log
 import android.widget.Toast
 import com.android.settings.R
 import com.android.settingslib.wallpaper.WallpaperEffectKeys
-import com.android.settingslib.wallpaper.WallpaperEffects
-import java.io.File
-import java.io.IOException
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.synkaeon.settings.fragments.lockscreen.editor.LookWallpapers
 
 /** The wallpaper of the lock screen, and what goes together on it. */
 object LockWallpaper {
     private const val TAG = "LockWallpaper"
-    private const val DELAY_MS = 400L
     private const val SUBJECT = "depth_wallpaper_subject_image_uri"
-
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private var separation: Job? = null
 
     /** Whether a live wallpaper draws itself there, so nothing can be drawn into it. */
     fun isLive(context: Context, @SetWallpaperFlags which: Int): Boolean {
@@ -45,9 +31,6 @@ object LockWallpaper {
         val shown = if (which == FLAG_LOCK && !hasOwn(manager)) FLAG_SYSTEM else which
         return manager.getWallpaperInfo(shown) != null
     }
-
-    /** Whether the lock screen shows the wallpaper of the home screen. */
-    fun isShared(context: Context) = !hasOwn(WallpaperManager.getInstance(context))
 
     private fun hasOwn(manager: WallpaperManager) = manager.getWallpaperId(FLAG_LOCK) > 0
 
@@ -94,59 +77,5 @@ object LockWallpaper {
             Log.w(TAG, "Cannot cut out the subject", e)
         }
         return true
-    }
-
-    /**
-     * While both screens share one wallpaper, they also share what is drawn into it. So the lock
-     * screen gets a copy once it is to look different. Waits for the last of several changes.
-     */
-    fun separateIfNeeded(context: Context) {
-        val app = context.applicationContext
-        separation?.cancel()
-        separation = scope.launch {
-            delay(DELAY_MS)
-            val store = DeviceSettingStore(app)
-            if (!needsOwn(app) { store[it] }) return@launch
-            try {
-                separate(app)
-            } catch (e: IOException) {
-                Log.w(TAG, "The lock screen gets no wallpaper of its own", e)
-            } catch (e: RuntimeException) {
-                Log.w(TAG, "The lock screen gets no wallpaper of its own", e)
-            }
-        }
-    }
-
-    /** Whether the settings that [get] reads need two wallpapers where there is only one. */
-    fun needsOwn(context: Context, get: (SettingKey) -> String?) =
-        isShared(context) && !isLive(context, FLAG_SYSTEM) && differ(get)
-
-    /** The depth wallpaper covers the lock screen with the plain picture, whatever is below. */
-    internal fun differ(get: (SettingKey) -> String?): Boolean {
-        val depth = get(SettingKey.system(WallpaperEffectKeys.DEPTH_ENABLED))
-        if (depth != null && depth != "0") return false
-        fun read(isLockScreen: Boolean) =
-            WallpaperEffects.read(isLockScreen, isDepthOn = false) {
-                get(SettingKey.secure(it))?.toIntOrNull()
-            }
-        return read(isLockScreen = true) != read(isLockScreen = false)
-    }
-
-    /**
-     * Sets the wallpaper of the home screen also as an own one of the lock screen. Not for the main
-     * thread.
-     *
-     * @return whether that worked
-     * @throws IOException if the wallpaper cannot be read
-     */
-    fun separate(context: Context): Boolean {
-        val wallpapers = LookWallpapers(context)
-        val copy = File.createTempFile("lock_wallpaper", null, context.cacheDir)
-        try {
-            val shared = wallpapers.read(copy)
-            return wallpapers.set(shared.copy(sourceId = 0, isShared = false))
-        } finally {
-            copy.delete()
-        }
     }
 }

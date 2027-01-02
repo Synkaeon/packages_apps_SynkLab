@@ -345,10 +345,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                 draftDir.mkdirs()
                 looksOnDisk.save(phone.read(Look.Kind.BEFORE, "", draftDir))
             }
-            var result = LookApplier(store, phone).apply(look)
-            if (result == LookApplier.Result.DONE && !separate()) {
-                result = LookApplier.Result.PARTLY
-            }
+            val result = LookApplier(store, phone).apply(look)
             if (result != LookApplier.Result.NO_WALLPAPER) phone.cutOutIfMissing()
             withContext<Unit>(Dispatchers.Main) {
                 when (result) {
@@ -366,20 +363,6 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                 LookApplier.Result.PARTLY -> R.string.lock_editor_partly
                 LookApplier.Result.NO_WALLPAPER -> R.string.lock_editor_no_wallpaper
             }
-        }
-    }
-
-    /** Gives the lock screen its own wallpaper if it cannot share the one of the home screen now. */
-    private fun separate(): Boolean {
-        if (!LockWallpaper.needsOwn(context) { store[it] }) return true
-        return try {
-            LockWallpaper.separate(context)
-        } catch (e: IOException) {
-            Log.w(TAG, "The lock screen gets no wallpaper of its own", e)
-            false
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "The lock screen gets no wallpaper of its own", e)
-            false
         }
     }
 

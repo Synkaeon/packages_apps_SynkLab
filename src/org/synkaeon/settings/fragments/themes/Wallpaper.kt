@@ -50,8 +50,6 @@ class Wallpaper : AeonLabPageFragment(), Preference.OnPreferenceChangeListener {
             Toast.makeText(context, R.string.wallpaper_depth_is_off_now, Toast.LENGTH_LONG).show()
         }
         update(preference.key, value)
-        // The new value is stored after this returns
-        LockWallpaper.separateIfNeeded(context)
         return true
     }
 
