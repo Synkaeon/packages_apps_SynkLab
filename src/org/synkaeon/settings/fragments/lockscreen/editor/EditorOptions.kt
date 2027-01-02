@@ -158,12 +158,17 @@ object EditorOptions {
             R.string.notification_row_transparency_lockscreen_summary, default = "1"),
     )
 
+    private val AOD_SHOW_MODE = SettingKey.secure("doze_always_on_show_mode")
     private val AOD_WALLPAPER = SettingKey.secure("doze_always_on_wallpaper_enabled")
 
     val AOD = listOf<EditorOption>(
         EditorOption.Choice(
-            SettingKey.secure("doze_always_on_show_mode"), R.string.aod_show_mode_title,
+            AOD_SHOW_MODE, R.string.aod_show_mode_title,
             R.array.aod_show_mode_entries, R.array.aod_show_mode_values),
+        EditorOption.Choice(
+            SettingKey.secure("doze_always_on_show_time"), R.string.aod_show_time_title,
+            R.array.aod_show_time_entries, R.array.aod_show_time_values,
+            default = "10") { isOn(AOD_SHOW_MODE) },
         EditorOption.Toggle(
             SettingKey.secure("aod_clock_color"), R.string.aod_clock_color_title,
             R.string.aod_clock_color_summary) { hasOurClock() },

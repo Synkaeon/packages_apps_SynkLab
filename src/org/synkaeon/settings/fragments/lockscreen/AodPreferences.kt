@@ -21,6 +21,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
     private val showMode: ListPreference = screen.findPreference(KEY_SHOW_MODE)!!
     private val clock: ListPreference = screen.findPreference(KEY_CLOCK)!!
     private val clockColor: Preference = screen.findPreference(KEY_CLOCK_COLOR)!!
+    private val showTime: Preference = screen.findPreference(KEY_SHOW_TIME)!!
     private val wallpaper: Preference = screen.findPreference(KEY_WALLPAPER)!!
     private val wallpaperDim: Preference = screen.findPreference(KEY_WALLPAPER_DIM)!!
 
@@ -108,6 +109,10 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 isSet(Settings.Secure.DOZE_ALWAYS_ON_AUTO_MODE) ||
                 isSet(Settings.Secure.DOZE_ON_CHARGE)
         for (key in KEYS) screen.findPreference<Preference>(key)?.isEnabled = isOn
+        val isForAMoment = isSet(KEY_SHOW_MODE)
+        showTime.isEnabled = isOn && isForAMoment
+        showTime.summary =
+            if (isForAMoment) "%s" else context.getString(R.string.aod_show_time_always)
         showMode.summary = if (isOn) "%s" else context.getString(R.string.aod_is_off)
 
         val hasWallpaper = isSet(KEY_WALLPAPER)
@@ -139,6 +144,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         /** In another group of the page. */
         private const val KEY_WALLPAPER = "doze_always_on_wallpaper_enabled"
         private const val KEY_WALLPAPER_DIM = "doze_always_on_wallpaper_dim"
+        private const val KEY_SHOW_TIME = "doze_always_on_show_time"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -159,6 +165,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_BATTERY_SAVER,
                 KEY_BRIGHTNESS,
                 KEY_WALLPAPER_DIM,
+                KEY_SHOW_TIME,
             )
 
         /** What the search in Settings must not find on this device. */
