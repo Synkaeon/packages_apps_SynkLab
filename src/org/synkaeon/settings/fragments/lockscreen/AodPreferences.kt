@@ -22,6 +22,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
     private val clock: ListPreference = screen.findPreference(KEY_CLOCK)!!
     private val clockColor: Preference = screen.findPreference(KEY_CLOCK_COLOR)!!
     private val showTime: Preference = screen.findPreference(KEY_SHOW_TIME)!!
+    private val showCharging: Preference = screen.findPreference(KEY_SHOW_CHARGING)!!
     private val wallpaper: Preference = screen.findPreference(KEY_WALLPAPER)!!
     private val wallpaperDim: Preference = screen.findPreference(KEY_WALLPAPER_DIM)!!
 
@@ -111,6 +112,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         for (key in KEYS) screen.findPreference<Preference>(key)?.isEnabled = isOn
         val isForAMoment = isSet(KEY_SHOW_MODE)
         showTime.isEnabled = isOn && isForAMoment
+        showCharging.isEnabled = isOn && isForAMoment
         showTime.summary =
             if (isForAMoment) "%s" else context.getString(R.string.aod_show_time_always)
         showMode.summary = if (isOn) "%s" else context.getString(R.string.aod_is_off)
@@ -145,6 +147,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_WALLPAPER = "doze_always_on_wallpaper_enabled"
         private const val KEY_WALLPAPER_DIM = "doze_always_on_wallpaper_dim"
         private const val KEY_SHOW_TIME = "doze_always_on_show_time"
+        private const val KEY_SHOW_CHARGING = "doze_always_on_show_charging"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -166,6 +169,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_BRIGHTNESS,
                 KEY_WALLPAPER_DIM,
                 KEY_SHOW_TIME,
+                KEY_SHOW_CHARGING,
             )
 
         /** What the search in Settings must not find on this device. */
