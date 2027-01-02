@@ -98,6 +98,7 @@ import org.synkaeon.settings.fragments.lockscreen.ClockUtils
 import org.synkaeon.settings.fragments.lockscreen.ComposeToViewNestedScrollBridge
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveCorners
 import org.synkaeon.settings.fragments.miscellaneous.rememberClickSound
+import org.synkaeon.settings.fragments.miscellaneous.expressiveCardColor
 
 private const val TAB_FONTS = 0
 private const val TAB_EMOJI = 1
@@ -552,7 +553,7 @@ private fun StyleCard(
             containerColor = if (applied) {
                 MaterialTheme.colorScheme.primaryContainer
             } else {
-                MaterialTheme.colorScheme.surfaceVariant
+                expressiveCardColor(MaterialTheme.colorScheme.surfaceVariant)
             }
         )
     ) {
@@ -707,7 +708,7 @@ private fun ActionCard(label: String, icon: ImageVector, onClick: () -> Unit) {
             .height(112.dp),
         shape = ExpressiveCorners.single,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = expressiveCardColor(MaterialTheme.colorScheme.surfaceVariant)
         )
     ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

@@ -92,6 +92,7 @@ import org.synkaeon.settings.fragments.lockscreen.ClockUtils
 import org.synkaeon.settings.fragments.lockscreen.ComposeToViewNestedScrollBridge
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveCorners
 import org.synkaeon.settings.fragments.miscellaneous.rememberClickSound
+import org.synkaeon.settings.fragments.miscellaneous.expressiveCardColor
 
 /** Where the download of the selected style stands, for the Apply button and the preview. */
 private sealed interface LoadState {
@@ -536,7 +537,7 @@ private fun OnlineFontCard(
         shape = ExpressiveCorners.single,
         border = if (previewed) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = expressiveCardColor(MaterialTheme.colorScheme.surfaceVariant)
         )
     ) {
         Column(modifier = Modifier.fillMaxSize().padding(14.dp)) {

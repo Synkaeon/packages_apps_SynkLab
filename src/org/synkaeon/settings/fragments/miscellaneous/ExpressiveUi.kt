@@ -189,6 +189,11 @@ fun expressiveRowGap(): Dp =
 fun expressiveCardShape(stock: Dp): RoundedCornerShape =
     RoundedCornerShape(LocalSettingsLook.current?.corner ?: stock)
 
+/** The color of a card that has the color [stock] without a look. */
+@Composable
+fun expressiveCardColor(stock: Color): Color =
+    if (LocalSettingsLook.current == null) stock else MaterialTheme.colorScheme.surfaceBright
+
 /** Local stand-in for SPA's ExpandIcon, which is `internal` to SettingsLib and not linkable. */
 @Composable
 private fun ExpressiveExpandIcon(expanded: Boolean) {
@@ -367,7 +372,7 @@ object ExpressiveCorners {
 internal val ExpressiveRowPadding: PaddingValues
     @Composable
     get() = PaddingValues(
-        horizontal = SettingsSpace.small1,
+        horizontal = LocalSettingsLook.current?.rowPadding ?: SettingsSpace.small1,
         vertical = LocalSettingsLook.current?.rowPaddingVertical ?: SettingsSpace.small1,
     )
 
@@ -378,8 +383,10 @@ internal fun expressiveRowMinHeight(): Dp =
 
 /** The line below row [index] of [count] in a look that has lines. */
 @Composable
-internal fun Modifier.expressiveRowDivider(index: Int, count: Int): Modifier =
-    if (index < count - 1) lookDivider(SettingsSpace.small1, SettingsSpace.small1) else this
+internal fun Modifier.expressiveRowDivider(index: Int, count: Int): Modifier {
+    val look = LocalSettingsLook.current ?: return this
+    return if (index < count - 1) lookDivider(look.dividerInset, look.dividerInset) else this
+}
 
 /**
  * Shapes for row [index] of [count], with SettingsLib's 20dp / 4dp corners. The stock
@@ -435,9 +442,9 @@ class ExpressiveGroupScope internal constructor() {
 /** The title of a section, as SectionPreferenceCategory shows it on the preference pages. */
 @Composable
 fun SectionTitle(title: String) {
-    LocalSettingsLook.current?.let { look ->
+    if (LocalSettingsLook.current != null) {
         // The groups above and below each bring half of the gap between two cards.
-        CategoryTitle(title, spaceAbove = look.groupGap)
+        CategoryTitle(title)
         return
     }
     if (!AeonLabStyle.isExpressive(LocalContext.current)) {
