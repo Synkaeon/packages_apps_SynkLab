@@ -14,6 +14,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
+import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.GroupSectionDividerMixin
 import com.android.settingslib.widget.theme.R as ThemeR
 import org.synkaeon.settings.utils.AeonLabStyle
@@ -140,6 +141,8 @@ class SectionPreferenceCategory(context: Context, attrs: AttributeSet?) :
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
         if (!AeonLabStyle.isExpressive(context)) return
+        // A look has its own titles for sections.
+        if (SettingsLook.of(context) != SettingsLook.STOCK) return
         val title = holder.findViewById(android.R.id.title) as? TextView ?: return
         title.setTextAppearance(ThemeR.style.TextAppearance_SettingsLib_BodyMedium)
         title.setTextColor(context.getColor(ThemeR.color.settingslib_materialColorPrimary))
