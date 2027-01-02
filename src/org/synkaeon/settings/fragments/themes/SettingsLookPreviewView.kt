@@ -87,9 +87,9 @@ class SettingsLookPreviewView @JvmOverloads constructor(
 
         if (choice.look != SettingsLook.STOCK) addTitle(themed)
         addRow(themed, android.R.attr.state_first, R.string.display_settings, rowGap,
-            icon = R.drawable.ic_homepage_display)
+            icon = R.drawable.ic_homepage_display, key = "top_level_display")
         addRow(themed, android.R.attr.state_last, R.string.power_usage_summary_title, cardGap,
-            icon = R.drawable.ic_homepage_battery,
+            icon = R.drawable.ic_homepage_battery, key = "top_level_battery",
             value = NumberFormat.getPercentInstance().format(SAMPLE_LEVEL))
         addRow(themed, android.R.attr.state_first, R.string.dark_ui_mode, rowGap, isOn = true)
         addRow(themed, android.R.attr.state_middle, R.string.accelerometer_title, rowGap,
@@ -127,6 +127,7 @@ class SettingsLookPreviewView @JvmOverloads constructor(
         @StringRes title: Int,
         gapBelow: Int,
         @DrawableRes icon: Int = 0,
+        key: String? = null,
         isOn: Boolean? = null,
         value: CharSequence? = null,
         isMenu: Boolean = false,
@@ -149,7 +150,7 @@ class SettingsLookPreviewView @JvmOverloads constructor(
         } else {
             val drawable = themed.getDrawable(icon)
             row.requireViewById<ImageView>(android.R.id.icon)
-                .setImageDrawable(HomepageBadge.from(themed, drawable) ?: drawable)
+                .setImageDrawable(HomepageBadge.from(themed, drawable, key) ?: drawable)
         }
         val frame = row.requireViewById<ViewGroup>(android.R.id.widget_frame)
         if (isOn != null) {
