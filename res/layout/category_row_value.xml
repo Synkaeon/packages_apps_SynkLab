@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The value at the end of a row. Its text is set with the row. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/category_row_value"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="12dp"
+    android:paddingEnd="0dp"
+    android:textAppearance="@style/TextAppearance.SettingsLib.BodyLarge"
+    android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />

@@ -28,6 +28,11 @@ public abstract class TilePageFragment extends AeonLabPageFragment {
 
     @Override
     protected RecyclerView.Adapter onCreateAdapter(PreferenceScreen preferenceScreen) {
+        final PageSection section = PageSection.of(getArguments());
+        if (section != null) {
+            section.applyTo(preferenceScreen);
+            requireActivity().setTitle(preferenceScreen.getTitle());
+        }
         FeatureTiles.arrange(preferenceScreen);
         return super.onCreateAdapter(preferenceScreen);
     }

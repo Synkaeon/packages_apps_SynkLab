@@ -50,8 +50,11 @@ abstract class AeonLabPageFragment : SettingsPreferenceFragment() {
         val context = requireContext()
         val page = page ?: return true
         val catalog = OptionCatalog(context, DeviceSettingStore(context))
+        // Only what the user sees, if this is a part of the page.
+        val shown = PageSection.of(arguments)?.keysOn(preferenceScreen)
         lifecycleScope.launch {
             val changed = withContext(Dispatchers.IO) { catalog.changedOn(page) }
+                .filter { shown == null || it.option.key.name in shown }
             if (changed.isEmpty()) {
                 Toast.makeText(context, R.string.reset_nothing_changed, Toast.LENGTH_SHORT).show()
             } else if (isAdded) {

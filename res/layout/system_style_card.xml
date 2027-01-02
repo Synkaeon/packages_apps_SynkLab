@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The background has the space at the sides in it and comes from the code. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/system_style_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingVertical="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="true"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityHeading="true"
+                android:text="@string/system_style_title"
+                android:textAlignment="viewStart"
+                android:textAppearance="@style/TextAppearance.SettingsLib.TitleMedium.Emphasized"
+                android:textColor="@color/settingslib_materialColorOnSurface" />
+
+            <TextView
+                android:id="@+id/system_style_card_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/TextAppearance.SettingsLib.LabelLarge"
+                android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="12dp"
+            android:paddingHorizontal="20dp"
+            android:text="@string/system_style_card_summary"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+            android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
+        <include layout="@layout/system_style_thumbs" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/system_style_card_parts"
+                style="@style/SettingsLibButtonStyle.Expressive.Tonal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/system_style_choose_parts" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/system_style_card_undo"
+                style="@style/SettingsLibButtonStyle.Expressive.Tonal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/system_style_undo_description"
+                android:enabled="false"
+                android:minHeight="48dp"
+                android:text="@string/system_style_undo_title" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
