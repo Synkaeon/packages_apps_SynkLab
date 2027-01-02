@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The sizes are 1/0.9 of what is to be seen, as the lock screen draws its clocks at 0.9 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="0dp"
+        android:orientation="horizontal">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:firstBaselineToTopHeight="12.75dp"
+            android:fontFamily="google-sans-flex"
+            android:format12Hour="d MMM  EEE"
+            android:format24Hour="d MMM  EEE"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:tag="font=opposans;axes='wght' 500, 'wdth' 108;aod='wght' 400, 'wdth' 108"
+            android:textColor="@android:color/white"
+            android:textSize="10.5dp" />
+    </LinearLayout>
+
+    <org.synkaeon.settings.fragments.lockscreen.TallTextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:singleLine="true"
+        android:tag="show=large;aod=outline"
+        android:textColor="@android:color/white"
+        android:textSize="10dp"
+        app:tallDigitGap="7.25dp"
+        app:tallDigitHeight="161dp"
+        app:tallDigitLine="10.5dp"
+        app:tallDigitWidth="33.25dp" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="67dp"
+        android:fontFamily="google-sans-flex"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
+        android:layout_gravity="center_horizontal"
+        android:singleLine="true"
+        android:tag="font=opposans;axes='wght' 400, 'wdth' 108;aod='wght' 250, 'wdth' 108;show=small"
+        android:textColor="@android:color/white"
+        android:textSize="62.5dp" />
+
+</FrameLayout>

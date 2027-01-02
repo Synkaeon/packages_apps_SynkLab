@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The sizes are 1/0.9 of what is to be seen, as the lock screen draws its clocks at 0.9 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginStart="9dp"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:firstBaselineToTopHeight="13dp"
+            android:fontFamily="oneuisans"
+            android:format12Hour="EEE, d MMMM"
+            android:format24Hour="EEE, d MMMM"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:tag="axes='wght' 600;aod='wght' 400"
+            android:textColor="@android:color/white"
+            android:textSize="10.75dp" />
+    </LinearLayout>
+
+    <org.synkaeon.settings.fragments.lockscreen.TallTextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:layout_gravity="start"
+        android:layout_marginStart="7.75dp"
+        android:layout_marginTop="40.5dp"
+        android:singleLine="true"
+        android:tag="aod=outline"
+        android:textColor="@android:color/white"
+        android:textSize="10dp"
+        app:tallDigitGap="6.65dp"
+        app:tallDigitHeight="54dp"
+        app:tallDigitLine="7.4dp"
+        app:tallDigitRound="true"
+        app:tallDigitWidth="20.5dp" />
+
+</FrameLayout>
