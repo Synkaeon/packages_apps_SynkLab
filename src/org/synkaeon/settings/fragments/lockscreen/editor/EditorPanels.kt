@@ -68,7 +68,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -78,6 +80,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.android.settings.R
 import com.android.settings.security.LockscreenDashboardFragment
+import com.android.settingslib.wallpaper.WallpaperEffects
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -106,6 +109,7 @@ import org.synkaeon.settings.preferences.showPickerDialog
 import org.synkaeon.settings.preferences.showTextInputDialog
 import org.synkaeon.settings.utils.ClockColorPickerDialog
 import org.synkaeon.settings.utils.SettingKey
+import org.synkaeon.settings.utils.WholeScreen
 
 internal fun hasAod(context: Context) = AmbientDisplayConfiguration(context).alwaysOnAvailable()
 
@@ -253,7 +257,9 @@ private fun LookRow(viewModel: EditorViewModel, looks: List<Look>) {
                 name = name,
                 clock = look.values[EditorOptions.CLOCK_STYLE]?.toIntOrNull() ?: 0,
                 isSelected = look.id == viewModel.selectedLook,
-                wallpaper = rememberThumbnail(look.wallpaper, viewModel.wallpaperGeneration),
+                wallpaper =
+                    rememberThumbnail(
+                        look.wallpaper, viewModel.wallpaperGeneration, viewModel.effectsOf(look)),
                 onClick = { viewModel.choose(look) },
             )
         }
@@ -262,12 +268,16 @@ private fun LookRow(viewModel: EditorViewModel, looks: List<Look>) {
 
 /** A small picture of [wallpaper], or of the one that is set if that is null. */
 @Composable
-private fun rememberThumbnail(wallpaper: LookWallpaper?, generation: Int): ImageBitmap? {
+private fun rememberThumbnail(
+    wallpaper: LookWallpaper?,
+    generation: Int,
+    effects: WallpaperEffects,
+): ImageBitmap? {
     val context = LocalContext.current
-    val image by produceState<ImageBitmap?>(null, wallpaper, generation) {
+    val image by produceState<ImageBitmap?>(null, wallpaper, generation, effects) {
         value = withContext(Dispatchers.IO) {
             EditorPictureLoader(context.applicationContext)
-                .load(wallpaper, null, THUMBNAIL_SIZE).wallpaper?.asImageBitmap()
+                .load(wallpaper, null, THUMBNAIL_SIZE, effects).wallpaper?.asImageBitmap()
         }
     }
     return image
@@ -335,7 +345,8 @@ private fun ClockPanel(viewModel: EditorViewModel, onOpenPage: OpenPage) {
         mutableStateOf(if (style in viewModel.favorites) null else ClockGroup.of(style))
     }
     val clocks = group?.clocks ?: ClockUtils.CLOCKS.filter { it.id in viewModel.favorites }
-    val wallpaper = rememberThumbnail(viewModel.wallpaper, viewModel.wallpaperGeneration)
+    val wallpaper = rememberThumbnail(
+        viewModel.wallpaper, viewModel.wallpaperGeneration, viewModel.effects)
 
     Chips(
         labels = listOf(stringResource(R.string.lock_editor_clocks_favorites)) +
@@ -448,10 +459,29 @@ private fun WallpaperPanel(
             onClick = { picker.launch("image/*") },
         )
     }
-    Options(viewModel, EditorOptions.DEPTH) { key, value ->
+    val context = LocalContext.current
+    Options(
+        viewModel, EditorOptions.GLASS + EditorOptions.DEPTH,
+        isPossible = { isPossible(context, viewModel, it) },
+    ) { key, value ->
         val needsStorage = key == EditorOptions.DEPTH_ENABLED && value == "1" &&
             !viewModel.canCutOut
         if (needsStorage) storage.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+    }
+    val note = when {
+        viewModel.isLockScreenLive -> R.string.wallpaper_live_note
+        viewModel.isCuttingOut -> R.string.depthwall_extracting_toast
+        viewModel.isClockHidden -> R.string.lock_editor_clock_hidden
+        else -> null
+    }
+    if (note != null) {
+        Text(
+            text = stringResource(note),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier
+                .padding(horizontal = 24.dp, vertical = 8.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
+        )
     }
     MoreOptions {
         Page(R.string.lock_editor_wallpaper_picker, onOpenPicker)
@@ -463,6 +493,21 @@ private fun WallpaperPanel(
         }
     }
 }
+
+/** Leaves out what would have no effect on this phone with this wallpaper. */
+private fun isPossible(context: Context, viewModel: EditorViewModel, option: EditorOption) =
+    when (option.key) {
+        EditorOptions.GLASS_LOCK -> !viewModel.isLockScreenLive
+        // The photo has its place on an upright phone
+        EditorOptions.FRAME -> !viewModel.isLockScreenLive && !WholeScreen.isLarge(context)
+        EditorOptions.GLASS_HOME -> !viewModel.isHomeScreenLive
+        EditorOptions.GLASS_STRENGTH -> !viewModel.isLockScreenLive || !viewModel.isHomeScreenLive
+        // A subject that is there already still works, as with the effects of the gallery
+        EditorOptions.DEPTH_ENABLED ->
+            !viewModel.isLockScreenLive || viewModel.valueOf(option.key) == "1"
+        EditorOptions.DEPTH_ON_AOD -> hasAod(context)
+        else -> true
+    }
 
 @Composable
 private fun WidgetsPanel(viewModel: EditorViewModel, onOpenPage: OpenPage) {
@@ -516,11 +561,12 @@ private fun WidgetSlotRow(viewModel: EditorViewModel, slot: WidgetSlot) {
 private fun Options(
     viewModel: EditorViewModel,
     options: List<EditorOption>,
+    isPossible: (EditorOption) -> Boolean = { true },
     onSet: (SettingKey, String) -> Unit = { _, _ -> },
 ) {
     val valueOf: ValueOf = viewModel::valueOf
     for (option in options) {
-        if (!option.isShown(valueOf)) continue
+        if (!option.isShown(valueOf) || !isPossible(option)) continue
         val value = valueOf(option.key) ?: option.default
         val set = { new: String ->
             viewModel.set(option.key, new)

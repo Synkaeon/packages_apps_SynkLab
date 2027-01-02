@@ -12,6 +12,7 @@ import android.graphics.Color
 import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.RectF
+import android.util.Log
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.View
@@ -23,6 +24,7 @@ import kotlin.math.max
 import org.synkaeon.settings.fragments.lockscreen.ClockUtils
 import org.synkaeon.settings.fragments.lockscreen.LockScreenClockView
 import org.synkaeon.settings.fragments.lockscreen.SystemLockScreenView
+import org.synkaeon.settings.utils.SubjectCover
 
 /**
  * The lock screen of the editor. The wallpaper is the lowest surface, the lock screen of SystemUI
@@ -39,6 +41,10 @@ class EditorPictureView(context: Context) : FrameLayout(context) {
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
     private var bitmap: Bitmap? = null
     private var clockStyle = -1
+    private val measureCover = Runnable { onClockCovered?.invoke(clockCover()) }
+
+    /** Hears which part of the clock is behind the subject, from 0 to 1. */
+    var onClockCovered: ((Float) -> Unit)? = null
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
@@ -55,7 +61,7 @@ class EditorPictureView(context: Context) : FrameLayout(context) {
             })
         lockScreen.showBelowWindow()
         lockScreen.setCornerRadius(radius)
-        lockScreen.onShownChanged = { standIn.visibility = if (it) GONE else VISIBLE }
+        lockScreen.onShownChanged = { standIn.visibility = if (it) INVISIBLE else VISIBLE }
         subject.scaleType = ImageView.ScaleType.CENTER_CROP
         subject.clipToOutline = true
         subject.outlineProvider =
@@ -74,12 +80,44 @@ class EditorPictureView(context: Context) : FrameLayout(context) {
             drawWallpaper()
         }
         subject.setImageBitmap(picture?.subject)
+        measureCoverSoon()
     }
 
     /** The subject with this opacity, or hidden with null. */
     fun showSubject(opacity: Float?) {
         subject.visibility = if (opacity == null) GONE else VISIBLE
         subject.alpha = opacity ?: 1f
+    }
+
+    /** The clock takes some frames until it is laid out. */
+    private fun measureCoverSoon() {
+        removeCallbacks(measureCover)
+        postDelayed(measureCover, MEASURE_DELAY_MS)
+    }
+
+    /** The stand-in has the place and size of the real clock, also while it is not to be seen. */
+    private fun clockCover(): Float {
+        val clock = standIn.getChildAt(0) ?: return 0f
+        if (width < SMALLER || height < SMALLER || subject.drawable == null) return 0f
+        return try {
+            SubjectCover.ofClock(alphasOf(clock), alphasOf(subject))
+        } catch (e: RuntimeException) {
+            // A clock that only the GPU can draw
+            Log.w(TAG, "Cannot measure the clock", e)
+            0f
+        }
+    }
+
+    private fun alphasOf(view: View): IntArray {
+        val small =
+            Bitmap.createBitmap(width / SMALLER, height / SMALLER, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(small).apply { scale(1f / SMALLER, 1f / SMALLER) })
+        return SubjectCover.alphas(small).also { small.recycle() }
+    }
+
+    override fun onDetachedFromWindow() {
+        removeCallbacks(measureCover)
+        super.onDetachedFromWindow()
     }
 
     fun showLockScreen(
@@ -93,6 +131,7 @@ class EditorPictureView(context: Context) : FrameLayout(context) {
             ClockUtils.CLOCKS.firstOrNull { it.id == newClockStyle }?.let {
                 standIn.addView(LockScreenClockView(context, it))
             }
+            measureCoverSoon()
         }
         lockScreen.show(values, extras)
     }
@@ -117,5 +156,12 @@ class EditorPictureView(context: Context) : FrameLayout(context) {
         val top = (canvas.height - bitmap.height * scale) / 2
         val target = RectF(left, top, left + bitmap.width * scale, top + bitmap.height * scale)
         canvas.drawBitmap(bitmap, null, target, paint)
+    }
+
+    private companion object {
+        const val TAG = "EditorPictureView"
+        const val MEASURE_DELAY_MS = 300L
+        /** The cover is measured on a smaller picture. */
+        const val SMALLER = 4
     }
 }

@@ -14,8 +14,7 @@ import org.synkaeon.settings.utils.SettingKey
 
 /**
  * What a look of the lock screen is made of. The keys come from the pages of Aeon Lab and from the
- * tables of the editor. The effects of the wallpaper are not here, as they are one value for all
- * users of the phone.
+ * tables of the editor. A look does not change the home screen, so its effects are not here.
  */
 enum class LookPart(@XmlRes private val page: Int, private val others: List<SettingKey>) {
     CLOCK(
@@ -29,6 +28,7 @@ enum class LookPart(@XmlRes private val page: Int, private val others: List<Sett
     ),
     SHORTCUTS(R.xml.lockscreen_shortcut_settings, emptyList()),
     DEPTH(R.xml.wallpaper_depth, emptyList()),
+    WALLPAPER(0, EditorOptions.GLASS.map { it.key } - EditorOptions.GLASS_HOME),
     INFORMATION(
         0,
         listOf(

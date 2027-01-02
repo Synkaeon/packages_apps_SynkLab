@@ -9,6 +9,8 @@ import android.provider.Settings
 import androidx.annotation.ArrayRes
 import androidx.annotation.StringRes
 import com.android.settings.R
+import com.android.settingslib.wallpaper.WallpaperEffectKeys
+import com.android.settingslib.wallpaper.WallpaperEffects
 import org.synkaeon.settings.utils.SettingKey
 
 /** Gives the value that the picture of the editor shows, or null if the setting has none. */
@@ -83,8 +85,15 @@ object EditorOptions {
     val SHORTCUT_STYLE = SettingKey.secure("lockscreen_shortcut_style")
     val DEPTH_ENABLED = SettingKey.system("depth_wallpaper_enabled")
     val DEPTH_OPACITY = SettingKey.system("depth_wallpaper_opacity")
+    val DEPTH_ON_AOD = SettingKey.system("depth_wallpaper_aod")
+    val GLASS_LOCK = SettingKey.secure(WallpaperEffectKeys.GLASS_LOCK)
+    val GLASS_HOME = SettingKey.secure(WallpaperEffectKeys.GLASS_HOME)
+    val GLASS_STRENGTH = SettingKey.secure(WallpaperEffectKeys.GLASS_STRENGTH)
+    val FRAME = SettingKey.secure(WallpaperEffectKeys.FRAME_LOCK)
 
     private val GRADIENT = SettingKey.secure(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GRADIENT_ENABLED)
+    private val AOD_WALLPAPER =
+        SettingKey.secure(Settings.Secure.DOZE_ALWAYS_ON_WALLPAPER_ENABLED)
     private val INFO_WIDGETS = SettingKey.system("lockscreen_info_widgets_enabled")
 
     private fun ValueOf.hasAodText(colorMode: String? = null) =
@@ -150,6 +159,26 @@ object EditorOptions {
             R.array.lockscreen_shortcut_style_entries, R.array.lockscreen_shortcut_style_values),
     )
 
+    val GLASS = listOf(
+        EditorOption.Choice(
+            GLASS_LOCK, R.string.wallpaper_glass_title,
+            R.array.wallpaper_glass_entries, R.array.wallpaper_glass_values),
+        EditorOption.Number(
+            GLASS_STRENGTH,
+            R.string.wallpaper_glass_strength_title, 0..100, "%",
+            default = WallpaperEffects.DEFAULT_GLASS_STRENGTH.toString()) {
+            isOn(GLASS_LOCK) || isOn(GLASS_HOME)
+        },
+        EditorOption.Choice(
+            GLASS_HOME, R.string.wallpaper_glass_home_title,
+            R.array.wallpaper_glass_entries, R.array.wallpaper_glass_values) {
+            isOn(GLASS_LOCK) || isOn(GLASS_HOME)
+        },
+        EditorOption.Choice(
+            FRAME, R.string.wallpaper_frame_title,
+            R.array.wallpaper_frame_entries, R.array.wallpaper_frame_values),
+    )
+
     val DEPTH = listOf(
         EditorOption.Toggle(
             DEPTH_ENABLED, R.string.depthwall_wallpaper_enabled_title,
@@ -157,6 +186,10 @@ object EditorOptions {
         EditorOption.Number(
             DEPTH_OPACITY, R.string.depthwall_wallpaper_opacity_title, 1..100, "%",
             default = "100") { isOn(DEPTH_ENABLED) },
+        EditorOption.Toggle(
+            DEPTH_ON_AOD, R.string.depthwall_aod_title, R.string.depthwall_aod_summary) {
+            isOn(DEPTH_ENABLED) && isOn(AOD_WALLPAPER)
+        },
     )
 
     val NOTIFICATIONS = listOf<EditorOption>(
@@ -175,7 +208,6 @@ object EditorOptions {
     private val AOD_TEXT = SettingKey.secure("aod_text")
     private val AOD_TEXT_COLOR_MODE = SettingKey.secure("aod_text_color_mode")
     private val SMARTSPACE = SettingKey.secure("lockscreen_smartspace_enabled")
-    private val AOD_WALLPAPER = SettingKey.secure("doze_always_on_wallpaper_enabled")
 
     val AOD = listOf<EditorOption>(
         EditorOption.Choice(
