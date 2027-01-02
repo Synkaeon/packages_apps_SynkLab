@@ -137,7 +137,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
     }
 
     companion object {
-        private val CATEGORIES = listOf("aod_category", "aod_look_category")
+        private val CATEGORIES = listOf("aod_category", "aod_look_category", "aod_items_category")
         private const val KEY_SHOW_MODE = "doze_always_on_show_mode"
         private const val KEY_CLOCK = "aod_clock_style"
         private const val KEY_CLOCK_COLOR = "aod_clock_color"
@@ -149,6 +149,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
         private const val KEY_SHOW_TIME = "doze_always_on_show_time"
         private const val KEY_SHOW_CHARGING = "doze_always_on_show_charging"
         private const val KEY_CLOCK_SIZE = "aod_clock_size"
+        private const val KEY_SHOW_DATE = "aod_show_date"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -172,6 +173,7 @@ class AodPreferences(private val context: Context, private val screen: Preferenc
                 KEY_SHOW_TIME,
                 KEY_SHOW_CHARGING,
                 KEY_CLOCK_SIZE,
+                KEY_SHOW_DATE,
             )
 
         /** What the search in Settings must not find on this device. */

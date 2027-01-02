@@ -274,6 +274,18 @@
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="aod_items_category"
+        android:title="@string/aod_items_category">
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="aod_show_date"
+            android:title="@string/aod_show_date_title"
+            android:summary="@string/aod_show_date_summary"
+            android:defaultValue="true" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="ambient_display_category"
         android:title="@string/ambient_display_category_title">

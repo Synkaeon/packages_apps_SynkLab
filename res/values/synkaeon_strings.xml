@@ -2177,6 +2177,11 @@
     <string name="aod_clock_size_title">Clock size</string>
     <string name="aod_clock_size_summary">Compared to the lock screen. A smaller clock uses less power</string>
 
+    <string name="aod_items_category">Shown on the always-on display</string>
+
+    <string name="aod_show_date_title">Date and weather</string>
+    <string name="aod_show_date_summary">Next to the clock of Google, or the date of the clock style</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>
